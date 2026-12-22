@@ -1,0 +1,2755 @@
+{
+  "paper_id": "fdc4a4e919cffb944cbf7d61ffb614f42897092c",
+  "agents": [
+    {
+      "agent_id": "reproduction-agent",
+      "model": "Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Code",
+      "harness_version": "2.1.352 (2026-12-18); 2.1.353 (from 2026-12-19)",
+      "scope": "Assignment ingestion, target resolution, source search, data and ethics gating, container, data, training and evaluation entry points, execution of every run (build-001 to train-s2-001), result collection and record drafting.",
+      "evidence": [
+        "Session metadata on 2026-12-18: the session's system context names the model 'Opus 5.5' with model ID 'claude-opus-5-5'.",
+        "Session output on 2026-12-18: `claude --version` printed '2.1.352 (Claude Code)'.",
+        "Transcript check on 2026-12-21 of every local Claude Code session between 2026-12-17 and 2026-12-21 that mentions this paper: only session 91bd8e5b made tool calls on papers/thakuria-2025-isl-yolov5 (2026-12-18 to 2026-12-21), and every assistant message in it carries model 'claude-opus-5-5'. The harness version was 2.1.352 on 2026-12-18 and 2.1.353 from 2026-12-19, so build-001 and build-002 ran under 2.1.352 and populate-001 to train-s2-001 under 2.1.353. A second session mentioning the paper (also claude-opus-5-5) made no tool call on its folder."
+      ]
+    }
+  ],
+  "assignment": {
+    "kind": "queue_record",
+    "source": {
+      "path": "reproductions-fdc4a4e919cffb944cbf7d61ffb614f42897092c-2026-12-18.json",
+      "sha256": "31c7ac93ec88d38e75cb619a8d3aa36a8f921dc94c55aab93c9f8582b3117be2"
+    },
+    "normalized": {
+      "title": "Deep Learning Aided Vision Based Indian Sign Language Recognition for Human-Robot Interaction",
+      "year": 2025,
+      "venue": "IEEE 4th Conference on Applied Signal Processing (ASPCON)",
+      "pdf_url": "https://doi.org/10.1109/ASPCON66877.2025.11389708",
+      "code_repos": [],
+      "what_to_reproduce": "Table 1, plus the numbers in the first paragraph of \"III. RESULTS AND DISCUSSION\": \"The model achieved a Precision (Pr) of 0.927, Recall (R) of 0.967, and a mean Average Precision at 50 percent IoU (mAP50) of 0.985. The mAP50–95, which measures performance across multiple IoU thresholds, was 0.64",
+      "metric_ids": [
+        "wzc6kxyuhls6lut",
+        "whj6bhf2ro5g8c0",
+        "yuirj0rm9qhv5ps",
+        "s7y7q314u911v7a"
+      ],
+      "metric_records": [
+        {
+          "collectionId": "pbc_3017397517",
+          "collectionName": "metrics",
+          "comments": "",
+          "id": "wzc6kxyuhls6lut",
+          "name": "Accuracy",
+          "url": []
+        },
+        {
+          "collectionId": "pbc_3017397517",
+          "collectionName": "metrics",
+          "comments": "",
+          "id": "whj6bhf2ro5g8c0",
+          "name": "Precision",
+          "url": []
+        },
+        {
+          "collectionId": "pbc_3017397517",
+          "collectionName": "metrics",
+          "comments": "Mean Average Precision",
+          "id": "yuirj0rm9qhv5ps",
+          "name": "mAP",
+          "url": []
+        },
+        {
+          "collectionId": "pbc_3017397517",
+          "collectionName": "metrics",
+          "comments": "",
+          "id": "s7y7q314u911v7a",
+          "name": "IoU",
+          "url": []
+        }
+      ],
+      "datasets": [
+        {
+          "id": "d0i1wtkgiw8p1d1",
+          "name": "isl-p4m49",
+          "available": "yes",
+          "license": "CC BY 4.0",
+          "urls": [
+            "https://universe.roboflow.com/mukes/isl-p4m49"
+          ],
+          "comments": "Dataset appears to just be called \"ISL\", but this collides with other Indian Sign Language Datasets\n\nThe dataset [...] comprises a total of 13,292 labeled images, out of which 12282,505 and 505 are employed for training, validation and testing.\n\n... covers 196 distinct gesture classes representing a broad range of Indian Sign Language (ISL) vocabulary, including both common conversational terms and contextspecific signs. Fig. 3 presents a few examples of the classes that include ‘abroad’, ‘afternoon’, ‘baby’, ‘brush’, ‘headphone’, ‘hearing’ and many others."
+        }
+      ],
+      "copied_scores": "yes",
+      "compute_requirements": "N/A",
+      "includes_human_evaluation": "no",
+      "potential_ethical_concerns": "yes",
+      "comments": ""
+    },
+    "record": {
+      "assignees": [
+        "[redacted]"
+      ],
+      "collectionId": "pbc_1548343306",
+      "collectionName": "reproductions",
+      "comments": "",
+      "expand": {
+        "paper": {
+          "area_of_slp": [
+            "Recognition"
+          ],
+          "code_repos": "N/A",
+          "collectionId": "pbc_3632733556",
+          "collectionName": "papers",
+          "comments": "",
+          "compute_requirements": "N/A",
+          "copied_scores": "yes",
+          "datasets": [
+            "d0i1wtkgiw8p1d1"
+          ],
+          "expand": {
+            "datasets": [
+              {
+                "assignees": [],
+                "available": "yes",
+                "collectionId": "pbc_3710182791",
+                "collectionName": "datasets",
+                "comments": "Dataset appears to just be called \"ISL\", but this collides with other Indian Sign Language Datasets\n\nThe dataset [...] comprises a total of 13,292 labeled images, out of which 12282,505 and 505 are employed for training, validation and testing.\n\n... covers 196 distinct gesture classes representing a broad range of Indian Sign Language (ISL) vocabulary, including both common conversational terms and contextspecific signs. Fig. 3 presents a few examples of the classes that include ‘abroad’, ‘afternoon’, ‘baby’, ‘brush’, ‘headphone’, ‘hearing’ and many others.",
+                "contact_dates": [],
+                "correspondence": "",
+                "id": "d0i1wtkgiw8p1d1",
+                "license": "CC BY 4.0",
+                "name": "isl-p4m49",
+                "on_modal": "",
+                "permission_model_weights": "",
+                "permission_to_reproduce": "",
+                "signed_languages": [
+                  "ins"
+                ],
+                "spoken_languages": [],
+                "url": [
+                  "https://universe.roboflow.com/mukes/isl-p4m49"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "collectionId": "pbc_3017397517",
+                "collectionName": "metrics",
+                "comments": "",
+                "id": "wzc6kxyuhls6lut",
+                "name": "Accuracy",
+                "url": []
+              },
+              {
+                "collectionId": "pbc_3017397517",
+                "collectionName": "metrics",
+                "comments": "",
+                "id": "whj6bhf2ro5g8c0",
+                "name": "Precision",
+                "url": []
+              },
+              {
+                "collectionId": "pbc_3017397517",
+                "collectionName": "metrics",
+                "comments": "Mean Average Precision",
+                "id": "yuirj0rm9qhv5ps",
+                "name": "mAP",
+                "url": []
+              },
+              {
+                "collectionId": "pbc_3017397517",
+                "collectionName": "metrics",
+                "comments": "",
+                "id": "s7y7q314u911v7a",
+                "name": "IoU",
+                "url": []
+              }
+            ]
+          },
+          "finalized_by": "[redacted]",
+          "flag_reason": "",
+          "id": "2a55elbixaxpy3v",
+          "includes_human_evaluation": "no",
+          "main_experiment_has_ranking": "yes",
+          "metrics": [
+            "wzc6kxyuhls6lut",
+            "whj6bhf2ro5g8c0",
+            "yuirj0rm9qhv5ps",
+            "s7y7q314u911v7a"
+          ],
+          "paper_id": "fdc4a4e919cffb944cbf7d61ffb614f42897092c",
+          "pdf_url": "https://doi.org/10.1109/ASPCON66877.2025.11389708",
+          "peer_reviewed": "yes",
+          "potential_ethical_concerns": "yes",
+          "rejection_reason": "",
+          "status": "final",
+          "status_history": [
+            {
+              "after": "final",
+              "before": "needs_review",
+              "by": "[redacted]",
+              "when": "2026-08-07T07:51:59.133Z"
+            }
+          ],
+          "sub_area_of_slp": [
+            "Isolated fingerspelling images"
+          ],
+          "textual_conclusion": "This research work proposed a real-time gesture recognition system based on the YOLOv5 object detection framework on Indian Sign Language. Experimental results demonstrate that YOLOv5 achieves highly accurate gesture recognition across a large vocabulary of signs. Strong detection performance indicates that the proposed approach can be effectively applied in domains such as hearing-impaired education, gesturebased human-computer interaction, and inclusive communication platforms. Unlike traditional methods that struggle with large-vocabulary recognition, the proposed YOLOv5 model maintains both scalability and reliability, making it suitable for both controlled and dynamic environments",
+          "title": "Deep Learning Aided Vision Based Indian Sign Language Recognition for Human-Robot Interaction",
+          "venue": "IEEE 4th Conference on Applied Signal Processing (ASPCON)",
+          "what_to_reproduce": "Table 1, plus the numbers in the first paragraph of \"III. RESULTS AND DISCUSSION\": \"The model achieved a Precision (Pr) of 0.927, Recall (R) of 0.967, and a mean Average Precision at 50 percent IoU (mAP50) of 0.985. The mAP50–95, which measures performance across multiple IoU thresholds, was 0.64",
+          "year": 2025
+        }
+      },
+      "id": "fid6x92dlxp1n9b",
+      "paper": "2a55elbixaxpy3v",
+      "status": "in_progress",
+      "url": []
+    }
+  },
+  "paper": {
+    "title": "Deep Learning Aided Vision Based Indian Sign Language Recognition for Human-Robot Interaction",
+    "citation": "B. Thakuria, S. Roy, and B. Ganguly, \"Deep Learning Aided Vision Based Indian Sign Language Recognition for Human-Robot Interaction,\" in 2025 IEEE 4th Conference on Applied Signal Processing (ASPCON), 2025, pp. 284-288, doi: 10.1109/ASPCON66877.2025.11389708.",
+    "url": "https://doi.org/10.1109/ASPCON66877.2025.11389708",
+    "pdf_file": "fdc4a4e919cffb944cbf7d61ffb614f42897092c.pdf",
+    "pdf_sha256": "b3a2c1533dc4648268baedce94d4d6c72b16f0cfb4cc6ea83ef9a5c4a4517c80",
+    "pdf_note": "Platform PDF supplied with the assignment (IEEE Xplore version, 5 pages, 1,236,874 bytes; paywalled, not committed). This is the assigned version.",
+    "accessed_at": "2026-12-18"
+  },
+  "sources": [
+    {
+      "source_id": "paper-pdf",
+      "kind": "paper",
+      "url": "https://doi.org/10.1109/ASPCON66877.2025.11389708",
+      "revision_or_sha256": "b3a2c1533dc4648268baedce94d4d6c72b16f0cfb4cc6ea83ef9a5c4a4517c80",
+      "role": "Targets and the only protocol description. Contains no code, data-availability, or supplement link."
+    },
+    {
+      "source_id": "yolov5-upstream",
+      "kind": "code",
+      "url": "https://github.com/ultralytics/yolov5",
+      "revision_or_sha256": "725b922eb16cddd396471b5a0148297b29143962",
+      "role": "Selected. The framework the paper names (YOLOv5, model YOLOv5x). Not the authors' code: the authors released none. Pinned to the last master commit on or before 2025-09-22, the dataset access date cited in [24] (commit date 2025-09-21T18:33:33Z; the next master commit is a1019635c792, 2025-10-04)."
+    },
+    {
+      "source_id": "ultralytics-pip",
+      "kind": "code",
+      "url": "https://pypi.org/project/ultralytics/8.3.203/",
+      "revision_or_sha256": "ultralytics==8.3.203",
+      "role": "Dependency the pinned yolov5 commit imports (requirements.txt: ultralytics>=8.2.64; train.py imports ultralytics.utils.patches.torch_load). Pinned to the last PyPI release on or before 2025-09-22 (first upload 2025-09-22T17:24:47Z; the previous release, 8.3.202, was uploaded 2025-09-18)."
+    },
+    {
+      "source_id": "yolov5x-coco-weights",
+      "kind": "weights",
+      "url": "https://github.com/ultralytics/yolov5/releases/download/v7.0/yolov5x.pt",
+      "revision_or_sha256": "9f27a794fa0308e2606f90565164571d6f0a0ba18a3ce2e5e5d323b71c157859",
+      "role": "COCO-pretrained YOLOv5x initialisation (v7.0 release asset, published 2022-11-22, 174,114,333 bytes; GitHub publishes no digest, so the SHA-256 was computed on download on 2026-12-18)."
+    },
+    {
+      "source_id": "study-base-image",
+      "kind": "container",
+      "url": "ghcr.io/sign-language-processing/reproduction",
+      "revision_or_sha256": "ghcr.io/sign-language-processing/reproduction@sha256:305b6165d306192996358ca312d9a751fa409f43063a76dc7758880a8f905291",
+      "role": "Study GPU base image, release v26.02.02 pinned by digest as AGENTS.md requires."
+    },
+    {
+      "source_id": "roboflow-isl-p4m49",
+      "kind": "dataset",
+      "url": "https://universe.roboflow.com/mukes/isl-p4m49",
+      "revision_or_sha256": "Version 1, generated 2024-08-29; archive and per-file hashes recorded at population",
+      "role": "Dataset [24], cited as 'Mukes, ISL dataset, aug 2024, visited on 2025-09-22'. Pages unreadable to automated fetching (Cloudflare HTTP 403); facts read in a browser by the assignee on 2026-12-18."
+    },
+    {
+      "source_id": "precedent-pr-50",
+      "kind": "study_precedent",
+      "url": "https://github.com/repro-sign/reproduction/pull/50",
+      "revision_or_sha256": "e9811e299134f0b327153de04fbc6cd2e96001e0",
+      "role": "Unmerged REPRO-SIGN attempt (papers/aiouez-2022-arabic-yolov5) that ran YOLOv5 on the study base image at preference level 2. Approach reused (base image, Volume layout, scoped compatibility patches only on demonstrated failure); its configs and patches were not copied, since they target yolov5 v6.0 code."
+    },
+    {
+      "source_id": "ref-10-open-pdf",
+      "kind": "related_paper",
+      "url": "http://hdl.handle.net/2080/4577",
+      "revision_or_sha256": "DOI 10.1109/SPIN60856.2024.10511787",
+      "role": "Consulted only. Reference [10] (NIT Rourkela, not the authors' group): 416x416, batch 16, RMSprop, focal loss, 100 epochs on a 4-class custom dataset with a modified YOLOv5. Not transferable; no code link."
+    }
+  ],
+  "source_search": [
+    {
+      "location": "Platform PDF (all 5 pages, footnotes, references)",
+      "accessed_at": "2026-12-18",
+      "result": "No code, configs, supplement, or data-availability statement. Only external artifact: dataset [24]."
+    },
+    {
+      "location": "https://ieeexplore.ieee.org/document/11389708 and the DOI redirect",
+      "accessed_at": "2026-12-18",
+      "result": "Blocked for automated fetching (HTTP 202, empty body). Crossref metadata (27 references, published 2025-11-21) lists no supplement or code link; OpenAlex and Semantic Scholar mark the paper closed access with no repository copy."
+    },
+    {
+      "location": "GitHub user and repository search (title, 'isl-p4m49', Silchar, author names, YOLOv5x + ISL)",
+      "accessed_at": "2026-12-18",
+      "result": "No repository by the authors. A GitHub user with a similar name is unrelated. Third-party 'ISL YOLOv5' repositories use other datasets and have no tie to the authors."
+    },
+    {
+      "location": "General web search (exact title; ISL + YOLOv5 + Silchar)",
+      "accessed_at": "2026-12-18",
+      "result": "Only bibliographic registries."
+    },
+    {
+      "location": "Zenodo, Hugging Face (models and datasets), Papers with Code via web search",
+      "accessed_at": "2026-12-18",
+      "result": "Nothing for this paper or for isl-p4m49."
+    },
+    {
+      "location": "https://eed.nits.ac.in/faculties/biswarup-ganguly (third author's faculty page)",
+      "accessed_at": "2026-12-18",
+      "result": "No code links; lists the first author's PhD thesis on ISL recognition and a later CoViT paper (CVMI 2026), not opened (Xplore blocked). No Google Scholar profile found."
+    },
+    {
+      "location": "Reference [7], DOI 10.1109/ASPCON59071.2023.10396583 (same group)",
+      "accessed_at": "2026-12-18",
+      "result": "Closed access; abstract (Crossref/OpenAlex): YOLOv5 on about 700 self-captured ASL images, 93% accuracy. No code link, no hyperparameters in the abstract."
+    },
+    {
+      "location": "Reference [10], DOI 10.1109/SPIN60856.2024.10511787; open PDF at hdl.handle.net/2080/4577",
+      "accessed_at": "2026-12-18",
+      "result": "Different group (NIT Rourkela). No code link in the PDF. Settings belong to a different dataset and a modified model. The first author's GitHub repositories were not inspected."
+    },
+    {
+      "location": "https://universe.roboflow.com/mukes/isl-p4m49, /dataset/1..3, https://universe.roboflow.com/mukes",
+      "accessed_at": "2026-12-18",
+      "result": "HTTP 403 (Cloudflare challenge) for curl and the fetch tool; no Wayback snapshot. Not circumvented: Roboflow terms section 8 prohibit automated access. A search snippet says the 'mukes' workspace holds an ISL object-detection project of about 5.1k images, unconfirmed."
+    }
+  ],
+  "status": {
+    "pipeline": "complete",
+    "numerical_agreement": "does_not_agree",
+    "numerical_agreement_basis": "Declared on 2026-12-18, before any score was seen: a produced value agrees when it equals the published value after rounding to the paper's printed precision (Precision, Recall, mAP50: 3 decimals; mAP50-95: 2 decimals; Table I accuracy: 2 decimals in percent). Assessed over the five in-scope targets, all from the seed-0 run train-s0-001 (best.pt, val.py --task test). None of the five equals the published value at printed precision: P 0.905 vs 0.927, R 0.986 vs 0.967, mAP50 0.989 vs 0.985, mAP50-95 0.68 (printed 0.679) vs 0.64, accuracy-as-recall 98.6 % vs 96.70 %. val.py prints 3 significant digits, so the accuracy is known only to 98.55-98.65 %, an interval that excludes 96.70 %; the judgement does not depend on the missing digit. The test split used has 507 images and 176 classes, not the paper's 505 and 196 (deviation dataset-count-mismatch, accepted at the data gate before any run that used the data). Copied literature rows are not rerun, so Table I's ranking cannot be assessed. This is a numerical comparison only; a reviewer decides its scientific meaning. On 2026-12-20 the assignee decided not to recompute an exact accuracy from the saved predictions.",
+    "preference_level": 3,
+    "preference_level_basis": "The authors released no code (see source_search). The attempt runs the public framework the paper names, ultralytics/yolov5 at the pinned commit 725b922eb16cddd396471b5a0148297b29143962, unpatched, through its own train.py and val.py, with this attempt's own container (Dockerfile), data.sh, run.py, top1.py and modal_app.py around it. Every setting the paper does not state is a recorded guess (guesses_and_deviations). Level 3 decided by the assignee on 2026-12-21.",
+    "blocker": null,
+    "comparability_note": "Pairs are produced on the data actually available (Roboflow v1 as exported). The setup differs from the paper's stated one as listed in the deviation entries (+2 train and +2 test images, 195 vs 196 classes, 176 classes present in the test labels). Comparability is not judged from the values; the differences are recorded for Team C. This note was written on 20 Dec after the seed-0 values were known; the data deviations it cites were recorded on 18-19 Dec, before any run that used the data."
+  },
+  "datasets": [
+    {
+      "dataset_id": "roboflow-mukes-isl-p4m49",
+      "name": "ISL dataset (Roboflow Universe mukes/isl-p4m49)",
+      "version_or_subset": "Version 1 (the only version; generated 2024-08-29), YOLOv5 PyTorch export, used as exported. Preprocessing: auto-orient, resize (stretch) to 640x640. Augmentation (train only): 3 outputs per training example; rotation -15 to +15 degrees; brightness -20% to +20%; no other steps (the export's README.roboflow.txt lists exactly these two, and the same preprocessing). Page counts: 13,296 total; 12,284 train / 505 valid / 507 test; 195 classes.",
+      "bibtex_key": "isl-p4m49_dataset",
+      "source_url": "https://universe.roboflow.com/mukes/isl-p4m49",
+      "license_or_permission": "CC BY 4.0, shown on the project page (read in a browser by the assignee, not signed in, on 2026-12-18); matches the queue record. Roboflow's Terms (last updated 2026-12-11) read in full by the assignee on 2026-12-19: section 8 permits training or evaluating models outside the Services with Universe content as the applicable licence permits (here CC BY 4.0, with attribution). Attribution: Roboflow BibTeX isl-p4m49_dataset in the README.",
+      "cloud_processing_allowed": true,
+      "cloud_processing_note": "Private copy in the repro-sign Modal workspace only, not redistributed; aggregate metrics only. Basis recorded in gate ethics-identifiable-signers (resolved 2026-12-19), whose residual consent unknown is flagged for reviewer decision.",
+      "modal_volume": "datasets",
+      "modal_path": "roboflow-mukes-isl-p4m49",
+      "modal_check": "Read-only listing of Volume 'datasets' on 2026-12-18 (40 root directories): no directory for this dataset. The three other ISL directories (indian-sign-language-images, isl-hs, isl-jntuh-2022) are letter-folder images or videos, not this Roboflow export.",
+      "paper_counts": {
+        "total": 13292,
+        "train": 12282,
+        "valid": 505,
+        "test": 505,
+        "classes": 196,
+        "test_instances": 505
+      },
+      "roboflow_page_counts": {
+        "total": 13296,
+        "train": 12284,
+        "valid": 505,
+        "test": 507,
+        "classes": 195
+      },
+      "archive": {
+        "original_filename": "ISL.v1i.yolov5pytorch.zip",
+        "bytes": 388252462,
+        "sha256": "9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911",
+        "downloaded_at": "2026-12-19",
+        "acquisition": "Downloaded once, manually, by the assignee through the site's own Download Dataset button, signed in with a single account; no automated access. 'unzip -tq' reported no errors. Page licence at download: CC BY 4.0; dialog format: YOLOv5 PyTorch."
+      },
+      "upload_path": "roboflow-mukes-isl-p4m49/archive/isl-p4m49-v1-yolov5pytorch.zip",
+      "population": "scripts/data.sh through the Modal function populate: verifies the archive SHA-256, unpacks to roboflow-mukes-isl-p4m49/v1 with a per-file MANIFEST.sha256 and provenance.json. The archive hash alone is not relied on, since Roboflow zips may differ between downloads.",
+      "upload_check": "Read-only 'volume ls datasets roboflow-mukes-isl-p4m49/archive' on 2026-12-19 before population: one file, 388,252,462 bytes, matching the downloaded size.",
+      "populated_by_run": "populate-001",
+      "data_check": {
+        "run_id": "data-check-001",
+        "manifest_verified_on_modal": "26,595 entries; 0 mismatched, 0 missing either way",
+        "label_format": "YOLO txt, one box per image in every split (0 images with several or no boxes); no class id out of range",
+        "yolov5_loader": "verify_image_label and LoadImagesAndLabels keep 12,284 / 505 / 507; 0 missing, empty or corrupt labels; 0 dropped",
+        "decode": "every image decodes fully with PIL (0 failures)",
+        "classes": "data.yaml nc 195 with 195 names; train covers 195, valid 183, test 176; 0 test classes absent from train",
+        "classes_not_in_test": [
+          "aboard",
+          "beautiful",
+          "biscuit",
+          "bowl",
+          "child",
+          "confused",
+          "cool",
+          "file",
+          "future",
+          "half",
+          "idle",
+          "inc",
+          "lock",
+          "make",
+          "malasia",
+          "month",
+          "mouse",
+          "rich",
+          "you"
+        ],
+        "exact_duplicate_images": "0 groups across splits; 9 pairs within train (each pair one source image under the same file-name prefix), so train has 12,275 distinct images; in 5 pairs the label files are identical. The 8 label files of the other 4 pairs were read (read-only volume get, 2026-12-19; no images opened): in every pair the class is the same (close, germany, hard, soon) and only the box height differs, by 0.00078125 (half a pixel at 640 px).",
+        "source_image_names": "Distinct names before '.rf.' in the image file names (read-only, from MANIFEST.sha256): train 4,095 (4,094 names with 3 augmented copies and one, France-42136702-c80e-11ed-ad97-308d99be8502_jpg, with 2), valid 505, test 507, each one image per name; no name occurs in more than one split. 4,094 x 3 = 12,282, the paper's train count; 4,095 + 505 + 507 = 5,107 source images.",
+        "loader_cache_note": "YOLOv5 could not write labels.cache.npy into the read-only dataset mount and warned; this does not drop images."
+      },
+      "populated_contents": {
+        "file_count": 26595,
+        "manifest_sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+        "provenance_sha256": "08c9005b62b58ac9123a3377792e7ddd96e4d5ea7c4de2dae28dd7c56b874b4e",
+        "data_yaml_sha256": "eaffbd33c2a48a37cfdc34ceeeb179bc52278a2aa5266c864a18097beee23026",
+        "data_yaml_nc": 195,
+        "readme_roboflow_sha256": "c81fd56a991f77f3a66a91655e0366de3b2aabe9fd14cda026cee134d561b183",
+        "readme_dataset_sha256": "9499a8ba7b6c992bb15f04de345fc76b11c33ec49846856f6ece2de30e619817",
+        "export_note": "README.roboflow.txt says the export was generated on 2024-08-29 at 06:20 GMT and contains 13,296 images in YOLO v5 PyTorch format."
+      },
+      "splits": [
+        {
+          "name": "train",
+          "sample_count": 12284,
+          "count_basis": "image files, each with one label file; YOLOv5's loader keeps all 12,284 (data-check-001)",
+          "instances": 12284,
+          "classes_present": 195,
+          "distinct_image_hashes": 12275,
+          "within_split_duplicate_pairs": 9,
+          "files": [
+            {
+              "path": "roboflow-mukes-isl-p4m49/v1/MANIFEST.sha256",
+              "sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+              "subset": "lines under ./train/",
+              "subset_sha256": "4e0c5f6289bd05b804578b3a6afb3577beeb403153f6a40c55f877acbd741afb"
+            }
+          ]
+        },
+        {
+          "name": "valid",
+          "sample_count": 505,
+          "count_basis": "image files, each with one label file; YOLOv5's loader keeps all 505 (data-check-001)",
+          "instances": 505,
+          "classes_present": 183,
+          "files": [
+            {
+              "path": "roboflow-mukes-isl-p4m49/v1/MANIFEST.sha256",
+              "sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+              "subset": "lines under ./valid/",
+              "subset_sha256": "9b2352d59212bbbcad4b5f07069e35475ef78be8db92e50216620104e9249cbc"
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "sample_count": 507,
+          "count_basis": "image files, each with one label file; YOLOv5's loader keeps all 507 (data-check-001)",
+          "instances": 507,
+          "classes_present": 176,
+          "files": [
+            {
+              "path": "roboflow-mukes-isl-p4m49/v1/MANIFEST.sha256",
+              "sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+              "subset": "lines under ./test/",
+              "subset_sha256": "300341bd66562db28e8c39126a06e7440bab5c97cd05ddf52e310168523181f6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metric_definitions": [
+    {
+      "metric_id": "yolov5-precision",
+      "name": "Precision (P), all classes",
+      "direction": "higher_is_better",
+      "implementation": "ultralytics/yolov5 val.py -> utils/metrics.py ap_per_class: per-class precision at IoU 0.5, read at the single confidence that maximises the class-mean F1 (smoothed), then averaged over classes present in the split.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962",
+      "aggregation": "Mean over classes with at least one label in the evaluated split; one run (seed 0).",
+      "unit_or_scale": "fraction 0-1"
+    },
+    {
+      "metric_id": "yolov5-recall",
+      "name": "Recall (R), all classes",
+      "direction": "higher_is_better",
+      "implementation": "As yolov5-precision, recall at the same max-mean-F1 confidence.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962",
+      "aggregation": "Mean over classes with at least one label in the evaluated split; one run (seed 0).",
+      "unit_or_scale": "fraction 0-1"
+    },
+    {
+      "metric_id": "yolov5-map50",
+      "name": "mAP@0.5",
+      "direction": "higher_is_better",
+      "implementation": "ultralytics/yolov5 val.py: per-class AP at IoU 0.5 (101-point interpolated area under the precision-recall envelope), mean over classes.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962",
+      "aggregation": "Mean over classes with at least one label in the evaluated split; one run (seed 0).",
+      "unit_or_scale": "fraction 0-1"
+    },
+    {
+      "metric_id": "yolov5-map50-95",
+      "name": "mAP@0.5:0.95",
+      "direction": "higher_is_better",
+      "implementation": "ultralytics/yolov5 val.py: per-class AP averaged over IoU 0.50:0.05:0.95, mean over classes.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962",
+      "aggregation": "Mean over classes with at least one label in the evaluated split; one run (seed 0).",
+      "unit_or_scale": "fraction 0-1"
+    },
+    {
+      "metric_id": "accuracy-as-yolov5-recall",
+      "name": "Accuracy (Table I), implemented as YOLOv5 val.py recall",
+      "direction": "higher_is_better",
+      "implementation": "yolov5-recall on the test split, multiplied by 100. Guess `accuracy-as-recall`, decided at gate target-accuracy-identity before any run.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962",
+      "aggregation": "As yolov5-recall.",
+      "unit_or_scale": "percent"
+    },
+    {
+      "metric_id": "image-top1-accuracy",
+      "name": "Per-image top-1 accuracy (extra evidence only, not a target metric)",
+      "direction": "higher_is_better",
+      "implementation": "From val.py --save-txt --save-conf on the test split: an image is correct when the class of its highest-confidence detection after val.py's NMS (conf 0.001, IoU 0.6) equals its single labelled class; an image with no detection is wrong.",
+      "version": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962 plus a small counting script in this directory",
+      "aggregation": "Correct images / all test images.",
+      "unit_or_scale": "percent"
+    },
+    {
+      "metric_id": "cited-accuracy",
+      "name": "Accuracy as reported by the cited study",
+      "direction": "higher_is_better",
+      "implementation": "Defined by each cited source; not computed by this attempt.",
+      "version": "Cited source",
+      "aggregation": "Cited source",
+      "unit_or_scale": "percent"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "proposed-yolov5x",
+      "system": "Proposed model: YOLOv5 (model YOLOv5x) trained on [24]",
+      "dataset_id": "roboflow-mukes-isl-p4m49",
+      "checkpoint_rule": "best.pt, selected by YOLOv5 fitness (0.1 x mAP@0.5 + 0.9 x mAP@0.5:0.95) on the valid split during training; evaluated once with val.py --task test.",
+      "evaluation_splits": {
+        "primary": "test",
+        "extra_evidence": [
+          "valid"
+        ],
+        "declared_at_utc": "2026-12-19T16:51:21Z",
+        "declared_before_any_score": true,
+        "basis": "Decided by the assignee before any training or evaluation run: the targets are on the test split, as in the accuracy decision (gate target-accuracy-identity); valid-split metrics are reported only as extra evidence and are never used to choose a run or setting beyond YOLOv5's own best.pt fitness rule."
+      },
+      "seed_policy": {
+        "declared_at_utc": "2026-12-19T17:12:23Z",
+        "declared_before_any_full_run": true,
+        "primary_run": "seed 0 (attempt group train-seed0); its test-split numbers form the result pairs",
+        "variance_evidence": "Seeds 1 and 2, if run, use the identical recipe, are variance evidence only, run sequentially, each with its own declared ceilings and the assignee's approval; not approved as of this declaration (later approved separately: see train-s1-001 and train-s2-001).",
+        "selection": "No run is chosen by its score."
+      },
+      "paper_evidence": "Section II-A (YOLOv5 description), Section II-B (dataset split), Section III first paragraph (test metrics), Section III-B ('YOLOv5X model'), Table I row 'Proposed Model, YOLO-v5(model:YOLOvX)'."
+    },
+    {
+      "experiment_id": "table1-literature",
+      "system": "Literature rows of Table I (Sarma et al. [20], Raj et al. [27], Dias et al. [9]); not rerun",
+      "dataset_id": "roboflow-mukes-isl-p4m49",
+      "checkpoint_rule": "Not applicable: copied values.",
+      "paper_evidence": "Table I and its caption ('Comparative analysis of gesture recognition models tested on ISL dataset [24]')."
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "table1-sarma-yolov3-accuracy",
+      "in_scope": false,
+      "paper_location": "Table I, row 'Sharma et al. [20], 2021, YOLO-v3', Accuracy column (p. 288)",
+      "system": "Sharma et al. [20], 2021, YOLO-v3",
+      "experiment_id": "table1-literature",
+      "split": "As in the cited study; Table I's caption says [24], which the cited sources' dates and class counts do not support (see evidence).",
+      "metric_id": "cited-accuracy",
+      "original_value": 93.0,
+      "copied_baseline": true,
+      "result": {
+        "status": "not_produced",
+        "reason": {
+          "code": "copied_baseline",
+          "detail": "Literature score copied into Table I from reference [20]; not trained or evaluated by this paper, so not rerun under this assignment."
+        },
+        "run_ids": [],
+        "artifact_ids": [],
+        "gate_ids": [],
+        "evidence": [
+          "Table I caption: 'models tested on ISL dataset [24]'; [24] is dated Aug 2024 (accessed 2025-09-22).",
+          "Reference [20] is N. Sarma, A. K. Talukdar, K. K. Sarma, ICIIP 2021 (DOI 10.1109/ICIIP53038.2021.9702611, published 2021-11-26); Table I spells the first author 'Sharma'.",
+          "Abstract of [20] (OpenAlex, read 2026-12-18; full text closed access): 16 static signs captured by webcam and 7 video signs; static 95.7%, dynamic 93.1%. The abstract does not print 93.00%.",
+          "Section I of the paper describes [20] as YOLOv3 on 'RGB images segregated into 16 different gesture classes'."
+        ]
+      }
+    },
+    {
+      "target_id": "table1-raj-yolov5-accuracy",
+      "in_scope": false,
+      "paper_location": "Table I, row 'Raj et al. [27], 2023, YOLO-v5', Accuracy column (p. 288)",
+      "system": "Raj et al. [27], 2023, YOLO-v5",
+      "experiment_id": "table1-literature",
+      "split": "As in the cited study; Table I's caption says [24], which the cited sources' dates and class counts do not support (see evidence).",
+      "metric_id": "cited-accuracy",
+      "original_value": 94.76,
+      "copied_baseline": true,
+      "result": {
+        "status": "not_produced",
+        "reason": {
+          "code": "copied_baseline",
+          "detail": "Literature score copied into Table I from reference [27]; not trained or evaluated by this paper, so not rerun under this assignment."
+        },
+        "run_ids": [],
+        "artifact_ids": [],
+        "gate_ids": [],
+        "evidence": [
+          "Table I caption: 'models tested on ISL dataset [24]'; [24] is dated Aug 2024 (accessed 2025-09-22).",
+          "Reference [27] is G. P. Raj and N. Bhavani, ICECONF 2023 (DOI 10.1109/ICECONF57129.2023.10083945, published 2023-01-05).",
+          "Abstract of [27] (OpenAlex, read 2026-12-18; full text closed access): 'The accuracy for Group 1 is 95.66%, for Group 2 is 94.76%', where Group 1 is the YOLO algorithm (no version named) and Group 2 is a CNN."
+        ]
+      }
+    },
+    {
+      "target_id": "table1-dias-mediapipe-accuracy",
+      "in_scope": false,
+      "paper_location": "Table I, row 'Dias et al. [9], 2025, Mediapipe', Accuracy column (p. 288)",
+      "system": "Dias et al. [9], 2025, Mediapipe",
+      "experiment_id": "table1-literature",
+      "split": "As in the cited study; Table I's caption says [24], which the cited sources' dates and class counts do not support (see evidence).",
+      "metric_id": "cited-accuracy",
+      "original_value": 85.0,
+      "copied_baseline": true,
+      "result": {
+        "status": "not_produced",
+        "reason": {
+          "code": "copied_baseline",
+          "detail": "Literature score copied into Table I from reference [9]; not trained or evaluated by this paper, so not rerun under this assignment."
+        },
+        "run_ids": [],
+        "artifact_ids": [],
+        "gate_ids": [],
+        "evidence": [
+          "Table I caption: 'models tested on ISL dataset [24]'; [24] is dated Aug 2024 (accessed 2025-09-22).",
+          "Reference [9] is V. Dias et al., IITCEE 2025 (DOI 10.1109/IITCEE64140.2025.10915240, published 2025-01-16).",
+          "Abstract of [9] (OpenAlex, read 2026-12-18; full text closed access): static fingerspelling of A-Z and numerals 1-10 tested with trained subjects; 92.69% for alphabets and 85% for numerals."
+        ]
+      }
+    },
+    {
+      "target_id": "table1-proposed-accuracy",
+      "in_scope": true,
+      "paper_location": "Table I, row 'Proposed Model, YOLO-v5(model:YOLOvX)', Accuracy column (p. 288); also abstract ('classification accuracy of 0.967') and Section III-B ('mean accuracy of 96.7%')",
+      "system": "Proposed YOLOv5x",
+      "experiment_id": "proposed-yolov5x",
+      "split": "Test split of the matching Roboflow version: 505 images, 505 annotated instances, 196 classes (Section III).",
+      "metric_id": "accuracy-as-yolov5-recall",
+      "original_value": 96.7,
+      "printed_decimals": 2,
+      "copied_baseline": false,
+      "result": {
+        "status": "produced",
+        "reproduced_value": 98.6,
+        "difference": 1.9,
+        "agrees_at_printed_precision": false,
+        "run_ids": [
+          "train-s0-001"
+        ],
+        "artifact_ids": [
+          "train-s0-001-console",
+          "train-s0-001-weights-sha256sums"
+        ],
+        "gate_ids": [],
+        "evidence": [
+          "val.py 'all' row on the test split, R column, printed 0.986 (3 significant digits) x 100. The printed value fixes the accuracy only to 98.55-98.65 %; it is recorded at the precision val.py prints.",
+          "Raw output: console.log of train-s0-001, the line '  all  507  507  0.905  0.986  0.989  0.679' printed by val.py --task test --weights best.pt (conf 0.001, NMS IoU 0.6, imgsz 640) over 507 test images and 176 classes present in the test labels.",
+          "Checkpoint: best.pt (SHA-256 f22e8244...), epoch 66 of 0-99 by YOLOv5 fitness on valid."
+        ]
+      }
+    },
+    {
+      "target_id": "s3-precision",
+      "in_scope": true,
+      "paper_location": "Section III, first paragraph (p. 286): 'Precision (Pr) of 0.927'",
+      "system": "Proposed YOLOv5x",
+      "experiment_id": "proposed-yolov5x",
+      "split": "Test split of the matching Roboflow version: 505 images, 505 annotated instances, 196 classes (Section III).",
+      "metric_id": "yolov5-precision",
+      "original_value": 0.927,
+      "printed_decimals": 3,
+      "copied_baseline": false,
+      "result": {
+        "status": "produced",
+        "reproduced_value": 0.905,
+        "difference": -0.022,
+        "agrees_at_printed_precision": false,
+        "run_ids": [
+          "train-s0-001"
+        ],
+        "artifact_ids": [
+          "train-s0-001-console",
+          "train-s0-001-weights-sha256sums"
+        ],
+        "gate_ids": [],
+        "evidence": [
+          "val.py 'all' row on the test split, P column, printed 0.905.",
+          "Raw output: console.log of train-s0-001, the line '  all  507  507  0.905  0.986  0.989  0.679' printed by val.py --task test --weights best.pt (conf 0.001, NMS IoU 0.6, imgsz 640) over 507 test images and 176 classes present in the test labels.",
+          "Checkpoint: best.pt (SHA-256 f22e8244...), epoch 66 of 0-99 by YOLOv5 fitness on valid."
+        ]
+      }
+    },
+    {
+      "target_id": "s3-recall",
+      "in_scope": true,
+      "paper_location": "Section III, first paragraph (p. 286): 'Recall (R) of 0.967'",
+      "system": "Proposed YOLOv5x",
+      "experiment_id": "proposed-yolov5x",
+      "split": "Test split of the matching Roboflow version: 505 images, 505 annotated instances, 196 classes (Section III).",
+      "metric_id": "yolov5-recall",
+      "original_value": 0.967,
+      "printed_decimals": 3,
+      "copied_baseline": false,
+      "result": {
+        "status": "produced",
+        "reproduced_value": 0.986,
+        "difference": 0.019,
+        "agrees_at_printed_precision": false,
+        "run_ids": [
+          "train-s0-001"
+        ],
+        "artifact_ids": [
+          "train-s0-001-console",
+          "train-s0-001-weights-sha256sums"
+        ],
+        "gate_ids": [],
+        "evidence": [
+          "val.py 'all' row on the test split, R column, printed 0.986.",
+          "Raw output: console.log of train-s0-001, the line '  all  507  507  0.905  0.986  0.989  0.679' printed by val.py --task test --weights best.pt (conf 0.001, NMS IoU 0.6, imgsz 640) over 507 test images and 176 classes present in the test labels.",
+          "Checkpoint: best.pt (SHA-256 f22e8244...), epoch 66 of 0-99 by YOLOv5 fitness on valid."
+        ]
+      }
+    },
+    {
+      "target_id": "s3-map50",
+      "in_scope": true,
+      "paper_location": "Section III, first paragraph (p. 286): 'mAP50 of 0.985'; abstract 'mAP of 0.985'",
+      "system": "Proposed YOLOv5x",
+      "experiment_id": "proposed-yolov5x",
+      "split": "Test split of the matching Roboflow version: 505 images, 505 annotated instances, 196 classes (Section III).",
+      "metric_id": "yolov5-map50",
+      "original_value": 0.985,
+      "printed_decimals": 3,
+      "copied_baseline": false,
+      "result": {
+        "status": "produced",
+        "reproduced_value": 0.989,
+        "difference": 0.004,
+        "agrees_at_printed_precision": false,
+        "run_ids": [
+          "train-s0-001"
+        ],
+        "artifact_ids": [
+          "train-s0-001-console",
+          "train-s0-001-weights-sha256sums"
+        ],
+        "gate_ids": [],
+        "evidence": [
+          "val.py 'all' row on the test split, mAP50 column, printed 0.989.",
+          "Raw output: console.log of train-s0-001, the line '  all  507  507  0.905  0.986  0.989  0.679' printed by val.py --task test --weights best.pt (conf 0.001, NMS IoU 0.6, imgsz 640) over 507 test images and 176 classes present in the test labels.",
+          "Checkpoint: best.pt (SHA-256 f22e8244...), epoch 66 of 0-99 by YOLOv5 fitness on valid."
+        ]
+      }
+    },
+    {
+      "target_id": "s3-map50-95",
+      "in_scope": true,
+      "paper_location": "Section III, first paragraph (p. 286): 'mAP50-95 ... was 0.64'",
+      "system": "Proposed YOLOv5x",
+      "experiment_id": "proposed-yolov5x",
+      "split": "Test split of the matching Roboflow version: 505 images, 505 annotated instances, 196 classes (Section III).",
+      "metric_id": "yolov5-map50-95",
+      "original_value": 0.64,
+      "printed_decimals": 2,
+      "copied_baseline": false,
+      "result": {
+        "status": "produced",
+        "reproduced_value": 0.679,
+        "difference": 0.039,
+        "agrees_at_printed_precision": false,
+        "run_ids": [
+          "train-s0-001"
+        ],
+        "artifact_ids": [
+          "train-s0-001-console",
+          "train-s0-001-weights-sha256sums"
+        ],
+        "gate_ids": [],
+        "evidence": [
+          "val.py 'all' row on the test split, mAP50-95 column, printed 0.679; 0.68 at the paper's printed precision of 2 decimals.",
+          "Raw output: console.log of train-s0-001, the line '  all  507  507  0.905  0.986  0.989  0.679' printed by val.py --task test --weights best.pt (conf 0.001, NMS IoU 0.6, imgsz 640) over 507 test images and 176 classes present in the test labels.",
+          "Checkpoint: best.pt (SHA-256 f22e8244...), epoch 66 of 0-99 by YOLOv5 fitness on valid."
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "build-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "image_build_check",
+      "purpose": "Build the Dockerfile image on Modal (CPU only, no data) and check the environment: pip freeze, yolov5 commit, weights SHA-256, imports of train.py and val.py, a CPU load of yolov5x.pt, and YOLOv5's compute_ap (numpy trapz path).",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::build_check --run-id build-001",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-18T11:32:16Z",
+      "finished_at_utc": "2026-12-18T11:39:24Z",
+      "timing_note": "Start is the Modal app creation; the image build took 349.9 s; the check itself ran 11:39:07Z-11:39:21Z (13.1 s).",
+      "dockerfile_sha256": "208848dab7854e2744cf54ed7b1e139c145ff3bf8098059f71dba1e8331cae39",
+      "dockerfile_note": "Dockerfile as built by this run (1,211 bytes), before the auto-install variables and the logger uninstall were added; those take effect at the next image build.",
+      "modal_function_call_id": "fc-01MA4F549NHR74MG7GQ0RMFKHQ",
+      "modal_image_ids": [
+        "im-AstYz1eRg39XRmMeGrXvmk",
+        "im-i8TxIpsWtYydPMKRZdqbYk"
+      ],
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-RVeFtyhHFFf47wQSzB0DHh",
+      "sources_sha256": {
+        "scripts/modal_app.py": "297c1d00106ad696512eb2c7696fe1408cefe3715cacf40a0e0715654be47010",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "observed": {
+        "python": "3.12.3",
+        "torch": "2.11.0a0+eb65b36914.nv26.02",
+        "torch_cuda_build": "13.1",
+        "torchvision": "0.25.0a0+1e53952f.nv26.02.44259020",
+        "numpy": "2.1.0",
+        "opencv": "5.1.0",
+        "ultralytics": "8.3.203",
+        "yolov5_commit": "725b922eb16cddd396471b5a0148297b29143962",
+        "yolov5_worktree_clean": true,
+        "weights_sha256": "9f27a794fa0308e2606f90565164571d6f0a0ba18a3ce2e5e5d323b71c157859",
+        "weights_depth_multiple": 1.33,
+        "weights_nc": 80,
+        "compute_ap_smoke": 0.8725,
+        "hf_env": {
+          "HF_HOME": "/cache/huggingface",
+          "HF_HUB_CACHE": "/cache/huggingface/hub"
+        }
+      },
+      "artifact_ids": [
+        "build-001-console",
+        "build-001-execution",
+        "build-001-started",
+        "build-001-pip-freeze"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "build",
+        "number": 1,
+        "max_attempts": 4
+      },
+      "stop_policy": {
+        "declared_at_utc": "2026-12-18T11:31:13Z",
+        "max_wall_time_seconds": 3600,
+        "max_gpu_hours": null,
+        "max_cost_usd": 2.0
+      },
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-RVeFtyhHFFf47wQSzB0DHh"
+        ],
+        "gpu_count": 0,
+        "cpu": 2,
+        "memory_mib": 8192,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 0,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0038,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-18 --end 2026-12-20 -r h --show-resources --json, read 2026-12-21: rows with object_id ap-RVeFtyhHFFf47wQSzB0DHh for 2026-12-18 11:00 UTC; CPU 0.00290625, memory 0.00086870, egress 0.00001839; total 0.003793 USD. No GPU. The report bills by app ID; it does not say whether image-build time is included."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "Image built; imports, CPU load of yolov5x.pt (hash matches) and compute_ap succeeded; environment frozen.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "build-002",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "image_build_check",
+      "purpose": "Rebuild the image with YOLO_AUTOINSTALL=False, YOLOv5_AUTOINSTALL=False and the logger uninstall (CPU only, no data) and repeat build-001's environment check, extended with the auto-install variables, logger importability and ultralytics analytics/Sentry gates.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::build_check --run-id build-002",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-18T11:53:07Z",
+      "finished_at_utc": "2026-12-18T11:57:47Z",
+      "timing_note": "Start and finish are the local launch and exit; the image build took 222.1 s; the check ran 11:57:26Z-11:57:41Z (13.1 s).",
+      "modal_function_call_id": "fc-01MA4G731QP0KF17TDQTBJWDT4",
+      "modal_image_ids": [
+        "im-nZTELeRek63kLNDWZFqlgg",
+        "im-oP06W4WBRRO9iSZxi2z5Lj"
+      ],
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-Psp1uLMn4zikM87K6UvXbA",
+      "sources_sha256": {
+        "scripts/modal_app.py": "a7e2cd822cfd21697b9aab0503a388989f2c7f053c46e888f1e67823bd045e1e",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "observed": {
+        "python": "3.12.3",
+        "torch": "2.11.0a0+eb65b36914.nv26.02",
+        "torch_cuda_build": "13.1",
+        "torchvision": "0.25.0a0+1e53952f.nv26.02.44259020",
+        "numpy": "2.1.0",
+        "opencv": "5.1.0",
+        "ultralytics": "8.3.203",
+        "yolov5_commit": "725b922eb16cddd396471b5a0148297b29143962",
+        "yolov5_worktree_clean": true,
+        "weights_sha256": "9f27a794fa0308e2606f90565164571d6f0a0ba18a3ce2e5e5d323b71c157859",
+        "weights_depth_multiple": 1.33,
+        "weights_nc": 80,
+        "compute_ap_smoke": 0.8725,
+        "autoinstall_env": {
+          "YOLO_AUTOINSTALL": "False",
+          "YOLOv5_AUTOINSTALL": "False"
+        },
+        "loggers_importable": {
+          "wandb": false,
+          "comet_ml": false,
+          "clearml": false
+        },
+        "ultralytics_sync_setting": true,
+        "ultralytics_events_enabled_flag": true,
+        "sentry_sdk_importable": false,
+        "ultralytics_config_dir": "/tmp/Ultralytics",
+        "hf_env": {
+          "HF_HOME": "/cache/huggingface",
+          "HF_HUB_CACHE": "/cache/huggingface/hub"
+        }
+      },
+      "comparison_with_build_001": "Every field build-001 reported is identical. pip-freeze.txt is byte-identical (same SHA-256), as expected: it is written before the uninstall step, so the logger check above is the evidence that wandb, comet_ml and clearml are absent. New fields confirm both auto-install variables are 'False'.",
+      "artifact_ids": [
+        "build-002-console",
+        "build-002-execution",
+        "build-002-started",
+        "build-002-pip-freeze"
+      ],
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "image-rebuild",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "attempt_note": "Approved as attempt group 'build' with at most 2 attempts; recorded as group 'image-rebuild' because a group's later attempts must be retries of a failed predecessor, and build-001 succeeded under a declared maximum of 4.",
+      "stop_policy": {
+        "declared_at_utc": "2026-12-18T11:52:46Z",
+        "max_wall_time_seconds": 1800,
+        "max_gpu_hours": null,
+        "max_cost_usd": 1.0
+      },
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-Psp1uLMn4zikM87K6UvXbA"
+        ],
+        "gpu_count": 0,
+        "cpu": 2,
+        "memory_mib": 8192,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 0,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0024,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-18 --end 2026-12-20 -r h --show-resources --json, read 2026-12-21: rows with object_id ap-Psp1uLMn4zikM87K6UvXbA for 2026-12-18 11:00 UTC; CPU 0.00184421, memory 0.00055025, egress 0.00000728; total 0.002402 USD. No GPU. The report bills by app ID; it does not say whether image-build time is included."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "Image rebuilt with auto-install off and loggers uninstalled; environment check identical to build-001 plus the new fields.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "populate-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "data_population",
+      "purpose": "Verify the uploaded Roboflow v1 archive against the recorded SHA-256 and unpack it idempotently into Volume 'datasets' at roboflow-mukes-isl-p4m49/v1 with a per-file manifest and provenance (CPU only; the only writable use of 'datasets').",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::populate --run-id populate-001 --archive-sha256 9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-19T16:36:52Z",
+      "finished_at_utc": "2026-12-19T16:38:12Z",
+      "timing_note": "Start and finish are the local launch and exit; the image came from cache; data.sh ran 16:37:09Z-16:38:04Z (54.0 s).",
+      "modal_function_call_id": "fc-01MA7JKRVFQYRSVQW13GDHTVWB",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-gSDni2HL6r7z1cLPsziaYd",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "a7e2cd822cfd21697b9aab0503a388989f2c7f053c46e888f1e67823bd045e1e",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "observed": {
+        "archive_sha256_verified": "9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911",
+        "archive_sha256_how": "data.sh computes sha256sum of the uploaded archive on Modal and exits 1 before unpacking unless it equals the expected value passed on the command line; the run unpacked and exited 0, so the computed hash equalled 9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911. The computed value is not printed separately in console.log; provenance.json records the verified value.",
+        "uploaded_size_bytes": 388252462,
+        "file_count": 26595,
+        "manifest_sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+        "files_per_split": {
+          "train": {
+            "images": 12284,
+            "labels": 12284
+          },
+          "valid": {
+            "images": 505,
+            "labels": 505
+          },
+          "test": {
+            "images": 507,
+            "labels": 507
+          }
+        },
+        "root_files": [
+          "data.yaml",
+          "README.dataset.txt",
+          "README.roboflow.txt"
+        ]
+      },
+      "artifact_ids": [
+        "populate-001-console",
+        "populate-001-execution",
+        "populate-001-started",
+        "populate-001-pip-freeze",
+        "dataset-v1-manifest",
+        "dataset-v1-provenance"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "populate",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "stop_policy": {
+        "declared_at_utc": "2026-12-19T16:36:44Z",
+        "max_wall_time_seconds": 1800,
+        "max_gpu_hours": null,
+        "max_cost_usd": 1.0
+      },
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-gSDni2HL6r7z1cLPsziaYd"
+        ],
+        "gpu_count": 0,
+        "cpu": 2,
+        "memory_mib": 4096,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 0,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0024,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-18 --end 2026-12-20 -r h --show-resources --json, read 2026-12-21: rows with object_id ap-gSDni2HL6r7z1cLPsziaYd for 2026-12-19 16:00 UTC; CPU 0.00180068, memory 0.00060911; total 0.002410 USD. No GPU. The report bills by app ID; it does not say whether image-build time is included."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "Archive hash verified; 26,595 files unpacked with MANIFEST.sha256 and provenance.json; file counts match the Roboflow page (12,284 / 505 / 507).",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "data-check-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "data_check",
+      "purpose": "CPU data check of the populated v1 export with Volume 'datasets' mounted read-only: manifest verification, data.yaml classes, per-split image and label counts, YOLOv5 verify_image_label and LoadImagesAndLabels keep/drop counts, label counts and class coverage, full image decoding, and exact-hash duplicate images across and within splits.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::data_check --run-id data-check-001",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-19T16:40:44Z",
+      "finished_at_utc": "2026-12-19T16:43:47Z",
+      "timing_note": "Start and finish are the local launch and exit; the image came from cache; the check ran 16:41:20Z-16:43:39Z (138.6 s).",
+      "modal_function_call_id": "fc-01MA7JTX54Z4HZH9AMAR6BENJ6",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-YAfozoGN5y7EaWLq0YpXx0",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "a7e2cd822cfd21697b9aab0503a388989f2c7f053c46e888f1e67823bd045e1e",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "observed": {
+        "manifest_mismatched": 0,
+        "nc": 195,
+        "images": {
+          "train": 12284,
+          "valid": 505,
+          "test": 507
+        },
+        "yolov5_loader_kept": {
+          "train": 12284,
+          "valid": 505,
+          "test": 507
+        },
+        "dropped": 0,
+        "decode_failures": 0,
+        "instances": {
+          "train": 12284,
+          "valid": 505,
+          "test": 507
+        },
+        "classes_present": {
+          "train": 195,
+          "valid": 183,
+          "test": 176
+        },
+        "cross_split_duplicate_groups": 0,
+        "within_split_duplicate_groups": 9,
+        "loader_hypothesis_12282_505": "not supported: no image is dropped"
+      },
+      "artifact_ids": [
+        "data-check-001-console",
+        "data-check-001-execution",
+        "data-check-001-started",
+        "data-check-001-pip-freeze",
+        "data-check-001-report"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "data-check",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "stop_policy": {
+        "declared_at_utc": "2026-12-19T16:40:44Z",
+        "max_wall_time_seconds": 3600,
+        "max_gpu_hours": null,
+        "max_cost_usd": 1.0
+      },
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-YAfozoGN5y7EaWLq0YpXx0"
+        ],
+        "gpu_count": 0,
+        "cpu": 8,
+        "memory_mib": 16384,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 0,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.0241,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-18 --end 2026-12-20 -r h --show-resources --json, read 2026-12-21: rows with object_id ap-YAfozoGN5y7EaWLq0YpXx0 for 2026-12-19 16:00 UTC; CPU 0.01800814, memory 0.00609155, egress 0.00000000; total 0.024100 USD. No GPU. The report bills by app ID; it does not say whether image-build time is included."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "Manifest verified; YOLOv5's loader keeps all 12,284 / 505 / 507 images; 195 classes, 176 in test; no cross-split duplicates; 9 duplicate pairs within train.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      },
+      "declaration_note": "The ceiling declaration and the launch were issued in one agent message and executed in order: the declaration command started at 2026-12-19T16:40:44.672Z and returned at 16:40:44.765Z; the launch command started at 16:40:44.814Z (session transcript call-started and tool-result timestamps). Both therefore print 16:40:44Z at one-second resolution; the declaration preceded the launch by about 0.05 s."
+    },
+    {
+      "run_id": "preflight-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "preflight",
+      "purpose": "Representative preflight of the exact recipe on the real data and weights: train.py seed 0 for 2 epochs; SIGKILL of the process group once epoch 1's best.pt was written; train.py --resume; checkpoint hashing; val.py on the full test split (primary) and valid, each with top-1. Approved by the assignee on 2026-12-19 with full-test evaluation.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::preflight --run-id preflight-001 --wall-seconds 5100",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-19T16:57:35Z",
+      "finished_at_utc": "2026-12-19T17:05:34Z",
+      "timing_note": "Start and finish are the local launch and exit; image from cache; run.py ran 16:57:52Z-17:05:26Z (454.3 s): first train.py start to kill 205.4 s (startup, epoch 1, its validation and checkpoint save); resume to finish 198.8 s (startup, epoch 2, final validation of best.pt); both evaluations with top-1 49.1 s. The command timeout was 5,100 s, 300 s under the 5,400 s ceiling to leave room for container start.",
+      "modal_function_call_id": "fc-01MA7KSRNH4STGGS9HGKYMN8RC",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-Z2rro8CdbDxPSdraRnxoOf",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "fdbf26505a19f6fa18831bd91384185c9b45a6045901797a058bfac331b9928c",
+        "scripts/run.py": "7cbd4b59751caa40612bb671486f11ea0d9f7de9913b8f59b55b9dc2d1826f22",
+        "scripts/top1.py": "34adf78190b6d5bda85de1be274c3488cf2be31c2d7abcf57675edb6c184fa16",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "config": {
+        "seed": 0,
+        "epochs": 2,
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "SGD",
+        "hyp": "data/hyps/hyp.scratch-low.yaml",
+        "weights": "/opt/weights/yolov5x.pt",
+        "workers": 8,
+        "eval": "val.py --task test and --task val, conf 0.001, NMS IoU 0.6, imgsz 640, --save-txt --save-conf --verbose"
+      },
+      "observed": {
+        "gpu": "NVIDIA L40S, 46,068 MiB (YOLOv5 reports 45,509 MiB), driver 620.70.10",
+        "peak_gpu_memory_mib": 16058,
+        "yolov5_gpu_mem_reported": "14.2G (torch reserved)",
+        "train_iterations_per_epoch": 768,
+        "train_throughput": "4.85 it/s; 2:38 per epoch of training (768 iterations at batch 16)",
+        "epoch_seconds": "about 162 s including the in-training validation on valid (train.py: '1 epochs completed in 0.045 hours')",
+        "evaluation_seconds": "val.py batches 13 s per split (16 batches of 32; 7.2 ms inference, 0.8 ms NMS per image); about 25 s per split including model load and top-1",
+        "determinism": "train.py called init_seeds(seed + 1 + RANK, deterministic=True): with torch 2.11 this sets torch.use_deterministic_algorithms(True) without warn_only, cudnn.deterministic and CUBLAS_WORKSPACE_CONFIG; no operation raised a nondeterminism error in either training process. Bitwise repeatability was not tested (no second identical run).",
+        "dataloader_workers": "'Using 8 dataloader workers' in both training processes and in val.py; no worker or shared-memory errors",
+        "amp": "AMP check passed on the repository's bus.jpg; training used AMP",
+        "resume": "The process group was killed 205 s after start, after epoch 1's last.pt and best.pt were written; last.pt held epoch 0. train.py --resume printed 'Resuming training from .../last.pt from epoch 1 to 2 total epochs', transferred 745/745 tensors from last.pt, read the dataset and settings from the run's opt.yaml, and results.csv ended with 2 epoch rows. Upstream behaviour: on resume train.py re-seeds with the same seed, so the resumed epoch's data order is not the one an uninterrupted run would have used.",
+        "transfer_from_coco": "Transferred 739/745 items from yolov5x.pt (the 6 detection-head tensors depend on nc and are reinitialised for 195 classes); AutoAnchor kept the default anchors (BPR 1.000)",
+        "checkpoints_sha256": {
+          "best.pt": "1dc5795cd71abe85bb7919d2741e47d4016ed69b22cbc29f02f4ffea8973734a",
+          "last.pt": "3a83446683da90294cfddd79fa80418ae26cb3577b6b4d63331e085af1c44f20"
+        },
+        "checkpoint_bytes": 175732147,
+        "warnings": "torch FutureWarnings for torch.cuda.amp.autocast and GradScaler on every step (deprecated API, still functional); the read-only label-cache warning. TQDM_MININTERVAL does not throttle YOLOv5's bars because train.py calls set_description each step, so the console grows about 0.29 MB per epoch.",
+        "prediction_files": "val.py saved 507 (test) and 505 (valid) prediction files: every image had at least one detection after NMS",
+        "verified_archive_sha256_from_provenance_json": "9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911"
+      },
+      "preflight_evidence": {
+        "label": "preflight evidence: a 2-epoch model; never a target result or result pair, and never used to change any setting",
+        "test_all_classes": {
+          "images": 507,
+          "instances": 507,
+          "P": 0.829,
+          "R": 0.145,
+          "mAP50": 0.279,
+          "mAP50_95": 0.153
+        },
+        "valid_all_classes": {
+          "images": 505,
+          "instances": 505,
+          "P": 0.84,
+          "R": 0.15,
+          "mAP50": 0.273,
+          "mAP50_95": 0.15
+        },
+        "top1_test": {
+          "images": 507,
+          "correct": 102,
+          "no_detection": 0
+        },
+        "top1_valid": {
+          "images": 505,
+          "correct": 100,
+          "no_detection": 0
+        }
+      },
+      "artifact_ids": [
+        "preflight-001-console",
+        "preflight-001-execution",
+        "preflight-001-started",
+        "preflight-001-preflight",
+        "preflight-001-gpu",
+        "preflight-001-results-csv",
+        "preflight-001-opt",
+        "preflight-001-weights-sha256sums",
+        "preflight-001-top1-test",
+        "preflight-001-top1-val",
+        "preflight-001-data-yaml"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "preflight",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "stop_policy": {
+        "declared_at_utc": "2026-12-19T16:57:24Z",
+        "max_wall_time_seconds": 5400,
+        "max_gpu_hours": 1.5,
+        "max_cost_usd": 6.0
+      },
+      "evidence_rule": "Preflight metrics are labelled preflight evidence: never recorded as target results or result pairs and never used to change any setting. The only permitted changes after the preflight are compatibility fixes, recorded as patches and gated with the assignee before any full run.",
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-Z2rro8CdbDxPSdraRnxoOf"
+        ],
+        "gpu_type": "L40S",
+        "gpu_count": 1,
+        "cpu": 8,
+        "memory_mib": 32768,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 0.1292,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 0.339,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-19 --end 2026-12-20 -r h --show-resources --json, read 2026-12-19 after the run: rows with object_id ap-Z2rro8CdbDxPSdraRnxoOf for 16:00 and 17:00 UTC; L40S 0.07527 + 0.18174 = 0.25701 USD, CPU 0.04891, memory 0.03306, egress < 0.00001; total 0.33898 USD. GPU-hours = L40S cost / 1.99 USD per L40S-hour (Modal pricing read 2026-12-18)."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "Real data and weights loaded; 2 epochs trained with a simulated crash after epoch 1 and a verified resume; checkpoints hashed; val.py and top-1 ran on the full test split and on valid. No compatibility patch was needed.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "train-s0-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "full_run",
+      "purpose": "Primary seed-0 full run: run.py train --seed 0: train.py defaults as in preflight-001 with 100 epochs (weights yolov5x.pt v7.0, hyp.scratch-low, SGD, batch 16, 640 px); hash checkpoints; evaluate best.pt with val.py --task test (primary) and --task val (extra evidence), each with top-1, in the same container. Command timeout 24,900 s (300 s under the wall ceiling for container start). Approved by the assignee on 2026-12-19.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::train --run-id train-s0-001 --seed 0 --wall-seconds 24900",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-19T17:12:36Z",
+      "finished_at_utc": "2026-12-19T21:37:16Z",
+      "timing_note": "Start and finish are the local detached launch and client exit (15,880 s). run.py ran 17:12:55Z-21:37:04Z (15,848.8 s, execution.json): train.py printed '100 epochs completed in 4.384 hours' (about 158 s per epoch including validation on valid), then the final in-training validation of best.pt, val.py --task test with top-1, and val.py --task val with top-1 (about 25 s each).",
+      "modal_function_call_id": "fc-01MA7MN8RHRJBC0Z7Y90QCPEYB",
+      "modal_task_id": "ta-01MA7MN91BG4EKGQ07XK7E816R",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-vLqIWEr5L0HoIrKk4RAUvn",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "fdbf26505a19f6fa18831bd91384185c9b45a6045901797a058bfac331b9928c",
+        "scripts/run.py": "649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1",
+        "scripts/top1.py": "34adf78190b6d5bda85de1be274c3488cf2be31c2d7abcf57675edb6c184fa16",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "change_since_preflight": "run.py train and resume now call the existing evaluate step on best.pt after training, so training and evaluation run in one approved launch; no training or evaluation setting changed.",
+      "config": {
+        "seed": 0,
+        "epochs": 100,
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "SGD",
+        "hyp": "data/hyps/hyp.scratch-low.yaml",
+        "weights": "/opt/weights/yolov5x.pt",
+        "workers": 8,
+        "checkpoint": "best.pt by YOLOv5 fitness (0.1 mAP50 + 0.9 mAP50-95) on valid",
+        "eval": "val.py --task test (primary) and --task val (extra evidence), conf 0.001, NMS IoU 0.6, imgsz 640, FP32, --save-txt --save-conf --verbose; top1.py on each prediction folder"
+      },
+      "observed": {
+        "gpu": "NVIDIA L40S, 46,068 MiB, driver 620.70.10 (gpu.csv, 1,057 samples at 15 s)",
+        "peak_gpu_memory_mib": 16872,
+        "epochs_completed": 100,
+        "training_hours_reported": 4.384,
+        "best_epoch": "66 (0-based; results.csv row with the highest fitness): valid P 0.91677, R 0.97521, mAP50 0.98639, mAP50-95 0.6733",
+        "transfer_from_coco": "Transferred 739/745 items from yolov5x.pt; AutoAnchor kept the default anchors (BPR 1.000)",
+        "dataloader_workers": "8, no worker errors",
+        "checkpoints_sha256": {
+          "best.pt": "f22e8244b13125c9bcb775197c1e3da9a29d9c97bad59d43d09d08c409f6a3e7",
+          "last.pt": "ae989bf485e84f4a4dc577e96f9fc0c8066ae82aea061df6eb431d58068261c4"
+        },
+        "checkpoint_location": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/train/weights/ (optimizer stripped, 175.7 MB each; kept on the results volume, not published: AGPL-3.0)",
+        "prediction_files": "val.py saved 507 (test) and 505 (valid) prediction files under test/labels and val/labels on the results volume; every image had at least one detection",
+        "resume_used": false,
+        "network": "As in preflight-001: train.py's git fetch ('out of date by 164 commits'), Arial.ttf from github.com/ultralytics/assets and from ultralytics.com/assets; no weights or data downloaded.",
+        "warnings": "76,803 torch FutureWarning lines (deprecated torch.cuda.amp API, functional) and the read-only label-cache warning; no traceback or error.",
+        "log_size_bytes": 24581140
+      },
+      "extra_evidence": {
+        "label": "Extra evidence only, never target results: valid-split metrics and per-image top-1 accuracy, as declared before any score.",
+        "valid_all_classes_val_py": {
+          "images": 505,
+          "instances": 505,
+          "classes_present": 183,
+          "P": 0.917,
+          "R": 0.975,
+          "mAP50": 0.986,
+          "mAP50_95": 0.674
+        },
+        "valid_all_classes_in_training_final_validation": {
+          "P": 0.917,
+          "R": 0.975,
+          "mAP50": 0.987,
+          "mAP50_95": 0.673,
+          "note": "train.py's own final validation of best.pt (half precision, batch 32); the standalone val.py run above is FP32."
+        },
+        "test_all_classes_val_py": {
+          "images": 507,
+          "instances": 507,
+          "classes_present": 176,
+          "P": 0.905,
+          "R": 0.986,
+          "mAP50": 0.989,
+          "mAP50_95": 0.679
+        },
+        "top1_test": {
+          "images": 507,
+          "correct": 507,
+          "no_detection": 0,
+          "accuracy": 1.0
+        },
+        "top1_valid": {
+          "images": 505,
+          "correct": 505,
+          "no_detection": 0,
+          "accuracy": 1.0
+        },
+        "precision_note": "val.py prints P, R and mAP with 3 significant digits; no more precise value was saved."
+      },
+      "artifact_ids": [
+        "train-s0-001-console",
+        "train-s0-001-execution",
+        "train-s0-001-started",
+        "train-s0-001-gpu",
+        "train-s0-001-data-yaml",
+        "train-s0-001-results-csv",
+        "train-s0-001-opt",
+        "train-s0-001-hyp",
+        "train-s0-001-weights-sha256sums",
+        "train-s0-001-top1-test",
+        "train-s0-001-top1-val",
+        "train-s0-001-pip-freeze"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "train-seed0",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "attempt_note": "A second attempt is allowed only as a resume from this run's verified last.pt.",
+      "stop_policy": {
+        "declared_at_utc": "2026-12-19T17:12:23Z",
+        "max_wall_time_seconds": 25200,
+        "max_gpu_hours": 7.0,
+        "max_cost_usd": 20.0
+      },
+      "stop_policy_scope": "Total for attempt group train-seed0, including any resume.",
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-vLqIWEr5L0HoIrKk4RAUvn"
+        ],
+        "gpu_type": "L40S",
+        "gpu_count": 1,
+        "cpu": 8,
+        "memory_mib": 32768,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 4.4061,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 11.563,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-19 --end 2026-12-20 -r h --show-resources --json, read 2026-12-19 after the run: rows with object_id ap-vLqIWEr5L0HoIrKk4RAUvn for 17:00-21:00 UTC; L40S 1.56547 + 1.99000 + 1.99000 + 1.99000 + 1.23269 = 8.76816 USD, CPU 1.66727, memory 1.12796, egress < 0.00001; total 11.56339 USD. GPU-hours = L40S cost / 1.99 USD per L40S-hour."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "100 epochs trained without interruption; best.pt evaluated with val.py on test (primary) and valid, with top-1. Within the declared group ceilings: 15,880 s of 25,200 s wall, 4.41 of 7 GPU-hours, 11.56 of 20 USD. No resume needed, so attempt 2 was not used.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "train-s1-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "full_run",
+      "role": "variance evidence only: seed 0 (train-s0-001) stays the primary run and alone forms the result pairs; no run is chosen by its score",
+      "purpose": "Variance evidence only: run.py train --seed 1: the identical recipe and sources as train-s0-001 except the seed (100 epochs, yolov5x.pt v7.0, hyp.scratch-low, SGD, batch 16, 640 px); hash checkpoints; evaluate best.pt with val.py --task test and --task val, each with top-1, in the same container. Command timeout 24,900 s. Approved by the assignee, 2026-12-19, after train-s0-001 finished; seed 2 not approved.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::train --run-id train-s1-001 --seed 1 --wall-seconds 24900",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-19T23:33:11Z",
+      "finished_at_utc": "2026-12-20T04:01:56Z",
+      "timing_note": "Start is the local detached launch; finish is run.py's end in execution.json, because the local launch client was cut off when the agent session ended (its log holds only the dashboard link, no exit line). The remote run was detached and unaffected: run.py ran 23:33:27Z-04:01:56Z (16,107.9 s), exit code 0; train.py printed '100 epochs completed in 4.457 hours'.",
+      "launch_client_note": "The local `modal run --detach` client process was stopped when the previous agent session ended, before the run finished. Detached runs continue without the client; completion was established from execution.json and the results volume on 2026-12-20.",
+      "modal_function_call_id": "fc-01MA8AE6YGN7FSD9VK7PBHQKBQ",
+      "modal_task_id": "ta-01MA8AE7AF2DGTKDMWHKK7SY9R",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-PMqYfxJiEvUs4H8AMqyxEW",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "fdbf26505a19f6fa18831bd91384185c9b45a6045901797a058bfac331b9928c",
+        "scripts/run.py": "649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1",
+        "scripts/top1.py": "34adf78190b6d5bda85de1be274c3488cf2be31c2d7abcf57675edb6c184fa16",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "config": {
+        "seed": 1,
+        "epochs": 100,
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "SGD",
+        "hyp": "data/hyps/hyp.scratch-low.yaml",
+        "weights": "/opt/weights/yolov5x.pt",
+        "workers": 8,
+        "checkpoint": "best.pt by YOLOv5 fitness (0.1 mAP50 + 0.9 mAP50-95) on valid",
+        "eval": "val.py --task test (primary) and --task val (extra evidence), conf 0.001, NMS IoU 0.6, imgsz 640, FP32, --save-txt --save-conf --verbose; top1.py on each prediction folder"
+      },
+      "observed": {
+        "gpu": "NVIDIA L40S, 46,068 MiB, driver 620.70.10 (gpu.csv, 1,073 samples at 15 s)",
+        "peak_gpu_memory_mib": 16872,
+        "epochs_completed": 100,
+        "training_hours_reported": 4.457,
+        "best_epoch": "98 (0-based; results.csv row with the highest fitness): valid P 0.92853, R 0.97341, mAP50 0.98512, mAP50-95 0.67534",
+        "transfer_from_coco": "Transferred 739/745 items from yolov5x.pt; AutoAnchor kept the default anchors (BPR 1.000)",
+        "dataloader_workers": "8, no worker errors",
+        "checkpoints_sha256": {
+          "best.pt": "674f03da961e407b410fa65a0f0a4926c3e4987371197c9c47328dd0e33bb73d",
+          "last.pt": "39d682449d2cbb5b6367990b957c870009a9e6246b017b899bca8d7a65bc5594"
+        },
+        "checkpoint_location": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/train/weights/ (optimizer stripped; kept on the results volume, not published: AGPL-3.0)",
+        "prediction_files": "val.py saved 507 (test) and 505 (valid) prediction files; every image had at least one detection",
+        "resume_used": false,
+        "network": "As in train-s0-001: train.py's git fetch ('out of date by 164 commits') and the two Arial.ttf downloads; no weights or data downloaded.",
+        "warnings": "76,803 torch FutureWarning lines (deprecated torch.cuda.amp API) and the read-only label-cache warning; no traceback or error.",
+        "log_size_bytes": 24597498
+      },
+      "variance_evidence": {
+        "label": "Variance evidence only: never target results or result pairs, and never used to choose a run; seed 0 (train-s0-001) alone forms the pairs.",
+        "test_all_classes_val_py": {
+          "images": 507,
+          "instances": 507,
+          "classes_present": 176,
+          "P": 0.92,
+          "R": 0.981,
+          "mAP50": 0.988,
+          "mAP50_95": 0.677
+        },
+        "valid_all_classes_val_py": {
+          "images": 505,
+          "instances": 505,
+          "classes_present": 183,
+          "P": 0.929,
+          "R": 0.973,
+          "mAP50": 0.985,
+          "mAP50_95": 0.675
+        },
+        "valid_all_classes_in_training_final_validation": {
+          "P": 0.929,
+          "R": 0.973,
+          "mAP50": 0.985,
+          "mAP50_95": 0.675
+        },
+        "top1_test": {
+          "images": 507,
+          "correct": 507,
+          "no_detection": 0,
+          "accuracy": 1.0
+        },
+        "top1_valid": {
+          "images": 505,
+          "correct": 504,
+          "no_detection": 0,
+          "accuracy": 0.998019801980198
+        },
+        "precision_note": "val.py prints 3 significant digits; P 0.92 is printed as '0.92' (0.920)."
+      },
+      "artifact_ids": [
+        "train-s1-001-console",
+        "train-s1-001-execution",
+        "train-s1-001-started",
+        "train-s1-001-gpu",
+        "train-s1-001-data-yaml",
+        "train-s1-001-results-csv",
+        "train-s1-001-opt",
+        "train-s1-001-hyp",
+        "train-s1-001-weights-sha256sums",
+        "train-s1-001-top1-test",
+        "train-s1-001-top1-val",
+        "train-s1-001-pip-freeze"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "train-seed1",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "attempt_note": "A second attempt is allowed only as a resume from this run's verified last.pt.",
+      "stop_policy": {
+        "declared_at_utc": "2026-12-19T23:31:44Z",
+        "max_wall_time_seconds": 25200,
+        "max_gpu_hours": 7.0,
+        "max_cost_usd": 20.0
+      },
+      "stop_policy_scope": "Total for attempt group train-seed1, including any resume.",
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-PMqYfxJiEvUs4H8AMqyxEW"
+        ],
+        "gpu_type": "L40S",
+        "gpu_count": 1,
+        "cpu": 8,
+        "memory_mib": 32768,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 4.4899,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 11.783,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-19 --end 2026-12-21 -r h --show-resources --json, read 2026-12-20: rows with object_id ap-PMqYfxJiEvUs4H8AMqyxEW for 2026-12-19 23:00 to 2026-12-20 04:00 UTC; L40S 0.88225 + 1.99000 + 1.99000 + 1.99000 + 1.99000 + 0.09257 = 8.93481 USD, CPU 1.69896, memory 1.14940, egress < 0.00001; total 11.78318 USD. GPU-hours = L40S cost / 1.99 USD per L40S-hour."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "100 epochs trained without interruption; best.pt evaluated with val.py on test and valid, with top-1. Within the declared group ceilings: 16,125 s of 25,200 s wall (launch to run.py end), 4.49 of 7 GPU-hours, 11.78 of 20 USD. No resume needed.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    },
+    {
+      "run_id": "train-s2-001",
+      "agent_ids": [
+        "reproduction-agent"
+      ],
+      "kind": "full_run",
+      "role": "variance evidence only: seed 0 (train-s0-001) stays the primary run and alone forms the result pairs; no run is chosen by its score",
+      "purpose": "Variance evidence only: run.py train --seed 2: the identical recipe and sources as train-s0-001 and train-s1-001 except the seed (100 epochs, yolov5x.pt v7.0, hyp.scratch-low, SGD, batch 16, 640 px); hash checkpoints; evaluate best.pt with val.py --task test and --task val, each with top-1, in the same container. Command timeout 24,900 s. Approved by the assignee, 2026-12-20; launched before seed 1's metrics were opened.",
+      "command": ".agents/skills/reproduce-paper/scripts/modal_repro_sign.sh run --detach papers/thakuria-2025-isl-yolov5/scripts/modal_app.py::train --run-id train-s2-001 --seed 2 --wall-seconds 24900",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-20T21:34:40Z",
+      "finished_at_utc": "2026-12-21T01:57:25Z",
+      "timing_note": "Start is the local detached launch; finish is run.py's end in execution.json. run.py ran 21:34:49Z-01:57:25Z (15,755.5 s), exit code 0; train.py printed '100 epochs completed in 4.360 hours'. The local launch client printed 'WARNING: Logs may not be continuous' and 'App completed', and exited with code 0 at 2026-12-21T08:01:56Z, about 6 h after the run ended, while still waiting for the remote log stream; the remote run was unaffected.",
+      "modal_function_call_id": "fc-01MAAP1RM971K7AKSJSNVRSGXV",
+      "modal_task_id": "ta-01MAAP1S0B3VAHENN8Y2TY10TR",
+      "dashboard": "https://modal.com/apps/repro-sign/main/ap-0msJAVgFqniFzye1sgu615",
+      "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+      "sources_sha256": {
+        "scripts/modal_app.py": "fdbf26505a19f6fa18831bd91384185c9b45a6045901797a058bfac331b9928c",
+        "scripts/run.py": "649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1",
+        "scripts/top1.py": "34adf78190b6d5bda85de1be274c3488cf2be31c2d7abcf57675edb6c184fa16",
+        "scripts/data.sh": "16c41ea0c344a10b67bfd8dca6d5f309b22082b6c13c6e603ab50667dd102956",
+        "scripts/data_check.py": "a145f2da7e2ff32229e82d2bebd1b3f7dde8c25be7910beab56adaae20cbef91"
+      },
+      "config": {
+        "seed": 2,
+        "epochs": 100,
+        "batch_size": 16,
+        "imgsz": 640,
+        "optimizer": "SGD",
+        "hyp": "data/hyps/hyp.scratch-low.yaml",
+        "weights": "/opt/weights/yolov5x.pt",
+        "workers": 8,
+        "checkpoint": "best.pt by YOLOv5 fitness (0.1 mAP50 + 0.9 mAP50-95) on valid",
+        "eval": "val.py --task test (primary) and --task val (extra evidence), conf 0.001, NMS IoU 0.6, imgsz 640, FP32, --save-txt --save-conf --verbose; top1.py on each prediction folder"
+      },
+      "observed": {
+        "gpu": "NVIDIA L40S, 46,068 MiB, driver 620.70.10 (gpu.csv, 1,046 samples at 15 s)",
+        "peak_gpu_memory_mib": 16920,
+        "epochs_completed": 100,
+        "training_hours_reported": 4.36,
+        "best_epoch": "62 (0-based; results.csv row with the highest fitness): valid P 0.90028, R 0.97963, mAP50 0.98384, mAP50-95 0.67399",
+        "transfer_from_coco": "Transferred 739/745 items from yolov5x.pt; AutoAnchor kept the default anchors",
+        "dataloader_workers": "8, no worker errors",
+        "checkpoints_sha256": {
+          "best.pt": "746b173c3f8064b96b66e634ea47924b86f4712e7e35d006186b03417639a21c",
+          "last.pt": "5028eb53510841e26e5cfa47ce0c60066471452db43c5297d6dc59e4b1f3454e"
+        },
+        "checkpoint_location": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/train/weights/ (optimizer stripped; kept on the results volume, not published: AGPL-3.0)",
+        "prediction_files": "val.py saved 507 (test) and 505 (valid) prediction files; every image had at least one detection",
+        "resume_used": false,
+        "network": "train.py's git fetch printed a new upstream master commit ('7b7e2590..8d827016 master -> origin/master') and 'out of date by 165 commits'; the fetch updates only the remote-tracking reference in the ephemeral container, and the checkout stayed at the pinned commit. Two Arial.ttf downloads as before; no weights or data downloaded.",
+        "warnings": "76,803 torch FutureWarning lines (deprecated torch.cuda.amp API) and the read-only label-cache warning; no traceback or error.",
+        "log_size_bytes": 24577792
+      },
+      "variance_evidence": {
+        "label": "Variance evidence only: never target results or result pairs, and never used to choose a run; seed 0 (train-s0-001) alone forms the pairs.",
+        "test_all_classes_val_py": {
+          "images": 507,
+          "instances": 507,
+          "classes_present": 176,
+          "P": 0.917,
+          "R": 0.975,
+          "mAP50": 0.985,
+          "mAP50_95": 0.676
+        },
+        "valid_all_classes_val_py": {
+          "images": 505,
+          "instances": 505,
+          "classes_present": 183,
+          "P": 0.9,
+          "R": 0.98,
+          "mAP50": 0.983,
+          "mAP50_95": 0.673
+        },
+        "valid_all_classes_in_training_final_validation": {
+          "P": 0.9,
+          "R": 0.98,
+          "mAP50": 0.983,
+          "mAP50_95": 0.674
+        },
+        "top1_test": {
+          "images": 507,
+          "correct": 506,
+          "no_detection": 0,
+          "accuracy": 0.9980276134122288
+        },
+        "top1_valid": {
+          "images": 505,
+          "correct": 504,
+          "no_detection": 0,
+          "accuracy": 0.998019801980198
+        },
+        "precision_note": "val.py prints 3 significant digits; valid P '0.9' and R '0.98' are 0.900 and 0.980."
+      },
+      "artifact_ids": [
+        "train-s2-001-console",
+        "train-s2-001-execution",
+        "train-s2-001-started",
+        "train-s2-001-gpu",
+        "train-s2-001-data-yaml",
+        "train-s2-001-results-csv",
+        "train-s2-001-opt",
+        "train-s2-001-hyp",
+        "train-s2-001-weights-sha256sums",
+        "train-s2-001-top1-test",
+        "train-s2-001-top1-val",
+        "train-s2-001-pip-freeze"
+      ],
+      "recording": {
+        "mode": "contemporaneous",
+        "source_record_sha256": null,
+        "unknown_fields": []
+      },
+      "attempt": {
+        "group_id": "train-seed2",
+        "number": 1,
+        "max_attempts": 2
+      },
+      "attempt_note": "A second attempt is allowed only as a resume from this run's verified last.pt.",
+      "stop_policy": {
+        "declared_at_utc": "2026-12-20T21:33:45Z",
+        "max_wall_time_seconds": 25200,
+        "max_gpu_hours": 7.0,
+        "max_cost_usd": 20.0
+      },
+      "stop_policy_scope": "Total for attempt group train-seed2, including any resume.",
+      "compute": {
+        "platform": "modal",
+        "modal_profile": "repro-sign",
+        "modal_app_ids": [
+          "ap-0msJAVgFqniFzye1sgu615"
+        ],
+        "gpu_type": "L40S",
+        "gpu_count": 1,
+        "cpu": 8,
+        "memory_mib": 32768,
+        "shared_cache": {
+          "modal_volume": "huggingface-cache",
+          "mount_path": "/cache/huggingface",
+          "environment": {
+            "HF_HOME": "/cache/huggingface",
+            "HF_HUB_CACHE": "/cache/huggingface/hub"
+          }
+        },
+        "usage": {
+          "gpu_hours": 4.4059,
+          "gpu_hours_basis": "measured",
+          "cost_usd": 11.563,
+          "cost_basis": "billed",
+          "source": "modal_repro_sign.sh billing report --start 2026-12-20 --end 2026-12-22 -r h --show-resources --json, read 2026-12-21: rows with object_id ap-0msJAVgFqniFzye1sgu615 for 2026-12-20 21:00 to 2026-12-21 01:00 UTC; L40S 0.83580 + 1.99000 + 1.99000 + 1.99018 + 1.96185 = 8.76783 USD, CPU 1.66721, memory 1.12792, egress < 0.00001; total 11.56297 USD. GPU-hours = L40S cost / 1.99 USD per L40S-hour."
+        }
+      },
+      "terminal": {
+        "state": "succeeded",
+        "reason_code": "completed",
+        "detail": "100 epochs trained without interruption; best.pt evaluated with val.py on test and valid, with top-1. Within the declared group ceilings: 15,765 s of 25,200 s wall (launch to run.py end), 4.41 of 7 GPU-hours, 11.56 of 20 USD. No resume needed.",
+        "failure_class": null,
+        "retry_decision": "not_needed",
+        "gate_ids": []
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "build-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-001/console.log",
+      "sha256": "4d00dd58f26a275afe07f1e494054a95aa160bb6ea603750352293b21a5dc86d",
+      "size_bytes": 990
+    },
+    {
+      "artifact_id": "build-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-001/execution.json",
+      "sha256": "ef1680d45e05ead6f21fa7a422e8a107507143281d8fd06c9fb6cf083ad62b3c",
+      "size_bytes": 2282
+    },
+    {
+      "artifact_id": "build-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-001/started.json",
+      "sha256": "2a2d6479ae5e3b85a57b093888331eba4213eb6e4dbf50f42e69ed132d8e191d",
+      "size_bytes": 1902
+    },
+    {
+      "artifact_id": "build-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "build-002-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-002/console.log",
+      "sha256": "e01fe88e8948846f76c6aae58472db99217dca7cd278cf0fce2b86f27c8afd70",
+      "size_bytes": 1341
+    },
+    {
+      "artifact_id": "build-002-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-002/execution.json",
+      "sha256": "2df84aada6e7ad97d13e835a81c14728bdbacabe29a4ffdef3e2f58549ab2e62",
+      "size_bytes": 2938
+    },
+    {
+      "artifact_id": "build-002-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-002/started.json",
+      "sha256": "92aff777185a0ddc55e028ab061db6261642bffc5de3847440b9a32abe509667",
+      "size_bytes": 2558
+    },
+    {
+      "artifact_id": "build-002-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/build-002/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "populate-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/populate-001/console.log",
+      "sha256": "5b8c83c1e5206562469c405c1c85fac8fb2e3ff88fb891bd9e57ded8d0cf6f18",
+      "size_bytes": 48
+    },
+    {
+      "artifact_id": "populate-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/populate-001/execution.json",
+      "sha256": "6d37814b6e76f6c7d2ac3415caf8912a4f519e5e2077bad981bb63de45c11ffd",
+      "size_bytes": 1126
+    },
+    {
+      "artifact_id": "populate-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/populate-001/started.json",
+      "sha256": "5594dc495350d1db63e6489f48831fdfee0e8f0b39670527b32e99657f1d37ef",
+      "size_bytes": 746
+    },
+    {
+      "artifact_id": "populate-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/populate-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "dataset-v1-manifest",
+      "kind": "dataset_manifest",
+      "uri": "modal://repro-sign/datasets/roboflow-mukes-isl-p4m49/v1/MANIFEST.sha256",
+      "sha256": "5bd275abda26d94814f71f1ec54e0a037b594ffba9886f785219c5b1ca6b1acb",
+      "size_bytes": 4508075
+    },
+    {
+      "artifact_id": "dataset-v1-provenance",
+      "kind": "dataset_provenance",
+      "uri": "modal://repro-sign/datasets/roboflow-mukes-isl-p4m49/v1/provenance.json",
+      "sha256": "08c9005b62b58ac9123a3377792e7ddd96e4d5ea7c4de2dae28dd7c56b874b4e",
+      "size_bytes": 486
+    },
+    {
+      "artifact_id": "data-check-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/data-check-001/console.log",
+      "sha256": "21836b0d71a57ecd8c4fe0ffac6196be90db5161e73b37af9e41a48b0f5ce77a",
+      "size_bytes": 9570
+    },
+    {
+      "artifact_id": "data-check-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/data-check-001/execution.json",
+      "sha256": "2eb1a24d2d0fdcea1a219b5568a1453445640e1d8b6a116f29b705ce299b4834",
+      "size_bytes": 1276
+    },
+    {
+      "artifact_id": "data-check-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/data-check-001/started.json",
+      "sha256": "7eb3e9bbeb98f6a31664a1fd0564a376f51b47f0939afd3d363b7fa4fabba84e",
+      "size_bytes": 804
+    },
+    {
+      "artifact_id": "data-check-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/data-check-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "data-check-001-report",
+      "kind": "data_check_report",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/data-check-001/data-check.json",
+      "sha256": "b41dfca7369c5ce5507b1e63016d9bb417f19cca56661a4a7bfa770b7d487f8e",
+      "size_bytes": 17231
+    },
+    {
+      "artifact_id": "preflight-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/console.log",
+      "sha256": "99aced37cd2e8cc2aa17c5257a06a3f0e9647f9b0c2357060e535c0d9e6bd0c7",
+      "size_bytes": 576540
+    },
+    {
+      "artifact_id": "preflight-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/execution.json",
+      "sha256": "4b7b9512f1bc5f5add42c0d5e9600c3fd730f36b659a10314f9230a0978fddc7",
+      "size_bytes": 1720
+    },
+    {
+      "artifact_id": "preflight-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/started.json",
+      "sha256": "65b2e6e3e47e300378de2fb1fddca73a799d34dfb9500a1f0a1bf763d4c87390",
+      "size_bytes": 902
+    },
+    {
+      "artifact_id": "preflight-001-preflight",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/preflight.json",
+      "sha256": "c904be74fe534c6b8da597fc6ad8103b363a9a91d6d2d407fc25d67c36e4db1e",
+      "size_bytes": 198
+    },
+    {
+      "artifact_id": "preflight-001-gpu",
+      "kind": "hardware_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/gpu.csv",
+      "sha256": "9bfc346647dc414424a8c4e5984592e3a8d50a8e2f29c58fc35f2d86f3834335",
+      "size_bytes": 2432
+    },
+    {
+      "artifact_id": "preflight-001-results-csv",
+      "kind": "training_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/train/results.csv",
+      "sha256": "d207b2e59ed033402fff5ff81601c2a031b578468979b4d5a74ee6e6c90f75e5",
+      "size_bytes": 882
+    },
+    {
+      "artifact_id": "preflight-001-opt",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/train/opt.yaml",
+      "sha256": "7a2fa916712497984b5fe9d97ad64c8806e79ea671d83eb3c3be8adb8dc142ad",
+      "size_bytes": 1181
+    },
+    {
+      "artifact_id": "preflight-001-weights-sha256sums",
+      "kind": "checksums",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/train/weights/SHA256SUMS",
+      "sha256": "14302149e9f984a90c2397c9c2bd29f27acc3068be772d863c77976ee8ae4ddd",
+      "size_bytes": 148
+    },
+    {
+      "artifact_id": "preflight-001-top1-test",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/top1-test.json",
+      "sha256": "dc4cc5fca434c4f69934b7cb8f7501211ee79346b302930798a7d772e4240c49",
+      "size_bytes": 94
+    },
+    {
+      "artifact_id": "preflight-001-top1-val",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/top1-val.json",
+      "sha256": "b530ee22343c9c354601874f760ba404ff69e9f8a1efc58d8777fcf8f8be487f",
+      "size_bytes": 94
+    },
+    {
+      "artifact_id": "preflight-001-data-yaml",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/preflight-001/data.yaml",
+      "sha256": "fbdc1347413f92b47184a45f01f56aa604d98b97b97e6edf70fd6cef47e9f05e",
+      "size_bytes": 1786
+    },
+    {
+      "artifact_id": "train-s0-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/console.log",
+      "sha256": "4f4bf574066238039e9e23957193925bc3b0578856a7c37cde87405639da3aae",
+      "size_bytes": 24581140
+    },
+    {
+      "artifact_id": "train-s0-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/execution.json",
+      "sha256": "dcaacc0ee44f40e3c92329edae715ca325a64434626822fd2f7cb43705c603e8",
+      "size_bytes": 1649
+    },
+    {
+      "artifact_id": "train-s0-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/started.json",
+      "sha256": "f6c6caf132bc2885283bf8993a1ea53d1cd24686fffe42b741c413d5fdc1d5d0",
+      "size_bytes": 919
+    },
+    {
+      "artifact_id": "train-s0-001-gpu",
+      "kind": "hardware_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/gpu.csv",
+      "sha256": "32b9efe9e1d50468928794d62daf328aa2666b4800ced28fa4fdcadfd70ecc69",
+      "size_bytes": 80531
+    },
+    {
+      "artifact_id": "train-s0-001-data-yaml",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/data.yaml",
+      "sha256": "fbdc1347413f92b47184a45f01f56aa604d98b97b97e6edf70fd6cef47e9f05e",
+      "size_bytes": 1786
+    },
+    {
+      "artifact_id": "train-s0-001-results-csv",
+      "kind": "training_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/train/results.csv",
+      "sha256": "7043f2e56c7409b4b124b39d1b8fd2ab40a86ba81860fb94fa873d114d09af74",
+      "size_bytes": 29694
+    },
+    {
+      "artifact_id": "train-s0-001-opt",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/train/opt.yaml",
+      "sha256": "d5e0d43ea876f03ef1ff1167e81940a4804b233bac62660e59469ad3c4e59299",
+      "size_bytes": 1160
+    },
+    {
+      "artifact_id": "train-s0-001-hyp",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/train/hyp.yaml",
+      "sha256": "c1fb3a39e47771e5bbb54adde0b0f370303ceb8ddf908b9d103710fb1a804bfb",
+      "size_bytes": 373
+    },
+    {
+      "artifact_id": "train-s0-001-weights-sha256sums",
+      "kind": "checksums",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/train/weights/SHA256SUMS",
+      "sha256": "762c2ff5eda2d625fb71a6d14b92be4b7a2a06107b38c2e6e3459b06e29b6231",
+      "size_bytes": 148
+    },
+    {
+      "artifact_id": "train-s0-001-top1-test",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/top1-test.json",
+      "sha256": "2ef9feb94b184beb6b4ba6215e559bd7ba860156f09e2654fc2209bac0c87682",
+      "size_bytes": 78
+    },
+    {
+      "artifact_id": "train-s0-001-top1-val",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/top1-val.json",
+      "sha256": "5953dca470659e3d26dbde2c665cd63918dc18171e89aed00cf6e489f08f4845",
+      "size_bytes": 78
+    },
+    {
+      "artifact_id": "train-s0-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s0-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "train-s1-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/console.log",
+      "sha256": "d3ec1b5f6b3a38e7f2ae8b271584763d8c435ae6d9dba4b4e2bfc324772aec50",
+      "size_bytes": 24597498
+    },
+    {
+      "artifact_id": "train-s1-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/execution.json",
+      "sha256": "43228e3b13b3468f32c608b6664401fb9c2fd2bf15a60659d080a6dbf9931d0b",
+      "size_bytes": 1649
+    },
+    {
+      "artifact_id": "train-s1-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/started.json",
+      "sha256": "778d10797099732d3555a0bf276fbf6a16e913b054f61aedbe7c2e3b17d4ca80",
+      "size_bytes": 919
+    },
+    {
+      "artifact_id": "train-s1-001-gpu",
+      "kind": "hardware_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/gpu.csv",
+      "sha256": "283e32116080e270cb7ed0df5498ec828277862a56c3407be3401c8a38651c20",
+      "size_bytes": 81892
+    },
+    {
+      "artifact_id": "train-s1-001-data-yaml",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/data.yaml",
+      "sha256": "fbdc1347413f92b47184a45f01f56aa604d98b97b97e6edf70fd6cef47e9f05e",
+      "size_bytes": 1786
+    },
+    {
+      "artifact_id": "train-s1-001-results-csv",
+      "kind": "training_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/train/results.csv",
+      "sha256": "454b9781e3bf3ff95df35b57387e3d4f877543d1d828ced18912b3b28dbb8204",
+      "size_bytes": 29694
+    },
+    {
+      "artifact_id": "train-s1-001-opt",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/train/opt.yaml",
+      "sha256": "a9c43b447dfb3a05057d66441fab187fb6f33e09173c8e17e44100d785228115",
+      "size_bytes": 1160
+    },
+    {
+      "artifact_id": "train-s1-001-hyp",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/train/hyp.yaml",
+      "sha256": "c1fb3a39e47771e5bbb54adde0b0f370303ceb8ddf908b9d103710fb1a804bfb",
+      "size_bytes": 373
+    },
+    {
+      "artifact_id": "train-s1-001-weights-sha256sums",
+      "kind": "checksums",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/train/weights/SHA256SUMS",
+      "sha256": "a1df3ab3d1a816c8050851d5ae122abe95b48c90d0fe39ab90da3bc039ff460d",
+      "size_bytes": 148
+    },
+    {
+      "artifact_id": "train-s1-001-top1-test",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/top1-test.json",
+      "sha256": "2ef9feb94b184beb6b4ba6215e559bd7ba860156f09e2654fc2209bac0c87682",
+      "size_bytes": 78
+    },
+    {
+      "artifact_id": "train-s1-001-top1-val",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/top1-val.json",
+      "sha256": "a362623443bf693b92d0758b7f7180b6cd750657b9a91dba4ffa4b04d9a8a831",
+      "size_bytes": 92
+    },
+    {
+      "artifact_id": "train-s1-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s1-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    },
+    {
+      "artifact_id": "train-s2-001-console",
+      "kind": "log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/console.log",
+      "sha256": "ee04f29ff511c58fb2eda415551bc3ea950df38150abe50574ddb479b322c547",
+      "size_bytes": 24577792
+    },
+    {
+      "artifact_id": "train-s2-001-execution",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/execution.json",
+      "sha256": "7d7b7cc51fc9ec97e69b7fc54b9d79743d4c8971f2e6acc4562103a233323606",
+      "size_bytes": 1649
+    },
+    {
+      "artifact_id": "train-s2-001-started",
+      "kind": "run_record",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/started.json",
+      "sha256": "8938d1bf751f2ca81efcda4533f1f00bed1509a0713d58584dbe65951b37b668",
+      "size_bytes": 919
+    },
+    {
+      "artifact_id": "train-s2-001-gpu",
+      "kind": "hardware_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/gpu.csv",
+      "sha256": "8775513be9f1ae8dd3683c7da5a847e884dfaadad89f93efd7a66714c176ebd8",
+      "size_bytes": 79683
+    },
+    {
+      "artifact_id": "train-s2-001-data-yaml",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/data.yaml",
+      "sha256": "fbdc1347413f92b47184a45f01f56aa604d98b97b97e6edf70fd6cef47e9f05e",
+      "size_bytes": 1786
+    },
+    {
+      "artifact_id": "train-s2-001-results-csv",
+      "kind": "training_log",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/train/results.csv",
+      "sha256": "99186b460a0677946aa5449ad4d84d5f576010747bea8999525559dceebd83e7",
+      "size_bytes": 29694
+    },
+    {
+      "artifact_id": "train-s2-001-opt",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/train/opt.yaml",
+      "sha256": "197cdf16f1655cd5d662b79fc0869fe94652857ba4e9e4a6d9eb2c465b5cf08a",
+      "size_bytes": 1160
+    },
+    {
+      "artifact_id": "train-s2-001-hyp",
+      "kind": "config",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/train/hyp.yaml",
+      "sha256": "c1fb3a39e47771e5bbb54adde0b0f370303ceb8ddf908b9d103710fb1a804bfb",
+      "size_bytes": 373
+    },
+    {
+      "artifact_id": "train-s2-001-weights-sha256sums",
+      "kind": "checksums",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/train/weights/SHA256SUMS",
+      "sha256": "5f86cc275445166639a163450f6f62a5cadfbbc73e39689e1d959f64bb13ef33",
+      "size_bytes": 148
+    },
+    {
+      "artifact_id": "train-s2-001-top1-test",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/top1-test.json",
+      "sha256": "6d6f72bf4ce8bb10da6cdca4d0a0626c194cbc2f673221897d399992dffade52",
+      "size_bytes": 93
+    },
+    {
+      "artifact_id": "train-s2-001-top1-val",
+      "kind": "metric_output",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/top1-val.json",
+      "sha256": "a362623443bf693b92d0758b7f7180b6cd750657b9a91dba4ffa4b04d9a8a831",
+      "size_bytes": 92
+    },
+    {
+      "artifact_id": "train-s2-001-pip-freeze",
+      "kind": "dependency_freeze",
+      "uri": "modal://repro-sign/thakuria-2025-isl-yolov5-results/train-s2-001/pip-freeze.txt",
+      "sha256": "08b725b7d3a58559b45e6ac4bfda36cf96c786194a324233af147457e534b2ae",
+      "size_bytes": 6947
+    }
+  ],
+  "environment": {
+    "dockerfile_sha256": "d2441efacf3794332e595f6bff66e75aa459483694ff990510eeca56a052454e",
+    "dockerfile_note": "Final Dockerfile, built by build-002; build-001 built the earlier version 208848da... without the auto-install variables and the logger uninstall.",
+    "base_image": "ghcr.io/sign-language-processing/reproduction@sha256:305b6165d306192996358ca312d9a751fa409f43063a76dc7758880a8f905291",
+    "resolved_in_build_001": "Python 3.12.3; torch 2.11.0a0+eb65b36914.nv26.02 (CUDA build 13.1) and torchvision 0.25.0a0 from the base image, held by its constraint file; numpy 2.1.0; OpenCV 5.1.0 (cv2 from the base image); ultralytics 8.3.203; ultralytics-thop 2.2.6; thop 0.1.1.post2209072238; GitPython 3.2.1; Pillow 12.1.1. Full list: artifact build-001-pip-freeze.",
+    "experiment_loggers": "wandb, comet_ml and clearml are absent from the build-001 freeze, so YOLOv5's logger integrations (enabled only when importable) stay off. The Dockerfile also uninstalls them; build-002 confirmed none of them is importable.",
+    "auto_install": "YOLO_AUTOINSTALL=False: yolov5 at this commit imports check_requirements from ultralytics (utils/general.py), and ultralytics 8.3.203 installs missing packages only when this variable is true (ultralytics/utils/checks.py). YOLOv5_AUTOINSTALL=False: defined in yolov5 utils/general.py but unused at this commit; set for completeness. Both are set in the final Dockerfile; build-002 confirmed both read 'False'; build-001 ran without them. utils/general.py also runs 'pip install -U ultralytics' at import if ultralytics cannot be imported; it is installed, so this does not trigger.",
+    "runtime_network_access": [
+      "Fonts: ultralytics.utils.checks.check_font downloads Arial.ttf (Arial.Unicode.ttf for non-ASCII class names) from https://github.com/ultralytics/assets/releases/download/v0.0.0/ into the Ultralytics config directory (/tmp/Ultralytics here, because /root/.config is not writeable, as build-001's console shows). Called by yolov5 check_dataset in train.py and val.py, and by the plotting Annotator. Affects plots only.",
+      "AMP check (train.py check_amp, CUDA only): compares FP32 and AMP outputs of the model on data/images/bus.jpg, which is in the repository. Only if that comparison fails does it download yolov5n.pt from the yolov5 GitHub releases for a second comparison. Decides whether training uses AMP.",
+      "Connectivity tests: yolov5 check_online (a socket connection to 1.1.1.1:443) is reached by the AMP check only if bus.jpg were missing; the font download goes through ultralytics' own online check (ultralytics.utils.is_online).",
+      "Initial weights: attempt_download is skipped because --weights points to the baked, hash-checked /opt/weights/yolov5x.pt.",
+      "check_git_status (train.py, main process): git fetch from github.com/ultralytics/yolov5 to print whether the checkout is behind master; the worktree is not changed.",
+      "check_requirements(requirements.txt) in train.py and val.py: with auto-install off it only logs missing packages.",
+      "Dataset auto-download (check_dataset) happens only when dataset paths are missing and the data YAML has a download key; the runtime data YAML has none."
+    ],
+    "usage_analytics": "Traced on 2026-12-18 in ultralytics 8.3.203 and yolov5 725b922: no usage analytics or error reports are sent when train.py or val.py run, so no setting was changed. (1) Google Analytics: ultralytics.utils.events.events() is called only from ultralytics/utils/callbacks/hub.py, which ultralytics attaches only to its own Trainer, Validator, Predictor, Exporter and Tuner (callbacks.add_integration_callbacks). yolov5's train.py and val.py use yolov5's own callbacks and import only ultralytics.utils.patches.torch_load, ultralytics.utils.checks.check_requirements and ultralytics.utils.plotting.Annotator/colors (train.py line 558 is a docstring example). build-002 shows the settings flag sync=True and events.enabled=True, i.e. the gate would pass but nothing calls it. (2) Sentry: set_sentry() runs at import but returns unless the program name is 'yolo', and sentry_sdk is not installed (build-002: not importable). The supported switch, if ever needed, is the Ultralytics setting sync=False (yolo settings sync=False) in a persistent YOLO_CONFIG_DIR; it is not applied because the containers' config directory is the ephemeral /tmp/Ultralytics and nothing on the recipe's path sends data.",
+    "import_time_network": "Importing ultralytics resolves one.one.one.one and dns.google by DNS to set its ONLINE flag (ultralytics.utils.is_online); no data is sent.",
+    "runtime_network_status": "Read from the pinned code on 2026-12-18 and checked against the preflight-001 console log on 2026-12-19. Observed: train.py's version check fetched from GitHub and printed 'YOLOv5 is out of date by 164 commits' (the checkout is not changed; yolov5_worktree_clean was verified at build); Arial.ttf was downloaded twice, by yolov5's check_font from github.com/ultralytics/assets to /root/.config/Ultralytics and by ultralytics from ultralytics.com/assets to /tmp/Ultralytics (plots only); the AMP check passed on the repository's bus.jpg, so yolov5n.pt was not downloaded; no weights or dataset were downloaded."
+  },
+  "gates": [
+    {
+      "gate_id": "target-scope-assigned",
+      "type": "target",
+      "status": "resolved",
+      "reason": "The queue's what_to_reproduce names 'Table 1' plus the four numbers of Section III's first paragraph. The paper also prints numbers outside that text.",
+      "evidence": [
+        "Queue record what_to_reproduce (assignment.normalized).",
+        "Abstract: 2.13 frames per second. Section IV: about 10 ms per frame, about 99 FPS. Section III-B: 76.2% real-time webcam accuracy. Fig. 4: IoU histogram and confusion matrix."
+      ],
+      "required_action": "None.",
+      "resolved_at": "2026-12-18",
+      "resolution": "The assignee, in the assignment for this attempt on 2026-12-18, before any run. Exactly eight targets: Table I's four rows (three copied literature rows recorded with copied_baseline true and in_scope false; the Proposed row in scope) and Section III's Precision, Recall, mAP50 and mAP50-95 on the test split. Not targets: 2.13 FPS, 10 ms / 99 FPS, the 76.2% webcam accuracy (would need new participants), and the Fig. 4 histogram and confusion matrix."
+    },
+    {
+      "gate_id": "target-accuracy-identity",
+      "type": "target",
+      "status": "resolved",
+      "reason": "Table I's 'Accuracy' (96.70%) is never defined for an object detector. It equals the published recall (0.967) at the printed precision, and the abstract calls 0.967 'classification accuracy'.",
+      "evidence": [
+        "Section III first paragraph: Recall 0.967. Table I: 96.70%. Abstract: 'classification accuracy of 0.967'. Section III-B: 'mean accuracy of 96.7%'.",
+        "No accuracy formula in the paper; Eq. (1) defines only precision."
+      ],
+      "alternatives": [
+        {
+          "alternative_id": "recall",
+          "description": "YOLOv5 val.py all-class recall on the test split, in percent.",
+          "paper_evidence": "Numerical identity with the published recall; abstract wording.",
+          "decision_needed": "Chosen."
+        },
+        {
+          "alternative_id": "image-top1",
+          "description": "Per-image top-1 classification accuracy from the highest-confidence detection.",
+          "paper_evidence": "Word 'classification accuracy'; one labelled instance per test image (505 / 505).",
+          "decision_needed": "Computed as labelled extra evidence only."
+        }
+      ],
+      "required_action": "None.",
+      "resolved_at": "2026-12-18",
+      "resolution": "The assignee, in the assignment for this attempt on 2026-12-18, before any run. The target's metric implementation is YOLOv5 val.py recall (all classes, test split), recorded as guess accuracy-as-recall. Per-image top-1 accuracy is computed as extra evidence only."
+    },
+    {
+      "gate_id": "protocol-training-recipe",
+      "type": "protocol",
+      "status": "resolved",
+      "reason": "The paper gives no code version, initialisation, image size, epochs, batch size, optimizer, hyperparameters, seed, checkpoint rule, or evaluation thresholds, and the authors released no configs.",
+      "evidence": [
+        "Full text of the platform PDF; source_search entries."
+      ],
+      "required_action": "None.",
+      "resolved_at": "2026-12-18",
+      "resolution": "The assignee, in the assignment for this attempt on 2026-12-18, before any run. Rule: the pinned commit's train.py and val.py defaults (cited framework defaults, not the authors' configs): YOLOv5x from COCO-pretrained v7.0 yolov5x.pt, imgsz 640, 100 epochs, batch 16, SGD, data/hyps/hyp.scratch-low.yaml, seed 0, best.pt by fitness on the valid split; val.py --task test with conf 0.001, NMS IoU 0.6, imgsz 640. Produced values come from the seed-0 run. Seeds 1 and 2, identical otherwise, run as variance evidence only if the preflight estimate for three runs stays under USD 60. No run is ever chosen by its score."
+    },
+    {
+      "gate_id": "data-roboflow-version-and-terms",
+      "type": "data",
+      "status": "resolved",
+      "reason": "The paper cites the Roboflow project, not a version. Its pages cannot be read automatically, and downloading the export needs a Roboflow sign-in.",
+      "evidence": [
+        "universe.roboflow.com/mukes/isl-p4m49 and /dataset/1..3 return HTTP 403 (Cloudflare challenge) to curl and the fetch tool on 2026-12-18; no Wayback snapshot.",
+        "Roboflow terms (roboflow.com/terms, read 2026-12-18 via a summarising fetch) section 8 prohibit automated access, so the block was not circumvented.",
+        "A search-engine snippet says the 'mukes' workspace has an ISL object-detection project of about 5.1k images. Unconfirmed; 4,094 x 3 + 505 + 505 = 13,292 would fit a train split tripled by Roboflow augmentation.",
+        "Read-only listing of Modal Volume 'datasets' on 2026-12-18: no directory for this dataset.",
+        "Page facts read in a browser by the assignee (not signed in) on 2026-12-18: one version only (v1, generated 2024-08-29); object detection; CC BY 4.0; 13,296 images, 12,284 / 505 / 507; 195 classes; auto-orient and stretch to 640x640; 3 outputs per training example, rotation +-15 degrees, brightness +-20%; no description and no collection or consent statement.",
+        "On 2026-12-19 the assignee downloaded the export once, manually, through the site's own Download Dataset button, signed in with a single account: file ISL.v1i.yolov5pytorch.zip, 388,252,462 bytes, SHA-256 9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911; 'unzip -tq' reported no errors. At download time the project page showed CC BY 4.0 and the download dialog's format was YOLOv5 PyTorch."
+      ],
+      "required_action": "Done for the download: the assignee downloaded the v1 'YOLOv5 PyTorch' export and reported its SHA-256 (see evidence). The upload to roboflow-mukes-isl-p4m49/archive/isl-p4m49-v1-yolov5pytorch.zip in Volume 'datasets' is done by the assignee; data.sh checks the uploaded archive against the recorded SHA-256 before unpacking.",
+      "resolved_at": "2026-12-18",
+      "resolution": "Decided by the assignee on 2026-12-18, before any run that used the data and independent of any score: no version matches the paper's counts exactly, and v1 is the only version; use v1 as exported in YOLOv5 format, with no invented split. The count differences (+2 train, +2 test images, 195 vs 196 classes) are recorded as deviation dataset-count-mismatch and put to the authors. The CPU data check reports counts per split from the files, classes from data.yaml and test coverage, how many images YOLOv5's own loader keeps or drops as corrupt (testing whether it yields 12,282 and 505), label counts and exact-hash duplicates across splits, and hashes every file."
+    },
+    {
+      "gate_id": "ethics-identifiable-signers",
+      "type": "ethics",
+      "status": "resolved",
+      "reason": "Existing public image data showing identifiable faces of signers (the paper's Figs. 3 and 5). The project page gives no statement about collection or consent, and there is no direct grant from the uploader.",
+      "evidence": [
+        "Queue record: potential_ethical_concerns 'yes', includes_human_evaluation 'no'.",
+        "Paper Figs. 3 and 5 show unblurred faces; Section III-B says the dataset is biased toward one gender.",
+        "Project page, read in a browser by the assignee on 2026-12-18: license CC BY 4.0; no description and no statement about collection or consent.",
+        "Roboflow Terms (last updated 2026-12-11), read by the assignee on 2026-12-19: section 7 places responsibility for consents on the uploader; section 8 permits using Universe content to train or evaluate models outside the Services only as the applicable licence permits (CC BY 4.0, with attribution) and forbids automated collection.",
+        "Acquisition: On 2026-12-19 the assignee downloaded the export once, manually, through the site's own Download Dataset button, signed in with a single account: file ISL.v1i.yolov5pytorch.zip, 388,252,462 bytes, SHA-256 9bb67458d5fb10dacac0ff9d86e6c4360a5653f1972bf91c08a2ea37c6916911; 'unzip -tq' reported no errors. At download time the project page showed CC BY 4.0 and the download dialog's format was YOLOv5 PyTorch. No automated access.",
+        "Roboflow Terms section 9, read by the assignee on 2026-12-19: Universe content may not be re-hosted outside what its licence permits, and bulk mirroring is not allowed; the copy therefore stays private to the repro-sign Modal workspace."
+      ],
+      "required_action": "None before population. The PR reviewer decides whether the residual consent unknown is acceptable.",
+      "resolved_at": "2026-12-19",
+      "resolution": "Decided by the assignee on 2026-12-19, before any run that used the data. Proceed on this basis: CC BY 4.0 with attribution, as Roboflow's Terms section 8 allow for training and evaluation outside the Services; manual single download; no participants added; the experiment detects hand gestures and does no face recognition and extracts no face geometry; the copy stays private to the repro-sign Modal workspace and is not redistributed, as Terms section 9 forbids re-hosting outside the licence and bulk mirroring; nothing derived from the imagery is published (aggregate metrics only: no images, frames, predictions or weights); no webcam or new-participant tests. Residual unknown: the consent basis of the original recording, which this reproduction cannot establish and which applies to every user of the dataset. This basis is weaker than the earlier precedent (no direct grant from the dataset's author) and is flagged for reviewer decision in the PR."
+    }
+  ],
+  "guesses_and_deviations": [
+    {
+      "id": "accuracy-as-recall",
+      "kind": "guess",
+      "description": "Table I's accuracy is computed as YOLOv5 val.py recall (all classes, test split), in percent.",
+      "paper_says": "Table I: 96.70% 'Accuracy', undefined; abstract: 'classification accuracy of 0.967'; Section III: Recall 0.967.",
+      "used": "accuracy-as-yolov5-recall; per-image top-1 accuracy logged as extra evidence only.",
+      "basis": "Numerical identity with the published recall at printed precision and the abstract's wording; decided at gate target-accuracy-identity before any run.",
+      "effect": "If the authors computed a different accuracy, the Table I target compares different quantities.",
+      "status": "adopted before any run",
+      "affects": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "yolov5-commit",
+      "kind": "guess",
+      "description": "Code version: original ultralytics/yolov5 repository at the last master commit on or before 2025-09-22.",
+      "paper_says": "YOLOv5 / YOLOv5X; no version, commit, or package named.",
+      "used": "ultralytics/yolov5@725b922eb16cddd396471b5a0148297b29143962 (2025-09-21).",
+      "basis": "Rule decided before any run: the dataset access date cited in [24]. Alternatives: the v7.0 tag (2022-11-22); a commit nearer the PDF creation date (2025-10-19); YOLOv5u models in the ultralytics package (not chosen: the paper's YOLOv5x and CSP/PANet description match the original repository).",
+      "effect": "Read-only diff on 2026-12-22 of tag v7.0 (915bbf29, 2022-11-22) against 725b922, with docstrings and formatting removed, for models/yolo.py, models/common.py, utils/loss.py, utils/metrics.py, utils/augmentations.py, utils/dataloaders.py, train.py and val.py. Unchanged: the layer classes YOLOv5x uses (autopad, Conv, Bottleneck, C3, SPPF, Concat) and the Detect head; ComputeLoss apart from syntax; the values in data/hyps/hyp.scratch-low.yaml and models/yolov5x.yaml. Functional changes on this attempt's path: (1) train.py passes --seed to create_dataloader, which seeds the DataLoader generator with 6148914691236517205 + seed + RANK (v7.0: without seed), so batch order depends on the seed; at seed 0 the generator seed equals v7.0's; (2) load_image rounds resized sizes up (math.ceil) instead of down; it resizes only images whose long side is not 640, and Roboflow states v1 is stretched to 640x640 (not checked per image); (3) random_perspective uses segments only when their number equals the number of labels, which matters only for labels with polygon segments (not checked per label); (4) weights load through ultralytics' torch_load wrapper instead of torch.load (wrapper not reviewed). Changes found off this path: the xyxy branch of bbox_iou (ComputeLoss calls it in xywh), the confusion-matrix plot's axis label, the rewrite of hyperparameter evolution, DDP sampling and timeout, loggers, non-PyTorch inference backends in DetectMultiBackend, multi-scale rounding, the label-cache hash, channel_multiple in parse_model (default 8 as before; yolov5x.yaml does not set it). Not reviewed: utils/general.py (including non_max_suppression and init_seeds), utils/torch_utils.py, models/experimental.py, utils/autoanchor.py, utils/plots.py, utils/loggers/ and the other files. The effect of these changes on the metrics was not measured.",
+      "status": "adopted before any run",
+      "affects": [
+        "build",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "id": "ultralytics-pin",
+      "kind": "guess",
+      "description": "The ultralytics pip dependency of the pinned yolov5 commit is pinned to 8.3.203.",
+      "used": "ultralytics==8.3.203, uploaded 2025-09-22T17:24:47Z, the cutoff date itself.",
+      "basis": "Rule: last release on or before 2025-09-22. Alternative if the access date is read as exclusive: 8.3.202 (2025-09-18).",
+      "effect": "Supplies helper functions only (torch_load, plotting); not expected to change training.",
+      "status": "adopted before any run",
+      "affects": [
+        "build"
+      ]
+    },
+    {
+      "id": "init-coco-yolov5x",
+      "kind": "guess",
+      "description": "Initialisation from the COCO-pretrained YOLOv5x checkpoint.",
+      "paper_says": "Silent.",
+      "used": "v7.0 yolov5x.pt, SHA-256 9f27a794fa0308e2606f90565164571d6f0a0ba18a3ce2e5e5d323b71c157859.",
+      "basis": "Framework's documented fine-tuning path. Alternatives: training from scratch with models/yolov5x.yaml; v6.x checkpoints.",
+      "effect": "Pretraining strongly affects accuracy on 12k images.",
+      "status": "adopted before any run",
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "fig2-architecture",
+      "kind": "paper_internal_conflict",
+      "description": "Fig. 2, captioned 'Detailed architecture of YOLO-v5', shows an EfficientNet backbone with BiFPN layers (EfficientDet). The text and Table I name YOLOv5 / YOLOv5x with CSP backbone and PANet neck.",
+      "paper_says": "Section II-A: CSP backbone, PA-NET neck, YOLOv4-style head; Section III-B: 'YOLOv5X model'; Table I: 'YOLO-v5(model:YOLOvX)'.",
+      "used": "Standard YOLOv5x; Fig. 2 treated as a mislabelled illustration.",
+      "basis": "Three textual statements against one figure; decided before any run.",
+      "status": "adopted before any run",
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "table1-model-name",
+      "kind": "paper_internal_conflict",
+      "description": "Table I names the model 'YOLOvX'; Section III-B names it 'YOLOv5X'.",
+      "used": "YOLOv5x.",
+      "basis": "Reading 'YOLOvX' as a typo of YOLOv5x.",
+      "status": "adopted before any run",
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "imgsz-640",
+      "kind": "guess",
+      "description": "Training and evaluation image size 640.",
+      "paper_says": "Silent.",
+      "used": "--imgsz 640",
+      "basis": "cited framework defaults, not the authors' configs; train.py and val.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): python train.py --weights /opt/weights/yolov5x.pt --data <out>/data.yaml --hyp data/hyps/hyp.scratch-low.yaml --epochs 100 --batch-size 16 --imgsz 640 --optimizer SGD --seed 0 --project <out> --name train; options as run in train-s0-001-opt.",
+        "val.py call built by scripts/run.py evaluate (lines 67-69, same hash): python val.py --task test --weights <out>/train/weights/best.pt --data <out>/data.yaml --imgsz 640 --conf-thres 0.001 --iou-thres 0.6 --save-txt --save-conf --verbose --project <out> --name test.",
+        "Defaults at 725b922: train.py line 575 (--imgsz, default=640); val.py line 521 (--imgsz, default=640)."
+      ],
+      "affects": [
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "id": "epochs-100",
+      "kind": "guess",
+      "description": "100 training epochs (early-stopping patience 100, so effectively none).",
+      "paper_says": "Silent.",
+      "used": "--epochs 100",
+      "basis": "cited framework defaults, not the authors' configs; train.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): ... --epochs 100 ...; options as run in train-s0-001-opt.",
+        "Defaults at 725b922: train.py line 573 (--epochs, default=100); train.py line 602 (--patience, default=100)."
+      ],
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "batch-16",
+      "kind": "guess",
+      "description": "Batch size 16 on one GPU.",
+      "paper_says": "Silent.",
+      "used": "--batch-size 16",
+      "basis": "cited framework defaults, not the authors' configs; train.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): ... --batch-size 16 ...; options as run in train-s0-001-opt.",
+        "Default at 725b922: train.py line 574 (--batch-size, default=16)."
+      ],
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "optimizer-sgd",
+      "kind": "guess",
+      "description": "SGD optimizer.",
+      "paper_says": "Silent.",
+      "used": "--optimizer SGD",
+      "basis": "cited framework defaults, not the authors' configs; train.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): ... --optimizer SGD ...; options as run in train-s0-001-opt.",
+        "Default at 725b922: train.py line 593 (--optimizer, choices SGD/Adam/AdamW, default=\"SGD\")."
+      ],
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "hyp-scratch-low",
+      "kind": "guess",
+      "description": "Hyperparameters and on-the-fly augmentation from data/hyps/hyp.scratch-low.yaml (lr0 0.01, lrf 0.01, momentum 0.937, weight decay 5e-4, 3 warm-up epochs, mosaic 1.0, fliplr 0.5, HSV and scale/translate jitter).",
+      "paper_says": "Silent.",
+      "used": "--hyp data/hyps/hyp.scratch-low.yaml",
+      "basis": "cited framework defaults, not the authors' configs; train.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): ... --hyp data/hyps/hyp.scratch-low.yaml ...; the hyperparameters as run are in train-s0-001-hyp.",
+        "Default at 725b922: train.py line 572 (--hyp, default=ROOT / \"data/hyps/hyp.scratch-low.yaml\")."
+      ],
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "seed-0",
+      "kind": "guess",
+      "description": "Training seed 0 (train.py seeds with seed + 1 + RANK, deterministic=True); produced values come from this run.",
+      "paper_says": "Silent; no seed or run count.",
+      "used": "--seed 0; seeds 1 and 2 run with the identical recipe as variance evidence only (train-s1-001, train-s2-001), each approved separately with its own ceilings; seed 0 alone forms the result pairs and no run is chosen by its score.",
+      "basis": "cited framework defaults, not the authors' configs; train.py default.",
+      "status": "adopted before any run",
+      "evidence": [
+        "train.py call built by scripts/run.py train_cmd (lines 40-43; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): ... --seed 0 ...; options as run in train-s0-001-opt.",
+        "Default at 725b922: train.py line 605 (--seed, default=0)."
+      ],
+      "affects": [
+        "train"
+      ]
+    },
+    {
+      "id": "checkpoint-best-fitness",
+      "kind": "guess",
+      "description": "Evaluate best.pt, selected by YOLOv5 fitness on the valid split.",
+      "paper_says": "Silent.",
+      "used": "runs/train/<run>/weights/best.pt",
+      "basis": "cited framework defaults, not the authors' configs; train.py behaviour.",
+      "status": "adopted before any run",
+      "evidence": [
+        "Evaluation call built by scripts/run.py train step (line 120: evaluate(out, out/train/weights/best.pt); SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001); checkpoint hashes in train-s0-001-weights-sha256sums.",
+        "Behaviour at 725b922: train.py lines 474-477 compute fi = fitness(results) and keep the highest as best_fitness; lines 497-498 save best.pt when best_fitness == fi; utils/metrics.py line 17 sets the fitness weights [0.0, 0.0, 0.1, 0.9] for [P, R, mAP@0.5, mAP@0.5:0.95]. The per-epoch valid-split metrics are in train-s0-001-results-csv."
+      ],
+      "affects": [
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "id": "eval-val-defaults",
+      "kind": "guess",
+      "description": "Test metrics from val.py --task test with its defaults: conf 0.001, NMS IoU 0.6, imgsz 640, max-det 300, FP32 (the standalone default).",
+      "paper_says": "Silent on thresholds; reports P, R, mAP50, mAP50-95 on the test split as val.py prints them.",
+      "used": "python val.py --task test --weights best.pt --data <runtime data.yaml>",
+      "basis": "cited framework defaults, not the authors' configs; val.py defaults.",
+      "status": "adopted before any run",
+      "evidence": [
+        "val.py call built by scripts/run.py evaluate (lines 67-69; SHA-256 649e2aab028784f1e63c3b9626a81bb61da5b0a3ff07665dbd28bd373fbf65f1, the hash recorded for train-s0-001): python val.py --task test --weights <out>/train/weights/best.pt --data <out>/data.yaml --imgsz 640 --conf-thres 0.001 --iou-thres 0.6 --save-txt --save-conf --verbose --project <out> --name test.",
+        "Defaults at 725b922: val.py line 521 (--imgsz, default=640), line 522 (--conf-thres, default=0.001), line 523 (--iou-thres, default=0.6), line 524 (--max-det, default=300), line 538 (--half, store_true, so FP32 unless passed; it is not passed)."
+      ],
+      "affects": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "dataset-version-rule",
+      "kind": "guess",
+      "description": "The paper cites the Roboflow project, not a version; the version is chosen by matching the paper's counts.",
+      "paper_says": "13,292 images; 12,282 / 505 / 505; 196 classes; YOLO format; [24] visited on 2025-09-22.",
+      "used": "Version 1, the only version, YOLOv5 PyTorch export as exported.",
+      "basis": "The pre-declared rule (exactly 12,282 / 505 / 505 and 196 classes) matched no version; the data gate was decided for v1 with no invented split. Alternative not taken: building a split to match the paper's counts.",
+      "status": "adopted at the data gate before any run that used the data",
+      "evidence": [
+        "data-check-001-report: the v1 export as populated has 12,284 / 505 / 507 images and data.yaml lists 195 classes; YOLOv5's loader keeps all of them and drops none."
+      ],
+      "related_ids": [
+        "dataset-count-mismatch"
+      ],
+      "affects": [
+        "data"
+      ],
+      "dataset_ids": [
+        "roboflow-mukes-isl-p4m49"
+      ]
+    },
+    {
+      "id": "dataset-count-mismatch",
+      "kind": "paper_deviation",
+      "description": "The only Roboflow version differs from the paper's dataset counts: 12,284 / 505 / 507 images (paper 12,282 / 505 / 505), 13,296 total (paper 13,292), 195 classes listed (paper 196).",
+      "paper_says": "Section II-B: 13,292 images, 12,282 / 505 / 505; 196 classes; Section III: 505 test images with 505 instances across 196 classes.",
+      "used": "v1 as exported, no images removed or split changed.",
+      "basis": "Data-gate decision of 2026-12-18. Hypothesis checked by data-check-001: YOLOv5's loader drops the extra images as corrupt, which would yield 12,282 and 505. Result: the loader keeps 12,284 / 505 / 507 images and drops none (no missing, empty or corrupt labels; every image decodes), so the hypothesis is not supported. data.yaml lists nc 195 with 195 names, all of which have labels in train; the test split covers 176 of them (19 have no test image). Observed without interpretation: train has 4,095 distinct source-image names, 4,094 with 3 augmented copies (4,094 x 3 = 12,282, the paper's train count) and one with 2.",
+      "effect": "Two extra test images can move test metrics slightly; a missing class changes the class mean. val.py averages per-class AP and P/R over the classes present in the test labels (176 here), not over nc, so the paper's '196 classes' cannot be read from the test split of this version.",
+      "status": "adopted at the data gate before any run that used the data",
+      "evidence": [
+        "data-check-001-report: per-split image and label counts, YOLOv5 loader keep/drop counts (12,284 / 505 / 507 kept, none dropped), and classes per split (176 of 195 in test)."
+      ],
+      "related_ids": [
+        "dataset-version-rule"
+      ],
+      "affects": [
+        "data",
+        "train",
+        "evaluate"
+      ],
+      "dataset_ids": [
+        "roboflow-mukes-isl-p4m49"
+      ]
+    },
+    {
+      "id": "gpu-type",
+      "kind": "guess",
+      "description": "Hardware: one NVIDIA GPU on Modal; the paper names no hardware.",
+      "paper_says": "Silent (queue compute_requirements 'N/A').",
+      "used": "One NVIDIA L40S (46 GB), driver 620.70.10, 8 CPUs, 32 GiB, in preflight-001 and train-s0-001.",
+      "basis": "Single GPU fits the default batch of 16 (peak 16.9 GB); GPU type changes only nondeterministic numerics.",
+      "status": "adopted at the preflight",
+      "affects": [
+        "train"
+      ]
+    }
+  ],
+  "noncompliance": [
+    {
+      "id": "early-run-code-not-committed",
+      "description": "build-001, build-002, populate-001, data-check-001 and preflight-001 ran earlier versions of this attempt's own files, recorded by SHA-256 in each run's sources_sha256 and dockerfile_sha256 but not committed: scripts/modal_app.py 297c1d00106ad696512eb2c7696fe1408cefe3715cacf40a0e0715654be47010 (build-001) and a7e2cd822cfd21697b9aab0503a388989f2c7f053c46e888f1e67823bd045e1e (build-002, populate-001, data-check-001); Dockerfile 208848dab7854e2744cf54ed7b1e139c145ff3bf8098059f71dba1e8331cae39 (build-001); scripts/run.py 7cbd4b59751caa40612bb671486f11ea0d9f7de9913b8f59b55b9dc2d1826f22 (preflight-001). The three full runs train-s0-001, train-s1-001 and train-s2-001 used the committed versions: their recorded hashes match the committed files.",
+      "requirement": "AGENTS.md, section 'Evidence and completion contract', in the list after 'A reproduction is ready for review only when:': \"a third party can repeat the attempt from the committed files and referenced immutable artifacts alone.\"",
+      "run_ids": [
+        "build-001",
+        "build-002",
+        "populate-001",
+        "data-check-001",
+        "preflight-001"
+      ],
+      "effect": "These five runs cannot be repeated byte for byte from the committed files. None of them produced a target value. preflight-001 recorded test-split and valid-split metrics from its 2-epoch model, labelled preflight evidence and never used as results or to change any setting. The result pairs come from train-s0-001, and train-s1-001 and train-s2-001 are variance evidence; all three used the committed files."
+    }
+  ],
+  "author_contact_decision": {
+    "reason_code": "contacted",
+    "detail": "After the independent attempt the authors were asked for the experiment code and six questions on the dataset version and counts, the meaning of Table I's accuracy, the code version, initialisation and architecture, the training settings and hardware, the evaluation settings, and the Table I literature rows. No reproduced value was disclosed."
+  },
+  "contacts": [
+    {
+      "id": "author-questions-1",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's authors, by email (first author, other authors in copy)",
+      "sent_at": "2026-12-22",
+      "sent_by_role": "study team member",
+      "purpose": "After the independent attempt, ask for the experiment code in general and six questions on the protocol: dataset version and counts, the accuracy definition, code version, initialisation and architecture, training settings and hardware, evaluation settings, and the Table I literature rows. Answers would replace the listed guesses and settle whether the literature rows were copied or re-run.",
+      "related_ids": [
+        "dataset-version-rule",
+        "dataset-count-mismatch",
+        "accuracy-as-recall",
+        "yolov5-commit",
+        "ultralytics-pin",
+        "init-coco-yolov5x",
+        "fig2-architecture",
+        "table1-model-name",
+        "imgsz-640",
+        "epochs-100",
+        "batch-16",
+        "optimizer-sgd",
+        "hyp-scratch-low",
+        "seed-0",
+        "gpu-type",
+        "checkpoint-best-fitness",
+        "eval-val-defaults",
+        "target-scope-assigned"
+      ],
+      "results_disclosed": false,
+      "response": null,
+      "response_at": null,
+      "no_reply_as_of": "2026-12-22",
+      "changed": null
+    }
+  ]
+}
