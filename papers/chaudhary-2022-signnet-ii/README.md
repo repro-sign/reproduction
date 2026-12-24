@@ -14,6 +14,8 @@
 
 **Attempt date:** 2026-12-17 to 2026-12-21 UTC (planning, pose extraction, P2T and T2P pretraining, dual learning, final evaluation; sacrebleu supplement; author questions sent 2026-12-23 in contact author-questions-1, no reply as of 2026-12-24)
 
+**Repository state:** branch `reproduce/chaudhary-2022-signnet-ii`; base commit `8c2f41f7b886d1f06891d7e5282a4239a0e47619` (main when the attempt started, 2026-12-17); origin/main merged into the branch on 2026-12-24 at main commit `8d9523fe8546b631737a54a938f245a2452ff0ce` (merge commit `ad3c1e934a411d4e745d00b7efdc30ec02f2c948`, 2026-12-24T14:23:03Z).
+
 ## Reproduction agents
 
 | Agent ID | Model and version | Agent application | Contribution | Attribution evidence / unknowns |

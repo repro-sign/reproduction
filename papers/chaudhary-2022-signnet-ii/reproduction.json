@@ -8335,7 +8335,8 @@
  ],
  "repository_state": {
   "base_commit": "8c2f41f7b886d1f06891d7e5282a4239a0e47619",
-  "branch": "chaudhary-2022-signnet-ii",
+  "main_merge": "origin/main was merged into this branch on 2026-12-24 (merge commit ad3c1e934a411d4e745d00b7efdc30ec02f2c948, 2026-12-24T14:23:03Z) at main commit 8d9523fe8546b631737a54a938f245a2452ff0ce. base_commit stays the commit the attempt started from (main on 2026-12-17).",
+  "branch": "reproduce/chaudhary-2022-signnet-ii",
   "recorded_at": "2026-12-17",
   "script_hash_recovery": {
    "summary": "Issue #135 (recorded code hashes that match no committed file), checked 2026-12-23: 24 recorded hashes match no committed file (22 in the runs' script, Dockerfile and per-file hash fields, plus 2 slt_tools_sha256 values). All 24 were recovered: 21 found unchanged in local session history and 3 rebuilt from the session transcript (4871970a, e1841af2, 12c7ac30), each hash-verified. They are not stored in this repository, and no artifact stores them; the PR reviewer may ask for them (noncompliance code-versions-not-committed). The recorded hashes of runs pose-full-extraction-resume-attempt-1, p2t-pretraining-attempt-1, t2p-pretraining-attempt-1, dual-stage-attempt-1 and eval-supplement-attempt-1 match committed files. pose-full-extraction-attempt-1 (ad56be69) and eval-main-attempt-1 (bd88ea02) differ from the committed files only in ceilings, driver and logging code (pose) and in the supplement code and a docstring (eval), as far as the diffs compared on 2026-12-23 show.",
