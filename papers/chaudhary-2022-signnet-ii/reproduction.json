@@ -8241,6 +8241,35 @@
    ],
    "effect": "Only what was checked: the environment variables, script and Modal arguments in the recorded commands match those run. For the three pose runs, the recorded exit codes are the pipelines' exit status, not the Modal CLI's; for t2p-pretraining-attempt-1, the exit code 0 is the Modal CLI's own, taken from PIPESTATUS[0].",
    "resolution": "Recorded 2026-12-23 (UTC), for the reviewer. The four runs' command fields now give the commands as run, taken from the session transcript (the surrounding date -u timestamp calls omitted)."
+  },
+  {
+   "id": "code-versions-not-committed",
+   "description": "24 code hashes recorded by retained runs (22 in the runs' script, Dockerfile and per-file hash fields, plus 2 slt_tools_sha256 values) match no file committed in this repository (issue #135). All 24 versions were recovered and each was hash-verified (21 found unchanged in local session history, 3 rebuilt from the session transcript), but none is stored in this repository or in any recorded artifact.",
+   "requirement": "AGENTS.md, Evidence and completion contract, as quoted in issue #135: 'a third party can repeat the attempt from the committed files and referenced immutable artifacts alone.'",
+   "run_ids": [
+    "pose-preflight-attempt-1",
+    "pose-preflight-attempt-2",
+    "pose-preflight-attempt-3",
+    "pose-preflight-attempt-4",
+    "pose-preflight-attempt-5",
+    "pose-full-smoke-attempt-1",
+    "pose-full-smoke-attempt-2",
+    "pose-full-extraction-attempt-1",
+    "p2t-preflight-attempt-1",
+    "p2t-preflight-attempt-2",
+    "pt-study-image-smoke-attempt-1",
+    "pt-study-image-smoke-attempt-2",
+    "t2p-preflight-attempt-1",
+    "t2p-preflight-attempt-2",
+    "dual-preflight-attempt-1",
+    "dual-preflight-attempt-2",
+    "dual-preflight-attempt-3",
+    "dual-preflight-attempt-4",
+    "eval-preflight-attempt-1",
+    "eval-main-attempt-1"
+   ],
+   "effect": "A third party cannot match these 24 recorded hashes to a file in the repository.",
+   "resolution": "Recorded 2026-12-24 (UTC). The recovered versions are held outside the repository; repository_state.script_hash_recovery lists each hash prefix, file, runs and how it was recovered. The PR reviewer may ask for them."
   }
  ],
  "author_contact_decision": {
@@ -8309,7 +8338,7 @@
   "branch": "chaudhary-2022-signnet-ii",
   "recorded_at": "2026-12-17",
   "script_hash_recovery": {
-   "summary": "Issue #135 (recorded code hashes that match no committed file), checked 2026-12-23: 24 recorded hashes match no committed file (22 in the runs' script, Dockerfile and per-file hash fields, plus 2 slt_tools_sha256 values). All 24 were recovered: 21 found unchanged in local session history and 3 rebuilt from the session transcript (4871970a, e1841af2, 12c7ac30), each hash-verified. How the recovered files are stored is to be decided with the coordinator; none is stored in the repository yet. The recorded hashes of runs pose-full-extraction-resume-attempt-1, p2t-pretraining-attempt-1, t2p-pretraining-attempt-1, dual-stage-attempt-1 and eval-supplement-attempt-1 match committed files. pose-full-extraction-attempt-1 (ad56be69) and eval-main-attempt-1 (bd88ea02) differ from the committed files only in ceilings, driver and logging code (pose) and in the supplement code and a docstring (eval), as far as the diffs compared on 2026-12-23 show.",
+   "summary": "Issue #135 (recorded code hashes that match no committed file), checked 2026-12-23: 24 recorded hashes match no committed file (22 in the runs' script, Dockerfile and per-file hash fields, plus 2 slt_tools_sha256 values). All 24 were recovered: 21 found unchanged in local session history and 3 rebuilt from the session transcript (4871970a, e1841af2, 12c7ac30), each hash-verified. They are not stored in this repository, and no artifact stores them; the PR reviewer may ask for them (noncompliance code-versions-not-committed). The recorded hashes of runs pose-full-extraction-resume-attempt-1, p2t-pretraining-attempt-1, t2p-pretraining-attempt-1, dual-stage-attempt-1 and eval-supplement-attempt-1 match committed files. pose-full-extraction-attempt-1 (ad56be69) and eval-main-attempt-1 (bd88ea02) differ from the committed files only in ceilings, driver and logging code (pose) and in the supplement code and a docstring (eval), as far as the diffs compared on 2026-12-23 show.",
    "hashes": [
     {
      "sha256_prefix": "4871970a",
