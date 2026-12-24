@@ -147,7 +147,7 @@
     "preference_level_basis": "Provisional. No paper-owned code was found in the brief search, so any attempt would have required reimplementation from the paper. No implementation was carried out.",
     "blocker": {
       "reason_code": "target_ambiguous",
-      "detail": "The requested Fig. 7 (99.97% accuracy implied by its counts) and the paper's reported 97.85%, which it says is computed from Fig. 7, are mutually inconsistent. The team decided on Slack not to attempt a reproduction.",
+      "detail": "The requested Fig. 7 (99.97% accuracy implied by its counts) and the paper's reported 97.85%, which it says is computed from Fig. 7, are mutually inconsistent. The team decided on Slack not to attempt a reproduction. The authors' reply of 2026-12-18 to the clarification request did not resolve the inconsistency and offered code only against payment of retrieval costs, which the study declined; the reproduction is closed.",
       "target_ids": [
         "fig7-confusion-matrix-accuracy",
         "text-accuracy-97-85"
@@ -322,7 +322,7 @@
   "noncompliance": [],
   "author_contact_decision": {
     "reason_code": "contacted",
-    "detail": "The authors were asked which of the paper's conflicting accuracies is the test result and how the 12,380 test samples of Fig. 7 relate to the 4,681 images they shared, and for the code."
+    "detail": "The authors were asked which of the paper's conflicting accuracies is the test result and how the 12,380 test samples of Fig. 7 relate to the 4,681 images they shared, and for the code. The authors replied on 2026-12-18 that the code is restricted by their university and could be retrieved only if the study covered the costs; they did not answer the questions. The study did not take up the offer and closed the reproduction."
   },
   "contacts": [
     {
@@ -351,10 +351,10 @@
         "fig7-accuracy"
       ],
       "results_disclosed": false,
-      "response": null,
-      "response_at": null,
-      "no_reply_as_of": "2026-12-17",
-      "changed": null
+      "response": "The authors replied that the original source code is restricted under their university's access arrangements; retrieving it would require reactivating university resources, renewing subscriptions, and administrative approvals, possibly at additional cost, and they offered to explore retrieving and sharing it if the study covered those expenses. The reply did not answer the questions on the conflicting accuracies or on how the Fig. 7 test samples relate to the shared images.",
+      "response_at": "2026-12-18",
+      "no_reply_as_of": null,
+      "changed": "Nothing in the record's numbers or gates: the questions behind gate target-fig7-vs-97-85 remain unanswered and no code was shared. A study team member decided not to pay for code retrieval and closed the reproduction (recorded 2026-12-21)."
     }
   ]
 }

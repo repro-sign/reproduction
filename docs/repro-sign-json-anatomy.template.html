@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproduction Record Anatomy</title>
+<meta name="description" content="Interactive guide to the structure of REPRO-SIGN reproduction.json records: sections, ID references, required fields and status rules.">
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--surface:#fcfcfb;--surface-2:#f0efec;--border:#e2e1dc;--text:#0b0b0b;--text-2:#52514e;--muted:#7a7974;--accent:#2a78d6;--edge:#b9b8b2;
+--g-provenance:#2a78d6;--g-inputs:#eb6834;--g-ledger:#1baf7a;--g-evidence:#eda100;--g-decisions:#e87ba4;--g-verdict:#008300;
+--req:#0b0b0b;--opt:#7a7974;--cond:#6250d6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#252523;--border:#33332f;--text:#f0efec;--text-2:#c3c2b7;--muted:#8f8e86;--accent:#3987e5;--edge:#5a5954;
+--g-provenance:#3987e5;--g-inputs:#d95926;--g-ledger:#199e70;--g-evidence:#c98500;--g-decisions:#d55181;--g-verdict:#008300;--req:#f0efec;--opt:#8f8e86;--cond:#9085e9}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#252523;--border:#33332f;--text:#f0efec;--text-2:#c3c2b7;--muted:#8f8e86;--accent:#3987e5;--edge:#5a5954;
+--g-provenance:#3987e5;--g-inputs:#d95926;--g-ledger:#199e70;--g-evidence:#c98500;--g-decisions:#d55181;--g-verdict:#008300;--req:#f0efec;--opt:#8f8e86;--cond:#9085e9}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:18px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:14px 0 6px}
+.sub{color:var(--text-2);margin:0;max-width:80ch}.small{font-size:13px;color:var(--muted)}
+button.theme{background:var(--surface);border:1px solid var(--border);color:var(--text-2);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media (max-width:980px){.mapgrid{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+h1 code{overflow-wrap:anywhere}td code{overflow-wrap:anywhere}.tree{overflow-wrap:anywhere}body{overflow-x:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-2);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+svg{width:100%;height:auto;display:block}
+.node rect.box{fill:var(--surface);stroke:var(--border);stroke-width:1}
+.node rect.band{rx:3}
+.node text{fill:var(--text);font-size:16px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.node text.meta{fill:var(--muted);font-size:12.5px;font-weight:400;font-family:ui-sans-serif,system-ui,sans-serif}
+.node{cursor:pointer}.node:hover rect.box{stroke:var(--text-2)}
+.node.sel rect.box{stroke:var(--text);stroke-width:2}
+.node.dim{opacity:.45}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.5}
+.edge.hi{stroke:var(--text);stroke-width:2}
+.edge.dim{opacity:.15}
+.elabel{font-size:11.5px;fill:var(--text-2);font-family:ui-monospace,Menlo,monospace;paint-order:stroke;stroke:var(--surface);stroke-width:4px;display:none}
+.elabel.hi{display:block}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--border);white-space:nowrap;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:500}
+.req{color:var(--req);border-color:var(--req)}.opt{color:var(--opt)}.cond{color:var(--cond);border-color:var(--cond)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-2)}
+td.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-wrap:anywhere;width:44%}td.f .badge{display:inline-block;margin-top:3px}
+ul.rules{margin:4px 0;padding-left:18px;font-size:13.5px}ul.rules li{margin-bottom:4px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 7px;background:var(--surface-2);cursor:pointer;font-family:ui-monospace,Menlo,monospace;color:var(--text)}
+.ref:hover{border-color:var(--text-2)}
+pre{background:var(--surface-2);border-radius:8px;padding:10px 12px;overflow:auto;font-size:12px;line-height:1.45;margin:6px 0 0;max-height:340px}
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7}
+.tree details{margin-left:18px}.tree>details{margin-left:0}
+.tree summary{cursor:pointer;list-style:none}.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";display:inline-block;width:14px;color:var(--muted)}
+.tree details[open]>summary::before{content:"▾"}
+.tree .leaf{margin-left:32px}
+.tree .k{color:var(--text)}.tree .t{color:var(--muted)}
+.tree .arrow{color:var(--accent);cursor:pointer}
+.tree .gdot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tree .desc{color:var(--text-2);font-family:ui-sans-serif,system-ui,sans-serif;font-size:12.5px;margin-left:6px}
+.treebar{display:flex;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.treebar button,.treebar input{font:inherit;font-size:13px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 9px}
+.treebar input{flex:1;min-width:180px}
+mark{background:#eda10055;color:inherit;border-radius:2px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.flow .step{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.flow .step b{display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:ui-monospace,Menlo,monospace;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:600}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+</style></head><body><div class="wrap">
+<header><div>
+<h1>Anatomy of <code style="font-size:24px">reproduction.json</code></h1>
+<p class="sub">Every REPRO-SIGN paper has one machine-readable record. This page shows how it is organised: 17 top-level sections, how they point to each other by ID, which fields the validator requires, and how the final status is derived. Click any section in the map or the tree to see its fields, rules, a real example, and how often merged records use it.</p>
+<p class="small" id="asof"></p></div>
+<button class="theme" id="themeBtn" type="button">Toggle theme</button></header>
+
+<div class="card">
+<h2>Map: sections and ID references</h2>
+<p class="small">Each arrow is an ID field pointing to another section (for example <code>targets[].metric_id</code> → <code>metric_definitions</code>). Hover or click a section to highlight its links.</p>
+<div class="legend" id="legend"></div>
+<div class="mapgrid">
+  <div><svg id="map" viewBox="0 0 1000 540" role="img" aria-label="Diagram of reproduction.json sections and their ID references"></svg></div>
+  <aside class="card panel" id="panel" style="margin:0"></aside>
+</div>
+</div>
+
+<div class="card">
+<h2>Record skeleton</h2>
+<p class="small">The full shape of a record, nested as in the JSON. Badges: <span class="badge req">required</span> <span class="badge cond">conditional</span> <span class="badge opt">optional</span>. <span style="color:var(--accent)">→ section</span> marks an ID reference; click it to jump there.</p>
+<div class="treebar"><button id="expandAll" type="button">Expand all</button><button id="collapseAll" type="button">Collapse all</button><input id="treeSearch" type="search" placeholder="Find a field, e.g. gpu_hours, gate_ids, sha256…"></div>
+<div class="tree" id="tree"></div>
+</div>
+
+<div class="card">
+<h2>How the verdict is derived</h2>
+<p class="small">Status has two separate axes. Both are computed from the target ledger, never from how close the numbers look.</p>
+<div class="flow">
+ <div class="step"><b>1 · Each target gets one result</b><code>produced</code> needs a value, the difference, and run and artifact IDs. <code>not_produced</code> needs a controlled reason code, evidence, and (for most reasons) a gate.</div>
+ <div class="step"><b>2 · Pipeline status from in-scope targets</b>All produced → <code>complete</code>. Some produced → <code>partial</code>. None produced → the blocker's reason decides (table below), and <code>status.blocker</code> names it.</div>
+ <div class="step"><b>3 · Numerical agreement</b>Nothing produced → <code>not_assessed</code>. Otherwise <code>agrees</code> or <code>does_not_agree</code> under the basis written in <code>numerical_agreement_basis</code>.</div>
+ <div class="step"><b>4 · Author-assisted attempt (optional)</b>If an author's answer changes the protocol, the runs that use it list <code>contact_ids</code>. Targets then get an <code>assisted_result</code> and the record a <code>status.assisted</code>, beside the independent result, never over it.</div>
+</div>
+<div class="two" style="margin-top:14px">
+ <div><h3>Target reason code → pipeline status (when nothing is produced)</h3><table id="reasonTbl"><thead><tr><th>Reason code</th><th>Pipeline status</th></tr></thead><tbody></tbody></table></div>
+ <div><h3>Run terminal states</h3><table id="termTbl"><thead><tr><th>State</th><th>Allowed reason codes</th></tr></thead><tbody></tbody></table>
+ <p class="small" style="margin-top:8px">Every non-success state also takes one <code>failure_class</code>: auth_workspace, license_access, budget_protocol, transient_infrastructure, deterministic_code, oom_resource, numerical_instability, interrupted_full_run, invalid_run. A metric mismatch is <i>not</i> a run failure.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Beyond the contract</h2>
+<p class="small" id="extrasSub"></p>
+<div class="chips" id="extras"></div>
+</div>
+<p class="small">Sources: <a href="https://github.com/repro-sign/reproduction/blob/main/.agents/skills/reproduce-paper/templates/reproduction.json"><code>templates/reproduction.json</code></a>, <a href="https://github.com/repro-sign/reproduction/blob/main/.agents/skills/reproduce-paper/references/stopping-criteria.md"><code>references/stopping-criteria.md</code></a>, <a href="https://github.com/repro-sign/reproduction/blob/main/.agents/skills/reproduce-paper/references/evidence-and-retries.md"><code>references/evidence-and-retries.md</code></a>, <a href="https://github.com/repro-sign/reproduction/blob/main/.agents/skills/reproduce-paper/scripts/validate_reproduction.py"><code>scripts/validate_reproduction.py</code></a> and <a href="https://github.com/repro-sign/reproduction/blob/main/AGENTS.md"><code>AGENTS.md</code></a>. Usage counts and examples come from the merged <a href="https://github.com/repro-sign/reproduction/blob/main/papers"><code>papers/*/reproduction.json</code></a> records. Field descriptions are paraphrased; the contract files are authoritative. This page is a snapshot and must be regenerated when the contract changes.</p>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent),S=D.sections,G=D.groups;
+{const a=document.getElementById('asof'),l=document.createElement('a');l.href=`https://github.com/repro-sign/reproduction/tree/${D.sha}`;l.textContent=`main @ ${D.sha}`;a.append(`Contract and ${D.n} merged records as of `,l,` (${D.date}).`);}
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';};
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='style')e.style.cssText=v;else if(x.startsWith('on'))e[x]=v;else e.setAttribute(x,v);}k.forEach(c=>c!=null&&e.append(c instanceof Node?c:document.createTextNode(String(c))));return e;};
+const NS='http://www.w3.org/2000/svg';const sv=(t,a={})=>{const e=document.createElementNS(NS,t);for(const[x,v]of Object.entries(a))e.setAttribute(x,v);return e;};
+// inline `code` formatting from plain text (safe: builds nodes)
+function rich(s){const f=document.createDocumentFragment();String(s).split(/(`[^`]+`)/).forEach(p=>{if(p.startsWith('`')&&p.endsWith('`')&&p.length>1)f.append(el('code',{},p.slice(1,-1)));else if(p)f.append(p);});return f;}
+const lg=document.getElementById('legend');Object.entries(G).forEach(([k,l])=>lg.append(el('span',{},el('i',{class:'sw',style:`background:var(--g-${k})`}),l)));
+// layout
+const W=172,H=58,X=[62,322,582,828],Y=[15,125,240,355,465];
+const POS={contacts:[1,3],author_contact_decision:[1,4],paper_id:[0,0],paper:[1,0],assignment:[2,0],sources:[3,0],datasets:[0,1],status:[1,1],agents:[2,1],gates:[3,1],experiments:[0,2],targets:[1,2],runs:[2,2],noncompliance:[3,2],metric_definitions:[0,3],artifacts:[2,3],guesses_and_deviations:[0,4]};
+const svg=document.getElementById('map');
+const box=id=>{const[c,r]=POS[id];return{x:X[c],y:Y[r],w:W,h:H};};
+const edges=[];Object.values(S).forEach(s=>s.refs.forEach(([field,to])=>edges.push({from:s.id,to,field})));
+const gE=sv('g'),gL=sv('g'),gN=sv('g');svg.append(gE,gN,gL);
+const defs=sv('defs');const mk=(id,cls)=>{const m=sv('marker',{id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'});const p=sv('path',{d:'M0,0 L10,5 L0,10 z'});p.style.fill=cls;m.append(p);return m;};
+defs.append(mk('ar','var(--edge)'),mk('arh','var(--text)'));svg.prepend(defs);
+function anchor(b,tx,ty){const cx=b.x+b.w/2,cy=b.y+b.h/2,dx=tx-cx,dy=ty-cy;if(Math.abs(dx)*b.h>Math.abs(dy)*b.w){const s=dx>0?1:-1;return[cx+s*b.w/2,cy+dy*(b.w/2)/Math.abs(dx||1),s>0?'r':'l'];}const s=dy>0?1:-1;return[cx+dx*(b.h/2)/Math.abs(dy||1),cy+s*b.h/2,s>0?'b':'t'];}
+const ctrl=(x,y,side,d)=>side==='r'?[x+d,y]:side==='l'?[x-d,y]:side==='b'?[x,y+d]:[x,y-d];
+const edgeEls=[];
+edges.forEach(e=>{const a=box(e.from),b=box(e.to);let d,lx,ly;
+  if(e.from===e.to){const x=a.x+a.w,y=a.y+12;d=`M${x},${y} C${x+46},${y-26} ${x+46},${y+44} ${x},${y+30}`;lx=x+30;ly=y+12;}
+  else if(e.from==='guesses_and_deviations'&&e.to==='datasets'){const x=a.x,y1=a.y+a.h/2,y2=b.y+b.h/2;d=`M${x},${y1} C${x-60},${y1} ${x-60},${y2} ${x},${y2}`;lx=x-6;ly=(y1+y2)/2;}
+  else{const[ax,ay,as]=anchor(a,b.x+b.w/2,b.y+b.h/2),[bx,by,bs]=anchor(b,a.x+a.w/2,a.y+a.h/2);const k=Math.max(30,Math.hypot(bx-ax,by-ay)/3);const[c1x,c1y]=ctrl(ax,ay,as,k),[c2x,c2y]=ctrl(bx,by,bs,k);d=`M${ax},${ay} C${c1x},${c1y} ${c2x},${c2y} ${bx},${by}`;lx=(ax+bx)/2;ly=(ay+by)/2-(Math.abs(ay-by)<4?7:4);}
+  const p=sv('path',{d,class:'edge','marker-end':'url(#ar)'});
+  if(e.from!==e.to&&edges.some(o=>o.from===e.to&&o.to===e.from)){const ux=(b.x-a.x),uy=(b.y-a.y),n=Math.hypot(ux,uy)||1,ox=-uy/n*7,oy=ux/n*7;p.setAttribute('transform',`translate(${ox},${oy})`);lx+=ox;ly+=oy;}const t=sv('title');t.textContent=`${S[e.from].label.replace('[]','')}${e.field.startsWith('.')?'':'.'}${e.field} → ${S[e.to].label}`;p.append(t);gE.append(p);
+  const lab=sv('text',{x:lx,y:ly,class:'elabel','text-anchor':'middle'});lab.textContent=e.field.split('.').pop();gL.append(lab);
+  edgeEls.push({...e,p,lab});});
+const nodeEls={};
+Object.values(S).forEach(s=>{const b=box(s.id);const g=sv('g',{class:'node',tabindex:'0',role:'button','aria-label':s.label});
+  g.append(sv('rect',{class:'box',x:b.x,y:b.y,width:b.w,height:b.h,rx:8}));
+  const band=sv('rect',{class:'band',x:b.x,y:b.y,width:5,height:b.h});band.style.fill=`var(--g-${s.group})`;g.append(band);
+  const t=sv('text',{x:b.x+16,y:b.y+24});t.textContent=s.label;if(s.label.length>19)t.style.fontSize='12.5px';g.append(t);
+  const m=sv('text',{x:b.x+16,y:b.y+43,class:'meta'});m.textContent=s.kind==='array'?`${s.fields.length} fields · ${s.entries.toLocaleString()} entries`:`${s.fields.length} field${s.fields.length>1?'s':''} · ${s.kind}`;g.append(m);
+  g.onmouseenter=()=>hl(s.id);g.onmouseleave=()=>hl(sel);g.onclick=()=>select(s.id);g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(s.id);}};
+  gN.append(g);nodeEls[s.id]=g;});
+let sel='targets';
+function hl(id){const rel=new Set([id]);edgeEls.forEach(e=>{const on=e.from===id||e.to===id;e.p.classList.toggle('hi',on);e.p.classList.toggle('dim',!!id&&!on);e.p.setAttribute('marker-end',on?'url(#arh)':'url(#ar)');e.lab.classList.toggle('hi',on);if(on){rel.add(e.from);rel.add(e.to);}});
+  Object.entries(nodeEls).forEach(([k,g])=>{g.classList.toggle('dim',!rel.has(k));g.classList.toggle('sel',k===sel);});}
+// panel
+const panel=document.getElementById('panel');
+const RL={required:'req',optional:'opt',conditional:'cond'};
+function select(id){sel=id;hl(id);const s=S[id];panel.textContent='';
+  panel.append(el('h2',{},el('i',{class:'sw',style:`background:var(--g-${s.group})`}),s.label),el('div',{class:'small'},G[s.group]+' · '+(s.kind==='array'?'array of objects':s.kind)));
+  panel.append(el('p',{style:'margin:8px 0'},s.purpose));
+  const t=el('table',{},el('thead',{},el('tr',{},el('th',{},'Field'),el('th',{},'Meaning'))));const tb=el('tbody');
+  s.fields.forEach(f=>tb.append(el('tr',{},el('td',{class:'f'},el('div',{},f.name),el('span',{class:'badge '+RL[f.req]},f.req)),el('td',{},rich(f.desc)))));t.append(tb);panel.append(el('h3',{},'Fields'),t);
+  if(s.rules.length){const u=el('ul',{class:'rules'});s.rules.forEach(r=>u.append(el('li',{},rich(r))));panel.append(el('h3',{},'Rules'),u);}
+  const out=edgeEls.filter(e=>e.from===id),inc=edgeEls.filter(e=>e.to===id&&e.from!==id);
+  if(out.length||inc.length){panel.append(el('h3',{},'References'));const r=el('div',{class:'refs'});
+    out.forEach(e=>r.append(el('span',{class:'ref',onclick:()=>select(e.to)},`${e.field} → ${S[e.to].label}`)));
+    inc.forEach(e=>r.append(el('span',{class:'ref',onclick:()=>select(e.from)},`${S[e.from].label} .${e.field} →`)));panel.append(r);}
+  panel.append(el('h3',{},`In the ${s.records_total} merged records`));
+  const u=el('p',{class:'small',style:'margin:0'});u.textContent=s.kind==='array'?`Present in ${s.records_with}/${s.records_total} records, ${s.entries.toLocaleString()} entries in total.`:`Present in ${s.records_with}/${s.records_total} records.`;panel.append(u);
+  if(s.usage_codes){const c=el('div',{class:'chips',style:'margin-top:6px'});s.usage_codes.forEach(([k,n])=>c.append(el('span',{class:'chip'},String(k)+' ',el('b',{},n))));panel.append(el('div',{class:'small',style:'margin-top:6px'},'reason_code in use:'),c);}
+  if(s.extra_keys&&s.extra_keys.length){panel.append(el('div',{class:'small',style:'margin-top:6px'},'Extra keys agents added beyond the contract:'));const c=el('div',{class:'chips',style:'margin-top:4px'});s.extra_keys.forEach(([k,n])=>c.append(el('span',{class:'chip'},k+' ',el('b',{},n))));panel.append(c);}
+  if(s.example){const d=el('details',{},el('summary',{style:'cursor:pointer;font-weight:600;font-size:14px;margin-top:12px'},`Real example · ${s.example.paper}`),el('pre',{},JSON.stringify(s.example.value,null,2)));panel.append(d);}
+  document.querySelectorAll('.tree .top').forEach(x=>x.classList.toggle('cur',x.dataset.id===id));}
+// tree
+const tree=document.getElementById('tree');const ORDER=['paper_id','agents','assignment','paper','sources','status','datasets','metric_definitions','experiments','targets','runs','artifacts','gates','guesses_and_deviations','noncompliance','author_contact_decision','contacts'];
+const refOf={};Object.values(S).forEach(s=>s.refs.forEach(([f,to])=>{refOf[s.id+'::'+f]=to;}));
+function buildTree(s){ // split fields into nested map
+  const root={};s.fields.forEach(f=>{const names=f.name.split(' / ');const first=names[0];const parts=first.split('.');let n=root;
+    parts.slice(0,-1).forEach(p=>{n[p]=n[p]||{__kids:{}};n=n[p].__kids;});
+    const leaf=parts[parts.length-1]+(names.length>1?' / '+names.slice(1).join(' / '):'');n[leaf]=Object.assign(n[leaf]||{__kids:{}},{__f:f});});
+  return root;}
+function renderNode(name,node,s,path){const f=node.__f;const kids=Object.keys(node.__kids||{});
+  const refKey=s.id+'::'+(path?path+'.':'')+name.split(' / ')[0];const to=refOf[refKey]||(f&&refOf[s.id+'::'+f.name]);
+  const line=[el('span',{class:'k'},name)];
+  if(f)line.push(' ',el('span',{class:'badge '+RL[f.req]},f.req));
+  if(to)line.push(' ',el('span',{class:'arrow',onclick:ev=>{ev.preventDefault();select(to);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});}},'→ '+S[to].label));
+  if(f)line.push(el('span',{class:'desc'},rich(f.desc)));
+  if(!kids.length)return el('div',{class:'leaf','data-text':(name+' '+(f?f.desc:'')).toLowerCase()},...line);
+  const d=el('details',{'data-text':name.toLowerCase()},el('summary',{},...line));kids.forEach(k=>d.append(renderNode(k,node.__kids[k],s,(path?path+'.':'')+name)));return d;}
+ORDER.forEach(id=>{const s=S[id];const sum=el('summary',{},el('span',{class:'gdot',style:`background:var(--g-${s.group})`}),el('span',{class:'k',style:'font-weight:600'},s.key===id||s.kind!=='array'?`"${id}"`:`"${id}"`),' ',el('span',{class:'t'},s.kind==='array'?'[ { … } ]':s.kind==='object'?'{ … }':'string'),el('span',{class:'desc'},s.purpose));
+  const d=el('details',{class:'top','data-id':id,'data-text':id},sum);sum.addEventListener('click',()=>select(id));
+  if(s.kind==='string'){d.append(el('div',{class:'leaf'},el('span',{class:'desc'},rich(s.fields[0].desc))));}
+  else{const t=buildTree(s);Object.keys(t).forEach(k=>d.append(renderNode(k,t[k],s,'')));}
+  tree.append(d);});
+const all=()=>tree.querySelectorAll('details');
+document.getElementById('expandAll').onclick=()=>all().forEach(d=>d.open=true);
+document.getElementById('collapseAll').onclick=()=>all().forEach(d=>d.open=false);
+document.getElementById('treeSearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();
+  tree.querySelectorAll('.leaf,details').forEach(n=>{n.style.display='';n.classList.remove('hit');});
+  if(!q){all().forEach(d=>d.open=false);tree.querySelectorAll('mark').forEach(m=>m.replaceWith(m.textContent));return;}
+  tree.querySelectorAll('.top').forEach(top=>{let any=false;top.querySelectorAll('.leaf,details:not(.top)').forEach(n=>{const own=n.matches('details')?n.querySelector(':scope>summary').textContent.toLowerCase():n.textContent.toLowerCase();const hit=own.includes(q);if(hit){any=true;let p=n.parentElement;while(p&&p!==tree){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}}});
+    top.style.display=any||top.dataset.id.includes(q)?'':'none';});};
+// tables
+const reasons=[['data_unavailable','blocked_on_data'],['data_permission_blocked','blocked_on_data'],['compute_budget_blocked','blocked_on_compute'],['compute_infrastructure_blocked','blocked_on_compute'],['code_unavailable','blocked_on_code'],['code_not_executable','blocked_on_code'],['target_ambiguous','insufficient_information'],['protocol_ambiguous','insufficient_information'],['metric_ambiguous','insufficient_information'],['human_evaluation_required','insufficient_information'],['copied_baseline','— (only with copied_baseline: true)']];
+const rt=document.querySelector('#reasonTbl tbody');reasons.forEach(([a,b])=>rt.append(el('tr',{},el('td',{},el('code',{},a)),el('td',{},el('code',{},b)))));
+const terms=[['succeeded','completed'],['failed','command_failed'],['stopped','human_gate_opened, retry_ceiling_reached, wall_time_ceiling_reached, gpu_hour_ceiling_reached, cost_ceiling_reached, invalid_run, no_new_hypothesis'],['interrupted','external_interruption']];
+const tt=document.querySelector('#termTbl tbody');terms.forEach(([a,b])=>tt.append(el('tr',{},el('td',{},el('code',{},a)),el('td',{},el('code',{style:'white-space:normal'},b)))));
+// extras
+document.getElementById('extrasSub').textContent=`Top-level keys that merged records carry in addition to the 17 contract sections (count = number of the ${D.n} records using each). The validator does not check these, so their shape varies between records.`;
+const ex=document.getElementById('extras');D.extras.forEach(([k,n])=>ex.append(el('span',{class:'chip'},k+' ',el('b',{},n))));
+select('targets');
+})();
+</script></body></html>

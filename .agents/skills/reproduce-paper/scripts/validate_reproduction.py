@@ -107,12 +107,14 @@ GUESS_DEVIATION_OPTIONAL_TEXT_FIELDS = {
     "effect",
     "scope",
     "status",
+    "author_answer",
 }
 GUESS_DEVIATION_OPTIONAL_LIST_FIELDS = {
     "evidence",
     "related_ids",
     "affects",
     "dataset_ids",
+    "contact_ids",
 }
 GUESS_DEVIATION_FIELDS = (
     GUESS_DEVIATION_REQUIRED_FIELDS
@@ -1116,54 +1118,78 @@ def validate_targets(
         ):
             issues.append(f"{label} needs a terminal result")
             continue
-        if result["status"] == "produced":
-            if in_scope:
-                in_scope_produced += 1
-            reproduced = result.get("reproduced_value")
-            difference = result.get("difference")
-            if not finite_number(reproduced) or not finite_number(difference):
-                issues.append(f"produced {label} needs numeric value and difference")
-            elif finite_number(original) and not math.isclose(
-                reproduced - original, difference, rel_tol=1e-9, abs_tol=1e-9
+        if result["status"] == "produced" and in_scope:
+            in_scope_produced += 1
+        validate_result(target_id, target, result, runs, artifacts, gates, issues)
+        if "assisted_result" in target:
+            assisted = target["assisted_result"]
+            if not isinstance(assisted, dict) or not valid_choice(
+                assisted.get("status"), TARGET_STATUSES
             ):
-                issues.append(f"{label} difference is not reproduced - original")
-            run_ids = checked_references(
-                result.get("run_ids"),
-                runs,
-                f"produced {label}.run_ids",
-                "run",
-                issues,
-                required=True,
-            )
-            artifact_ids = checked_references(
-                result.get("artifact_ids"),
-                artifacts,
-                f"produced {label}.artifact_ids",
-                "artifact",
-                issues,
-                required=True,
-            )
-            if result.get("reason") is not None:
-                issues.append(f"produced {label} must not have a terminal reason")
-            cited_run_artifacts = {
-                artifact_id
-                for run_id in run_ids
-                for artifact_id in (
-                    runs[run_id].get("artifact_ids", [])
-                    if isinstance(runs[run_id].get("artifact_ids", []), list)
-                    else []
+                issues.append(f"{label}.assisted_result must be a terminal result")
+            else:
+                validate_result(
+                    target_id, target, assisted, runs, artifacts, gates, issues
                 )
-                if nonempty(artifact_id)
-            }
-            if not set(artifact_ids).issubset(cited_run_artifacts):
-                issues.append(f"produced {label} artifacts must belong to a cited run")
-        else:
-            validate_not_produced_result(
-                target_id, target, result, runs, artifacts, gates, issues
-            )
     if targets and not in_scope_total:
         issues.append("targets must contain at least one in-scope target")
     return in_scope_produced, in_scope_total, targets
+
+
+def validate_result(
+    target_id: str,
+    target: dict[str, Any],
+    result: dict[str, Any],
+    runs: dict[str, Any],
+    artifacts: dict[str, Any],
+    gates: dict[str, Any],
+    issues: list[str],
+) -> None:
+    label = f"target {target_id!r}"
+    original = target.get("original_value")
+    if result["status"] == "produced":
+        reproduced = result.get("reproduced_value")
+        difference = result.get("difference")
+        if not finite_number(reproduced) or not finite_number(difference):
+            issues.append(f"produced {label} needs numeric value and difference")
+        elif finite_number(original) and not math.isclose(
+            reproduced - original, difference, rel_tol=1e-9, abs_tol=1e-9
+        ):
+            issues.append(f"{label} difference is not reproduced - original")
+        run_ids = checked_references(
+            result.get("run_ids"),
+            runs,
+            f"produced {label}.run_ids",
+            "run",
+            issues,
+            required=True,
+        )
+        artifact_ids = checked_references(
+            result.get("artifact_ids"),
+            artifacts,
+            f"produced {label}.artifact_ids",
+            "artifact",
+            issues,
+            required=True,
+        )
+        if result.get("reason") is not None:
+            issues.append(f"produced {label} must not have a terminal reason")
+        cited_run_artifacts = {
+            artifact_id
+            for run_id in run_ids
+            for artifact_id in (
+                runs[run_id].get("artifact_ids", [])
+                if isinstance(runs[run_id].get("artifact_ids", []), list)
+                else []
+            )
+            if nonempty(artifact_id)
+        }
+        if not set(artifact_ids).issubset(cited_run_artifacts):
+            issues.append(f"produced {label} artifacts must belong to a cited run")
+    else:
+        validate_not_produced_result(
+            target_id, target, result, runs, artifacts, gates, issues
+        )
 
 
 def validate_not_produced_result(
@@ -1359,6 +1385,22 @@ def validate_guesses_and_deviations(
                 "dataset",
                 issues,
             )
+        if "contact_ids" in entry:
+            contacts = {
+                contact["id"]: contact
+                for contact in document.get("contacts") or []
+                if isinstance(contact, dict) and nonempty(contact.get("id"))
+            }
+            checked_references(
+                entry["contact_ids"],
+                contacts,
+                f"{label}.contact_ids",
+                "contact",
+                issues,
+                required=True,
+            )
+        if ("contact_ids" in entry) != ("author_answer" in entry):
+            issues.append(f"{label} needs author_answer and contact_ids together")
         if "related_ids" in entry:
             siblings = {key: value for key, value in entries.items() if key != entry_id}
             checked_references(
@@ -1553,6 +1595,16 @@ def validate_status(
     if not isinstance(status, dict):
         issues.append("status must be an object")
         status = {}
+    pipeline, numerical_agreement, preference = validate_status_fields(
+        status, produced, target_count, issues
+    )
+    return status, pipeline, numerical_agreement, preference
+
+
+def validate_status_fields(
+    status: dict[str, Any], produced: int, target_count: int, issues: list[str]
+) -> tuple[Any, Any, Any]:
+    """Checks shared by status and status.assisted (callers prefix the messages)."""
     pipeline = status.get("pipeline")
     if not valid_choice(pipeline, PIPELINE_STATUSES):
         issues.append(f"invalid pipeline status {pipeline!r}")
@@ -1581,7 +1633,7 @@ def validate_status(
         issues.append(
             "produced in-scope targets require an agrees/does_not_agree assessment"
         )
-    return status, pipeline, numerical_agreement, preference
+    return pipeline, numerical_agreement, preference
 
 
 def validate_readme(
@@ -1712,6 +1764,7 @@ def validate_status_blocker(
     target_count: int,
     targets: dict[str, dict[str, Any]],
     issues: list[str],
+    result_key: str = "result",
 ) -> None:
     if "blocker" not in status:
         issues.append("status needs blocker (an object or null)")
@@ -1751,13 +1804,159 @@ def validate_status_blocker(
             issues.append(
                 f"status.blocker target {target_id!r} must be an in-scope target"
             )
-        result = target.get("result", {})
+        result = target.get(result_key) or {}
         reason = result.get("reason")
         target_reason = reason.get("code") if isinstance(reason, dict) else None
         if result.get("status") != "not_produced" or target_reason != reason_code:
             issues.append(
                 f"status.blocker target {target_id!r} does not carry its reason_code"
             )
+
+
+def validate_assistance(
+    root: Path,
+    document: dict[str, Any],
+    runs: dict[str, Any],
+    targets: dict[str, dict[str, Any]],
+    target_count: int,
+    issues: list[str],
+) -> None:
+    """Runs that use an author's answer, and the results and status they feed.
+
+    targets[].result stays the independent result; assisted values live in
+    targets[].assisted_result and status.assisted (#151).
+    """
+    contacts = {
+        contact["id"]: contact
+        for contact in document.get("contacts") or []
+        if isinstance(contact, dict) and nonempty(contact.get("id"))
+    }
+    lapsed_runs = {
+        run_id
+        for entry in document.get("noncompliance") or []
+        if isinstance(entry, dict) and isinstance(entry.get("run_ids"), list)
+        for run_id in entry["run_ids"]
+        if isinstance(run_id, str)
+    }
+    assisted_runs: set[str] = set()
+    for run_id, run in runs.items():
+        if "contact_ids" not in run:
+            continue
+        label = f"run {run_id!r}"
+        contact_ids = checked_references(
+            run["contact_ids"],
+            contacts,
+            f"{label}.contact_ids",
+            "contact",
+            issues,
+            required=True,
+        )
+        assisted_runs.add(run_id)
+        started = str(run.get("started_at_utc") or "")[:10]
+        for contact_id in contact_ids:
+            contact = contacts[contact_id]
+            where = f"{label} contact {contact_id!r}"
+            if contact.get("kind") not in AUTHOR_CONTACT_KINDS:
+                issues.append(f"{where} is not an author contact")
+            if contact.get("response") is None:
+                issues.append(f"{where} has no response to use")
+            elif valid_date(contact.get("response_at")) and (
+                not valid_date(started) or started < contact["response_at"]
+            ):
+                issues.append(f"{where}: the run must start on or after response_at")
+            if contact.get("results_disclosed") is True and run_id not in lapsed_runs:
+                issues.append(
+                    f"{where} disclosed results; record the lapse in a "
+                    "noncompliance entry whose run_ids include this run"
+                )
+
+    def cited_runs(result: Any) -> list[str]:
+        run_ids = result.get("run_ids") if isinstance(result, dict) else None
+        if not isinstance(run_ids, list):
+            return []
+        return [r for r in run_ids if isinstance(r, str) and r in runs]
+
+    # result stays independent: it never cites a run that used an answer.
+    for target_id, target in targets.items():
+        for run_id in cited_runs(target.get("result")):
+            if run_id in assisted_runs:
+                issues.append(
+                    f"target {target_id!r}.result cites assisted run {run_id!r}; "
+                    "use assisted_result"
+                )
+        for run_id in cited_runs(target.get("assisted_result")):
+            if run_id not in assisted_runs:
+                issues.append(
+                    f"target {target_id!r}.assisted_result cites run {run_id!r}, "
+                    "which lists no contact_ids"
+                )
+    status = document.get("status") if isinstance(document.get("status"), dict) else {}
+    if not assisted_runs:
+        if "assisted" in status:
+            issues.append("status.assisted needs a run with contact_ids")
+        for target_id, target in targets.items():
+            if "assisted_result" in target:
+                issues.append(
+                    f"target {target_id!r}.assisted_result needs a run with contact_ids"
+                )
+        return
+    assisted_status = status.get("assisted")
+    if not isinstance(assisted_status, dict):
+        issues.append("runs with contact_ids need a status.assisted object")
+        return
+    produced = 0
+    for target_id, target in targets.items():
+        if target.get("in_scope") is not True:
+            continue
+        result = target.get("assisted_result")
+        if not isinstance(result, dict):
+            issues.append(f"in-scope target {target_id!r} needs an assisted_result")
+        elif result.get("status") == "produced":
+            produced += 1
+    found: list[str] = []
+    pipeline, agreement, preference = validate_status_fields(
+        assisted_status, produced, target_count, found
+    )
+    validate_status_blocker(
+        assisted_status,
+        pipeline,
+        produced,
+        target_count,
+        targets,
+        found,
+        result_key="assisted_result",
+    )
+    issues.extend(f"status.assisted: {message}" for message in found)
+    try:
+        text = (root / "README.md").read_text(encoding="utf-8")
+    except OSError:
+        return  # reported by validate_readme
+    for name, value in (
+        ("Assisted pipeline status", pipeline),
+        ("Assisted numerical agreement", agreement),
+        ("Assisted preference level", preference),
+    ):
+        if not re.search(
+            rf"^\*\*{name}:\*\*\s+`?{re.escape(str(value))}`?(?:\s+—.*)?$",
+            text,
+            re.MULTILINE,
+        ):
+            issues.append(f"README.md {name.lower()} does not match reproduction.json")
+    match = re.search(
+        r"^## Author and team contact[ \t]*\n(.*?)(?=^## |\Z)",
+        text,
+        re.MULTILINE | re.DOTALL,
+    )
+    missing = sorted(
+        run_id
+        for run_id in assisted_runs
+        if match is None or f"`{run_id}`" not in match.group(1)
+    )
+    if missing:
+        issues.append(
+            "README.md '## Author and team contact' does not name the runs that "
+            "used an answer: " + ", ".join(missing)
+        )
 
 
 def parse_args() -> argparse.Namespace:
@@ -1823,6 +2022,7 @@ def main() -> int:
         targets,
         issues,
     )
+    validate_assistance(root, document, runs, targets, target_count, issues)
     if open_gate and pipeline == "complete":
         issues.append("a complete pipeline cannot retain an open gate")
     validate_readme(root, document, pipeline, numerical_agreement, preference, issues)

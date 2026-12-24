@@ -32,7 +32,7 @@ The queue record asks for **"Fig. 7"**, and its `textual_conclusion` quotes the 
 - **Sec. VI-B** (p. 638) says accuracy "reaches an impressive 97.85%". It also says this accuracy is calculated from the Fig. 7 confusion matrix. The abstract and the Conclusion repeat 97.85%.
 - **Sec. VII** (p. 639) separately reports 94.10% training accuracy and 99.25% validation accuracy, with losses 0.1834 and 0.0297. Neither accuracy equals 97.85% or 99.97%.
 
-The paper names only one evaluation, and that evaluation gives two different accuracies: 99.97% from the figure and 97.85% from the text. A reproduction targeting Fig. 7 would contradict the headline number, and one targeting 97.85% would contradict Fig. 7. The Conclusion's train and validation numbers match neither. The target identity therefore cannot be resolved from the paper. Gate `target-fig7-vs-97-85` records the alternatives; the team resolved it by deciding not to attempt a reproduction.
+The paper names only one evaluation, and that evaluation gives two different accuracies: 99.97% from the figure and 97.85% from the text. A reproduction targeting Fig. 7 would contradict the headline number, and one targeting 97.85% would contradict Fig. 7. The Conclusion's train and validation numbers match neither. The target identity therefore cannot be resolved from the paper. Gate `target-fig7-vs-97-85` records the alternatives; the team resolved it by deciding not to attempt a reproduction. The authors' reply of 2026-12-18 left the inconsistency unresolved (see Author and team contact).
 
 ## Source provenance
 
@@ -110,11 +110,12 @@ No implementation attempts. The team made the decision from the paper alone.
 
 ## Author and team contact
 
-Decision: `contacted`. The authors were asked which of the paper's conflicting accuracies is the test result and where the test samples come from.
+Decision: `contacted`. The authors were asked which of the paper's conflicting accuracies is the test result and where the test samples come from. They replied that the code could be retrieved only if the study covered the costs, and did not answer the questions.
 
 Contacts:
 
 - `dataset-access-correspondence` (`data_access`): The paper's authors. Sent: date not recorded, by: not recorded; see the queue's dataset record. Request access to the dataset. The sending and reply dates and the messages are not recorded here; the queue's dataset record says the authors replied (contacted_got_reply). Response (date not recorded): The authors replied; see the queue's dataset record. No reproduced values were disclosed. Changed: Nothing in this attempt, which ran no experiment.
 - `author-questions-1` (post-attempt clarification, sent 2026-12-17 by a study team member to the paper's authors): a request for the original code, plus two questions: which accuracy is the test result (Fig. 7 implies 99.97%, the text reports 97.85% from the same matrix, and Section VII reports 94.10% training and 99.25% validation), and how the 12,380 test samples in Fig. 7 were created from the 4,681 shared images and how the data were split.
+  Response (2026-12-18): the original code is restricted under the authors' university's access arrangements; retrieving it would require reactivating university resources, renewing subscriptions, and administrative approvals, possibly at extra cost, and the authors offered to explore sharing it if the study covered those expenses. The reply did not answer the questions. A study team member decided not to pay for code retrieval and closed the reproduction (recorded 2026-12-21).
 
 - **Team:** the target inconsistency was discussed in `#repro-sign-team-r`, and the team decided to mark the paper as not reproduced without experiments.

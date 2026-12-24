@@ -12,6 +12,8 @@
 
 **Numerical agreement:** `<agrees, does_not_agree, or not_assessed>` — <assessment basis>
 
+Only when a run used an author's answer (`status.assisted`), add `**Assisted pipeline status:**`, `**Assisted numerical agreement:**` and `**Assisted preference level:**` lines in the same form.
+
 **Attempt date:** <date>
 
 ## Reproduction agents

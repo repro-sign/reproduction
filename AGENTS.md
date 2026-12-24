@@ -253,7 +253,7 @@ A reproduction is ready for review only when:
 
 ## Reporting integrity
 
-Never reproduce your own work. Contact original authors only after an independent attempt, except for Team S-coordinated data-access requests, and always report what the contact changed. An attempt is finished once it reaches a terminal status, including a documented stop without runs.
+Never reproduce your own work. Contact original authors only after an independent attempt, except for Team S-coordinated data-access requests, and always report what the contact changed. A run that uses an author's answer is recorded beside the independent result, never over it (`assisted_result`, `status.assisted`; see `evidence-and-retries.md`). An attempt is finished once it reaches a terminal status, including a documented stop without runs.
 
 Every record states in `author_contact_decision` why the authors were or were not contacted, and lists every contact in `contacts`; both are defined in `.agents/skills/reproduce-paper/references/evidence-and-retries.md`. When the authors could resolve an open question, draft the questions, record them as `pending_human`, and raise them with a human, who decides and sends them. Not being authorized to contact authors is the reason to ask a human, not the end of the matter.
 

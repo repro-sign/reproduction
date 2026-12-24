@@ -1,0 +1,1057 @@
+{
+  "_comment": "Hand-written descriptions of the reproduction.json contract, paraphrased from AGENTS.md, the reproduce-paper templates and references, and validate_reproduction.py. Those files are authoritative. Edit this file when the contract changes, then run: python3 docs/build_json_anatomy.py",
+  "groups": {
+    "provenance": "Provenance",
+    "inputs": "Inputs and definitions",
+    "ledger": "Target ledger",
+    "evidence": "Execution evidence",
+    "decisions": "Decisions and caveats",
+    "verdict": "Verdict"
+  },
+  "sections": [
+    {
+      "id": "paper_id",
+      "label": "paper_id",
+      "group": "provenance",
+      "kind": "string",
+      "purpose": "The immutable queue paper ID. It ties the record to the study's paper list and to the README.",
+      "fields": [
+        {
+          "name": "paper_id",
+          "req": "required",
+          "desc": "Non-empty string."
+        }
+      ],
+      "rules": [
+        "README.md must contain a `**Paper ID:** `<id>`` line that matches.",
+        "A `schema_version` key is rejected: there is one current contract."
+      ],
+      "refs": [],
+      "key": "paper_id"
+    },
+    {
+      "id": "assignment",
+      "label": "assignment",
+      "group": "provenance",
+      "kind": "object",
+      "purpose": "Where the job came from: a Reproduction Tracker (queue) export or a direct user request, plus the hash of the source file.",
+      "fields": [
+        {
+          "name": "kind",
+          "req": "required",
+          "desc": "`queue_record` or `direct_user_request`."
+        },
+        {
+          "name": "source.path",
+          "req": "optional",
+          "desc": "Export filename only, never a machine path."
+        },
+        {
+          "name": "source.sha256",
+          "req": "required",
+          "desc": "SHA-256 of the original export or request."
+        },
+        {
+          "name": "record",
+          "req": "conditional",
+          "desc": "Required for `queue_record`: the preserved Tracker export with email addresses removed. `expand.paper.status` must be `final` and `expand.paper.paper_id` must equal `paper_id`."
+        },
+        {
+          "name": "normalized",
+          "req": "optional",
+          "desc": "Cleaned-up copy of the queue fields."
+        }
+      ],
+      "rules": [
+        "Queue fields such as `code_repos`, `what_to_reproduce` and `license` are leads, not facts.",
+        "Direct assignments must not invent queue-review fields."
+      ],
+      "refs": [],
+      "key": "assignment"
+    },
+    {
+      "id": "agents",
+      "label": "agents[]",
+      "group": "provenance",
+      "kind": "array",
+      "purpose": "Which AI model and which application (harness) did the work, and in what role. Runs point here.",
+      "fields": [
+        {
+          "name": "agent_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `runs[].agent_ids`."
+        },
+        {
+          "name": "model",
+          "req": "required",
+          "desc": "Model name and version, or `null` if unknown."
+        },
+        {
+          "name": "harness",
+          "req": "required",
+          "desc": "Agent application (e.g. Codex, Claude Code), or `null`."
+        },
+        {
+          "name": "model_id",
+          "req": "optional",
+          "desc": "Exact model ID when the session exposes it."
+        },
+        {
+          "name": "harness_version",
+          "req": "optional",
+          "desc": "Exact harness version."
+        },
+        {
+          "name": "scope",
+          "req": "required",
+          "desc": "What this agent contributed; explains any unknown identity."
+        },
+        {
+          "name": "evidence",
+          "req": "required",
+          "desc": "Non-empty array: session metadata, commit or PR links, attestations."
+        }
+      ],
+      "rules": [
+        "At least one agent.",
+        "Never guess identity; use `null` and explain why in `scope` and `evidence`."
+      ],
+      "refs": [],
+      "key": "agent_id"
+    },
+    {
+      "id": "paper",
+      "label": "paper",
+      "group": "provenance",
+      "kind": "object",
+      "purpose": "Bibliographic identity of the paper being reproduced.",
+      "fields": [
+        {
+          "name": "title",
+          "req": "required",
+          "desc": "Paper title."
+        },
+        {
+          "name": "citation",
+          "req": "required",
+          "desc": "Full citation."
+        },
+        {
+          "name": "url",
+          "req": "required",
+          "desc": "Canonical URL."
+        },
+        {
+          "name": "pdf_sha256",
+          "req": "required",
+          "desc": "SHA-256 of the PDF that was read."
+        },
+        {
+          "name": "accessed_at",
+          "req": "required",
+          "desc": "YYYY-MM-DD."
+        }
+      ],
+      "rules": [
+        "The validator only enforces that `paper` is an object; the fields come from the template."
+      ],
+      "refs": [],
+      "key": "paper"
+    },
+    {
+      "id": "sources",
+      "label": "sources[]",
+      "group": "provenance",
+      "kind": "array",
+      "purpose": "Every pinned artifact used: published code, released checkpoints, configs, supplementary files.",
+      "fields": [
+        {
+          "name": "source_id",
+          "req": "required",
+          "desc": "Unique ID."
+        },
+        {
+          "name": "kind",
+          "req": "required",
+          "desc": "e.g. `code`, `weights`, `paper`."
+        },
+        {
+          "name": "url",
+          "req": "required",
+          "desc": "Canonical URL."
+        },
+        {
+          "name": "revision_or_sha256",
+          "req": "required",
+          "desc": "Git commit or file hash."
+        },
+        {
+          "name": "role",
+          "req": "required",
+          "desc": "Why this source is used."
+        }
+      ],
+      "rules": [
+        "At least one pinned source.",
+        "Pin every Git source to a commit and checksum every non-Git artifact."
+      ],
+      "refs": [],
+      "key": "source_id"
+    },
+    {
+      "id": "datasets",
+      "label": "datasets[]",
+      "group": "inputs",
+      "kind": "array",
+      "purpose": "Exact dataset identity: version, permission basis, the Modal path, and per-split counts and file hashes.",
+      "fields": [
+        {
+          "name": "dataset_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `experiments[].dataset_id` and `guesses_and_deviations[].dataset_ids`."
+        },
+        {
+          "name": "name",
+          "req": "required",
+          "desc": "Dataset name."
+        },
+        {
+          "name": "version_or_subset",
+          "req": "required",
+          "desc": "Exact version or subset."
+        },
+        {
+          "name": "license_or_permission",
+          "req": "required",
+          "desc": "Licence or the permission basis."
+        },
+        {
+          "name": "cloud_processing_allowed",
+          "req": "required",
+          "desc": "Boolean."
+        },
+        {
+          "name": "modal_volume",
+          "req": "required",
+          "desc": "Must be `datasets`."
+        },
+        {
+          "name": "modal_path",
+          "req": "required",
+          "desc": "Safe relative path under the volume, e.g. `phoenix-2014t/`."
+        },
+        {
+          "name": "splits[].name",
+          "req": "required",
+          "desc": "Split name."
+        },
+        {
+          "name": "splits[].sample_count",
+          "req": "required",
+          "desc": "Integer count."
+        },
+        {
+          "name": "splits[].files[].path",
+          "req": "required",
+          "desc": "File path."
+        },
+        {
+          "name": "splits[].files[].sha256",
+          "req": "required",
+          "desc": "SHA-256."
+        }
+      ],
+      "rules": [
+        "Datasets carry no deviation fields; dataset deviations go in `guesses_and_deviations` with `dataset_ids`.",
+        "Must live in the shared `datasets` Modal Volume, mounted read-only for training and evaluation."
+      ],
+      "refs": [],
+      "key": "dataset_id"
+    },
+    {
+      "id": "metric_definitions",
+      "label": "metric_definitions[]",
+      "group": "inputs",
+      "kind": "array",
+      "purpose": "How each metric is computed: implementation, version and aggregation, so a reproduced number means the same thing as the published one.",
+      "fields": [
+        {
+          "name": "metric_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `targets[].metric_id`."
+        },
+        {
+          "name": "name",
+          "req": "required",
+          "desc": "e.g. BLEU-4, WER."
+        },
+        {
+          "name": "direction",
+          "req": "required",
+          "desc": "Higher or lower is better."
+        },
+        {
+          "name": "implementation",
+          "req": "required",
+          "desc": "Library or script."
+        },
+        {
+          "name": "version",
+          "req": "required",
+          "desc": "Version or commit."
+        },
+        {
+          "name": "aggregation",
+          "req": "required",
+          "desc": "How scores combine (corpus, macro, mean over folds…)."
+        },
+        {
+          "name": "unit_or_scale",
+          "req": "required",
+          "desc": "Percent, fraction, points…"
+        }
+      ],
+      "rules": [],
+      "refs": [],
+      "key": "metric_id"
+    },
+    {
+      "id": "experiments",
+      "label": "experiments[]",
+      "group": "inputs",
+      "kind": "array",
+      "purpose": "One trained or evaluated system configuration on one dataset, with its checkpoint-selection rule.",
+      "fields": [
+        {
+          "name": "experiment_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `targets[].experiment_id`."
+        },
+        {
+          "name": "system",
+          "req": "required",
+          "desc": "System or model name as in the paper."
+        },
+        {
+          "name": "dataset_id",
+          "req": "required",
+          "desc": "→ `datasets`."
+        },
+        {
+          "name": "checkpoint_rule",
+          "req": "required",
+          "desc": "How the evaluated checkpoint is chosen."
+        },
+        {
+          "name": "paper_evidence",
+          "req": "required",
+          "desc": "Where the paper specifies this experiment."
+        }
+      ],
+      "rules": [],
+      "refs": [
+        [
+          "dataset_id",
+          "datasets"
+        ]
+      ],
+      "key": "experiment_id"
+    },
+    {
+      "id": "targets",
+      "label": "targets[]",
+      "group": "ledger",
+      "kind": "array",
+      "purpose": "The target ledger: one entry per requested published number, each with exactly one terminal result.",
+      "fields": [
+        {
+          "name": "target_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `status.blocker.target_ids`."
+        },
+        {
+          "name": "in_scope",
+          "req": "required",
+          "desc": "Boolean. Only in-scope targets count toward pipeline status; copied baselines may be out of scope."
+        },
+        {
+          "name": "paper_location",
+          "req": "required",
+          "desc": "Table, row and column in the paper."
+        },
+        {
+          "name": "split",
+          "req": "required",
+          "desc": "Dataset split."
+        },
+        {
+          "name": "experiment_id",
+          "req": "required",
+          "desc": "→ `experiments`."
+        },
+        {
+          "name": "metric_id",
+          "req": "required",
+          "desc": "→ `metric_definitions`."
+        },
+        {
+          "name": "original_value",
+          "req": "required",
+          "desc": "The published number."
+        },
+        {
+          "name": "copied_baseline",
+          "req": "conditional",
+          "desc": "`true` when the paper copied the number from earlier work; required for reason `copied_baseline`."
+        },
+        {
+          "name": "result.status",
+          "req": "required",
+          "desc": "`produced` or `not_produced`."
+        },
+        {
+          "name": "result.reproduced_value",
+          "req": "conditional",
+          "desc": "Produced: a number."
+        },
+        {
+          "name": "result.difference",
+          "req": "conditional",
+          "desc": "Produced: must equal reproduced − original."
+        },
+        {
+          "name": "result.run_ids",
+          "req": "conditional",
+          "desc": "Produced: at least one → `runs`."
+        },
+        {
+          "name": "result.artifact_ids",
+          "req": "conditional",
+          "desc": "Produced: at least one → `artifacts`, each belonging to a cited run."
+        },
+        {
+          "name": "result.reason.code",
+          "req": "conditional",
+          "desc": "Not produced: a controlled reason code (see the Status tab)."
+        },
+        {
+          "name": "result.reason.detail",
+          "req": "conditional",
+          "desc": "Not produced: a specific explanation."
+        },
+        {
+          "name": "result.evidence",
+          "req": "conditional",
+          "desc": "Not produced: non-empty array."
+        },
+        {
+          "name": "result.gate_ids",
+          "req": "conditional",
+          "desc": "Not produced: data, compute, ambiguity and human-evaluation reasons must reference a matching gate."
+        },
+        {
+          "name": "assisted_result",
+          "req": "conditional",
+          "desc": "Same shape and rules as `result`, for the attempt that used an author's answer. Cites only runs with `contact_ids`. Required on every in-scope target once any run has `contact_ids`."
+        }
+      ],
+      "rules": [
+        "At least one in-scope target.",
+        "A result is never decided by numerical closeness. A run that relied on an invented protocol choice is conditional evidence, not `produced`.",
+        "`code_not_executable` must cite a run classified `deterministic_code` or `invalid_run`.",
+        "`result` always stays the independent result and never cites a run with `contact_ids`."
+      ],
+      "refs": [
+        [
+          "experiment_id",
+          "experiments"
+        ],
+        [
+          "metric_id",
+          "metric_definitions"
+        ],
+        [
+          "result.run_ids",
+          "runs"
+        ],
+        [
+          "result.artifact_ids",
+          "artifacts"
+        ],
+        [
+          "result.gate_ids",
+          "gates"
+        ]
+      ],
+      "key": "target_id"
+    },
+    {
+      "id": "runs",
+      "label": "runs[]",
+      "group": "evidence",
+      "kind": "array",
+      "purpose": "Every retained attempt: exact command, who ran it, its declared ceilings, how it ended, and what it consumed.",
+      "fields": [
+        {
+          "name": "run_id",
+          "req": "required",
+          "desc": "Unique ID."
+        },
+        {
+          "name": "agent_ids",
+          "req": "required",
+          "desc": "→ `agents`. Empty only with an `agent_attribution_note`."
+        },
+        {
+          "name": "command",
+          "req": "required",
+          "desc": "Exact command; repo-relative or container paths only."
+        },
+        {
+          "name": "exit_code",
+          "req": "required",
+          "desc": "Integer."
+        },
+        {
+          "name": "started_at_utc / finished_at_utc",
+          "req": "required",
+          "desc": "UTC timestamps (null only in retrospective mode)."
+        },
+        {
+          "name": "artifact_ids",
+          "req": "required",
+          "desc": "→ `artifacts` this run produced."
+        },
+        {
+          "name": "contact_ids",
+          "req": "optional",
+          "desc": "→ `contacts` whose answers this run depends on. Each must be an author contact with a `response`, and the run starts on or after its `response_at`. Starts a new attempt group (not a retry)."
+        },
+        {
+          "name": "recording.mode",
+          "req": "required",
+          "desc": "`contemporaneous` for new work; `retrospective` only for migrating old records listed in the validator's registry."
+        },
+        {
+          "name": "recording.source_record_sha256",
+          "req": "required",
+          "desc": "`null` for new work; the pre-migration record hash for retrospective."
+        },
+        {
+          "name": "recording.unknown_fields",
+          "req": "required",
+          "desc": "Fields left unknown in a retrospective record, chosen from a narrow allowlist."
+        },
+        {
+          "name": "attempt.group_id / number / max_attempts",
+          "req": "required",
+          "desc": "Attempt numbers are contiguous from 1 per group. At most 4 attempts for transient failures; 1 for auth, licence or budget failures."
+        },
+        {
+          "name": "stop_policy.declared_at_utc",
+          "req": "required",
+          "desc": "Declared before `started_at_utc`."
+        },
+        {
+          "name": "stop_policy.max_wall_time_seconds",
+          "req": "required",
+          "desc": "Positive."
+        },
+        {
+          "name": "stop_policy.max_gpu_hours",
+          "req": "required",
+          "desc": "Positive for GPU runs; `null` only when a noncompliance entry covers it."
+        },
+        {
+          "name": "stop_policy.max_cost_usd",
+          "req": "required",
+          "desc": "Ceilings declared from 2026-11-20 are in USD; older ones keep `max_cost_chf`."
+        },
+        {
+          "name": "terminal.state",
+          "req": "required",
+          "desc": "`succeeded` · `failed` · `stopped` · `interrupted`."
+        },
+        {
+          "name": "terminal.reason_code",
+          "req": "required",
+          "desc": "Allowed codes depend on the state (see the Status tab)."
+        },
+        {
+          "name": "terminal.detail",
+          "req": "required",
+          "desc": "Specific, evidence-based."
+        },
+        {
+          "name": "terminal.failure_class",
+          "req": "required",
+          "desc": "`null` on success, otherwise one of 9 classes."
+        },
+        {
+          "name": "terminal.retry_decision",
+          "req": "required",
+          "desc": "`not_needed` · `retry` · `resume` · `await_gate` · `stop`."
+        },
+        {
+          "name": "terminal.gate_ids",
+          "req": "required",
+          "desc": "→ `gates`; `await_gate` needs an open gate."
+        },
+        {
+          "name": "terminal.next_run_id",
+          "req": "conditional",
+          "desc": "For `retry` or `resume`: the next attempt in the same group."
+        },
+        {
+          "name": "compute.platform / modal_profile",
+          "req": "conditional",
+          "desc": "Modal runs: `modal` and `repro-sign`."
+        },
+        {
+          "name": "compute.modal_app_ids",
+          "req": "conditional",
+          "desc": "Every Modal app ID (`ap-…`) the run used; `[]` only with noncompliance."
+        },
+        {
+          "name": "compute.gpu_count",
+          "req": "conditional",
+          "desc": "Integer ≥ 0."
+        },
+        {
+          "name": "compute.shared_cache",
+          "req": "conditional",
+          "desc": "`huggingface-cache` mount and HF_HOME/HF_HUB_CACHE; `null` only with noncompliance."
+        },
+        {
+          "name": "compute.usage.gpu_hours / gpu_hours_basis",
+          "req": "conditional",
+          "desc": "GPU runs: billed GPU time; basis `measured`, `upper_bound` or `estimated`."
+        },
+        {
+          "name": "compute.usage.cost_usd / cost_basis / source",
+          "req": "conditional",
+          "desc": "GPU runs: USD; basis `billed` or `rate_estimate`; `source` names the command, date, app IDs and rate."
+        }
+      ],
+      "rules": [
+        "A metric mismatch is not a run failure: if evaluation completes, the run `succeeded`.",
+        "Fields named `*gpu_hours*` or `*cost*` outside `compute.usage` are rejected, as are `app_id` and `modal_app_id`.",
+        "Ceilings are maxima, not retry targets."
+      ],
+      "refs": [
+        [
+          "agent_ids",
+          "agents"
+        ],
+        [
+          "artifact_ids",
+          "artifacts"
+        ],
+        [
+          "terminal.gate_ids",
+          "gates"
+        ],
+        [
+          "terminal.next_run_id",
+          "runs"
+        ],
+        [
+          "contact_ids",
+          "contacts"
+        ]
+      ],
+      "key": "run_id"
+    },
+    {
+      "id": "artifacts",
+      "label": "artifacts[]",
+      "group": "evidence",
+      "kind": "array",
+      "purpose": "Immutable references to outputs: predictions, logs, metric files, checkpoints. Large files stay external; the record keeps URI, hash and size.",
+      "fields": [
+        {
+          "name": "artifact_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by runs and target results."
+        },
+        {
+          "name": "kind",
+          "req": "required",
+          "desc": "e.g. `predictions`, `log`, `metrics`."
+        },
+        {
+          "name": "uri",
+          "req": "required",
+          "desc": "`https://`, `hf://`, `modal://`, `s3://` or a repo-relative path. `null` only with a noncompliance entry naming a run that cites it."
+        },
+        {
+          "name": "sha256",
+          "req": "required",
+          "desc": "SHA-256."
+        },
+        {
+          "name": "size_bytes",
+          "req": "optional",
+          "desc": "Integer; must match a local file."
+        }
+      ],
+      "rules": [
+        "A local `uri` must match its file's `sha256` and `size_bytes`.",
+        "Never commit datasets, checkpoints or large logs."
+      ],
+      "refs": [],
+      "key": "artifact_id"
+    },
+    {
+      "id": "gates",
+      "label": "gates[]",
+      "group": "decisions",
+      "kind": "array",
+      "purpose": "Human-decision points: data access, ambiguous targets or protocols, compute beyond the autonomous limit, ethics, authority.",
+      "fields": [
+        {
+          "name": "gate_id",
+          "req": "required",
+          "desc": "Unique ID, referenced by runs and target results."
+        },
+        {
+          "name": "type",
+          "req": "required",
+          "desc": "`modal_auth` · `data` · `target` · `ethics` · `protocol` · `compute` · `secrets` · `destructive` · `authority`."
+        },
+        {
+          "name": "status",
+          "req": "required",
+          "desc": "`open` or `resolved`."
+        },
+        {
+          "name": "reason",
+          "req": "required",
+          "desc": "Why a human decision is needed."
+        },
+        {
+          "name": "required_action",
+          "req": "required",
+          "desc": "What has to happen."
+        },
+        {
+          "name": "evidence",
+          "req": "required",
+          "desc": "Non-empty array."
+        },
+        {
+          "name": "alternatives[]",
+          "req": "conditional",
+          "desc": "An open `target` gate lists options, each with `alternative_id`, `description`, `paper_evidence` and `decision_needed`."
+        },
+        {
+          "name": "resolution",
+          "req": "optional",
+          "desc": "Who decided what, and when."
+        }
+      ],
+      "rules": [
+        "A `complete` pipeline cannot keep an open gate."
+      ],
+      "refs": [],
+      "key": "gate_id"
+    },
+    {
+      "id": "guesses_and_deviations",
+      "label": "guesses_and_deviations[]",
+      "group": "decisions",
+      "kind": "array",
+      "purpose": "Fidelity to the paper: what the paper left unsaid, where this attempt departs from paper or code, and where paper and code conflict.",
+      "fields": [
+        {
+          "name": "id",
+          "req": "required",
+          "desc": "Unique ID; must be listed in the README section."
+        },
+        {
+          "name": "kind",
+          "req": "required",
+          "desc": "`guess` · `paper_deviation` · `code_deviation` · `paper_code_conflict` · `paper_internal_conflict`."
+        },
+        {
+          "name": "description",
+          "req": "required",
+          "desc": "What and why."
+        },
+        {
+          "name": "paper_says / used / basis / effect / scope / status",
+          "req": "optional",
+          "desc": "Text fields; no other spellings are allowed."
+        },
+        {
+          "name": "evidence / related_ids / affects / dataset_ids",
+          "req": "optional",
+          "desc": "Arrays; `dataset_ids` → `datasets`, `related_ids` → other entries."
+        },
+        {
+          "name": "contact_ids / author_answer",
+          "req": "optional",
+          "desc": "Together, when an author's answer settles the entry: which contacts, and what the authors said. `used` and `basis` keep their first recorded values."
+        }
+      ],
+      "rules": [
+        "Always present; `[]` means none.",
+        "Unknown fields are rejected."
+      ],
+      "refs": [
+        [
+          "dataset_ids",
+          "datasets"
+        ],
+        [
+          "related_ids",
+          "guesses_and_deviations"
+        ],
+        [
+          "contact_ids",
+          "contacts"
+        ]
+      ],
+      "key": "id"
+    },
+    {
+      "id": "noncompliance",
+      "label": "noncompliance[]",
+      "group": "decisions",
+      "kind": "array",
+      "purpose": "Lapses from the study's own process contract, recorded instead of backfilling a value that was never set.",
+      "fields": [
+        {
+          "name": "id",
+          "req": "required",
+          "desc": "Unique ID; must be listed in the README section."
+        },
+        {
+          "name": "description",
+          "req": "required",
+          "desc": "What happened."
+        },
+        {
+          "name": "requirement",
+          "req": "required",
+          "desc": "The rule that was not met."
+        },
+        {
+          "name": "run_ids",
+          "req": "optional",
+          "desc": "→ `runs` covered by the lapse."
+        },
+        {
+          "name": "contact_ids",
+          "req": "optional",
+          "desc": "→ `contacts` covered by the lapse, e.g. a message that disclosed results."
+        },
+        {
+          "name": "effect",
+          "req": "optional",
+          "desc": "Consequence."
+        },
+        {
+          "name": "resolution",
+          "req": "optional",
+          "desc": "What was done."
+        }
+      ],
+      "rules": [
+        "Always present; `[]` means none.",
+        "This is the only way the validator accepts `null` ceilings, `[]` app IDs, a `null` shared_cache or HF variables, or a `null` artifact URI, and only for the runs listed here."
+      ],
+      "refs": [
+        [
+          "run_ids",
+          "runs"
+        ],
+        [
+          "contact_ids",
+          "contacts"
+        ]
+      ],
+      "key": "id"
+    },
+    {
+      "id": "author_contact_decision",
+      "label": "author_contact_decision",
+      "group": "decisions",
+      "kind": "object",
+      "key": "author_contact_decision",
+      "purpose": "Why the paper's authors were, were not, or still should be contacted. Required on every record, whatever its outcome.",
+      "fields": [
+        {
+          "name": "reason_code",
+          "req": "required",
+          "desc": "`contacted` · `not_needed_agrees` · `not_needed_artifacts_sufficient` · `third_party_blocker` · `human_declined` · `pending_human`."
+        },
+        {
+          "name": "detail",
+          "req": "required",
+          "desc": "Why."
+        },
+        {
+          "name": "evidence",
+          "req": "conditional",
+          "desc": "Only with `human_declined`: who decided (by role), when, and where that can be checked (a gate ID or PR comment). No names, no quoted chat."
+        },
+        {
+          "name": "questions[].text",
+          "req": "conditional",
+          "desc": "Only with `pending_human`: each question, stating what this attempt assumed, without reproduced values."
+        },
+        {
+          "name": "questions[].related_ids",
+          "req": "conditional",
+          "desc": "Non-empty: the gates and guesses the question would settle."
+        }
+      ],
+      "rules": [
+        "`contacted` needs a `contacts` entry of kind `post_attempt_author_clarification` or `author_artifact_request`; `data_access` never counts.",
+        "`not_needed_agrees` needs `numerical_agreement: agrees`; `not_needed_artifacts_sufficient` is invalid for `insufficient_information` and `blocked_on_data`; `third_party_blocker` needs `blocked_on_data`.",
+        "An agent never chooses `human_declined` itself, and \"not authorized\" is not a reason: record `pending_human` and raise the questions with a human.",
+        "`pending_human` is not a gate and does not block merging."
+      ],
+      "refs": [
+        [
+          "questions.related_ids",
+          "gates"
+        ],
+        [
+          "questions.related_ids",
+          "guesses_and_deviations"
+        ]
+      ]
+    },
+    {
+      "id": "contacts",
+      "label": "contacts[]",
+      "group": "decisions",
+      "kind": "array",
+      "key": "id",
+      "purpose": "Every message to the paper's authors or to a data holder, with what it asked and what the answer changed. `[]` when nobody was contacted.",
+      "fields": [
+        {
+          "name": "id",
+          "req": "required",
+          "desc": "Unique ID, referenced by `runs[].contact_ids`, `guesses_and_deviations[].contact_ids` and `noncompliance[].contact_ids`."
+        },
+        {
+          "name": "kind",
+          "req": "required",
+          "desc": "`post_attempt_author_clarification` · `author_artifact_request` · `data_access` (any data request, whoever sent it or holds the data)."
+        },
+        {
+          "name": "party",
+          "req": "required",
+          "desc": "Who was contacted."
+        },
+        {
+          "name": "sent_at",
+          "req": "required",
+          "desc": "YYYY-MM-DD, or `null` if unknown (then `purpose` says so)."
+        },
+        {
+          "name": "sent_by_role",
+          "req": "required",
+          "desc": "A role, never a name."
+        },
+        {
+          "name": "purpose",
+          "req": "required",
+          "desc": "Why, and what an answer would settle."
+        },
+        {
+          "name": "related_ids",
+          "req": "required",
+          "desc": "→ gates and guesses the contact concerns; may be empty."
+        },
+        {
+          "name": "results_disclosed",
+          "req": "required",
+          "desc": "Boolean. Reproduced values must never be disclosed; from 2026-12-01 a `true` needs a `noncompliance` entry naming the contact."
+        },
+        {
+          "name": "response / response_at",
+          "req": "required",
+          "desc": "The reply and its date, or `null`."
+        },
+        {
+          "name": "no_reply_as_of",
+          "req": "required",
+          "desc": "Date of the last check when there is no reply; exactly one of `response` or `no_reply_as_of`."
+        },
+        {
+          "name": "changed",
+          "req": "required",
+          "desc": "What the response changed; required once there is a response."
+        }
+      ],
+      "rules": [
+        "Exactly these fields, no others.",
+        "Author messages are written from the study's email template, which also asks for the experiment code in general.",
+        "After a reply that replaces a guess or resolves a gate, the attempt is reopened and the answer-informed runs are recorded beside the independent ones."
+      ],
+      "refs": [
+        [
+          "related_ids",
+          "gates"
+        ],
+        [
+          "related_ids",
+          "guesses_and_deviations"
+        ]
+      ]
+    },
+    {
+      "id": "status",
+      "label": "status",
+      "group": "verdict",
+      "kind": "object",
+      "purpose": "The outcome on two separate axes: did the pipeline produce the numbers, and do they agree with the paper?",
+      "fields": [
+        {
+          "name": "pipeline",
+          "req": "required",
+          "desc": "`complete` · `partial` · `blocked_on_data` · `blocked_on_compute` · `blocked_on_code` · `insufficient_information`, derived from in-scope targets."
+        },
+        {
+          "name": "numerical_agreement",
+          "req": "required",
+          "desc": "`agrees` · `does_not_agree` · `not_assessed`. `not_assessed` exactly when no in-scope target was produced."
+        },
+        {
+          "name": "numerical_agreement_basis",
+          "req": "required",
+          "desc": "Assessed scope, tolerance and precision."
+        },
+        {
+          "name": "preference_level",
+          "req": "required",
+          "desc": "1 published code as-is · 2 patched published code · 3 reimplementation."
+        },
+        {
+          "name": "blocker",
+          "req": "conditional",
+          "desc": "`null` for complete or partial; otherwise `{reason_code, detail, target_ids}`. Its reason maps to `pipeline`, and each listed target carries the same reason."
+        },
+        {
+          "name": "assisted",
+          "req": "conditional",
+          "desc": "Same five fields as `status`, derived over `assisted_result`. Present exactly when some run has `contact_ids`; `status` keeps describing the independent attempt."
+        }
+      ],
+      "rules": [
+        "README must repeat pipeline status, numerical agreement and preference level exactly, and add `Assisted …` lines when `status.assisted` exists."
+      ],
+      "refs": [
+        [
+          "blocker.target_ids",
+          "targets"
+        ]
+      ],
+      "key": "status"
+    }
+  ]
+}

@@ -114,11 +114,11 @@ Outputs live on the Modal Volume `sheela-2022-results`; `reproduction.json.artif
 
 ## Guesses and deviations
 
-- `implementation-basis` (guess): unstated steps follow `template-repo` (retrain.py final-layer retraining, learning rate 0.01, 10 % validation and 10 % test frames by file-name hash; per-frame class probabilities; one 256-unit LSTM; 201 frames per video).
-- `video-split` (guess): per sign 10 random test videos, seed 0, identical files on one side; not signer-independent.
-- `mediapipe-output` (guess): pixels outside each detected hand's landmark box, enlarged by 20 % per side, set to black; grayscale JPEG at full resolution.
-- `accuracy-definitions` (guess): CNN accuracy on frames of training videos (retrain.py); LSTM accuracy on held-out test videos (rnn_eval.py).
-- `dataset-counts` (paper deviation): 3,801 videos as shipped instead of 76 x 50; duplicates kept.
+- `implementation-basis` (guess): unstated steps follow `template-repo` (retrain.py final-layer retraining, learning rate 0.01, 10 % validation and 10 % test frames by file-name hash; per-frame class probabilities; one 256-unit LSTM; 201 frames per video). Authors' answer (`author-protocol-questions-1`, 2026-12-16): Masood et al. 2018 procedure, retrain-style; pooled features 'and also' class probabilities; 201 frames.
+- `video-split` (guess): per sign 10 random test videos, seed 0, identical files on one side; not signer-independent. Authors' answer (`author-protocol-questions-1`, 2026-12-16): 760 test, 2,736 train, 304 validation videos; membership not stated.
+- `mediapipe-output` (guess): pixels outside each detected hand's landmark box, enlarged by 20 % per side, set to black; grayscale JPEG at full resolution. Authors' answer (`author-protocol-questions-1`, 2026-12-16): hand-region crops in colour, 299x299; contradicts what this attempt used.
+- `accuracy-definitions` (guess): CNN accuracy on frames of training videos (retrain.py); LSTM accuracy on held-out test videos (rnn_eval.py). Authors' answer (`author-protocol-questions-1`, 2026-12-16): LSTM per video on the 760 test videos; CNN accuracy not addressed.
+- `dataset-counts` (paper deviation): 3,801 videos as shipped instead of 76 x 50; duplicates kept. Authors' answer (`author-protocol-questions-1`, 2026-12-16): exactly 3,800 videos; duplicates from an upload error.
 - `frame-order` (code deviation): frames reach the LSTM in time order; the unpatched template uses filesystem listing order.
 
 ## Noncompliance
@@ -141,9 +141,10 @@ The queue flags potential ethical concerns. The videos show signers' faces and w
 
 ## Author and team contact
 
-Decision: `contacted`. After run `full-2`, the authors were asked to clarify every guess behind gate `islt-protocol` and to share the code. No reproduced value was disclosed.
+Decision: `contacted`. After run `full-2`, the authors were asked to clarify every guess behind gate `islt-protocol` and to share the code; their reply settled some points, and a follow-up asks about the rest. No reproduced value was disclosed.
 
 Contacts:
 
 - `data-access-1` (data access, before the attempt): a member of the study's data team requested the dataset from its owners, who provided it in full under a data use agreement. It made the attempt possible. No results were disclosed.
-- `author-protocol-questions-1` (post-attempt clarification, sent 2026-12-14 by a study team member to the paper's authors): five questions on the video split, the MediaPipe output given to Inception v3, the definitions of both accuracies, the use and settings of reference [6]'s code, and the dataset version, plus a request for the code. No results were disclosed. No reply as of 2026-12-14; nothing has changed yet.
+- `author-protocol-questions-1` (post-attempt clarification, sent 2026-12-14 by a study team member to the paper's authors): five questions on the video split, the MediaPipe output given to Inception v3, the definitions of both accuracies, the use and settings of reference [6]'s code, and the dataset version, plus a request for the code. No results were disclosed. Reply received 2026-12-16: it confirms the test-set size (760 videos, 10 per sign), the per-video LSTM accuracy, the procedure of Masood et al. 2018 (the template's paper) and 201 frames per video; it contradicts `mediapipe-output` (the network received hand-region crops in colour, 299×299, not masked grayscale full frames); it adds a 304-video validation set; and it states that the clean dataset has exactly 3,800 videos, the shipped duplicates coming from an upload error. It leaves open which features fed the LSTM (it names both the 2,048 pooled features and class probabilities), how the CNN accuracy is computed, how hand images were built, and the exact 3,800 files. Parts are phrased as inference. No new attempt was started.
+- `author-protocol-questions-2` (post-attempt clarification, sent 2026-12-21 by a study team member to the paper's authors): follow-up on what the reply left open: the LSTM input features, the CNN accuracy, the hand-image construction, the use of the validation set, and a request for the thesis or the clean 3,800-video set. No results were disclosed. No reply as of 2026-12-21.

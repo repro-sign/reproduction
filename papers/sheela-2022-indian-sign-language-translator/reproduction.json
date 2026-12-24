@@ -1642,7 +1642,11 @@
       "affects": [
         "train",
         "evaluate"
-      ]
+      ],
+      "contact_ids": [
+        "author-protocol-questions-1"
+      ],
+      "author_answer": "The procedure of Masood et al. 2018 (FICTA) was followed, with retrain-style CNN training; LSTM inputs are features from the CNN's final pooling layer (2,048) 'and also class probabilities'; 201 frames per video. Which features produced Table IV is left open."
     },
     {
       "id": "video-split",
@@ -1659,7 +1663,11 @@
       ],
       "dataset_ids": [
         "isl-jntuh-2022"
-      ]
+      ],
+      "contact_ids": [
+        "author-protocol-questions-1"
+      ],
+      "author_answer": "760 test videos, 10 per sign; the remaining 3,040 split into 2,736 train and 304 validation videos. Which videos, and whether by signer, not stated."
     },
     {
       "id": "mediapipe-output",
@@ -1675,7 +1683,11 @@
       ],
       "dataset_ids": [
         "isl-jntuh-2022"
-      ]
+      ],
+      "contact_ids": [
+        "author-protocol-questions-1"
+      ],
+      "author_answer": "The palm detector located the hand region and the network received 'hand extracted images': hand-region crops, colour, 299x299 (stated as implied by Inception v3's input). One or both hands per image and the crop margin not stated. Contradicts what this attempt used."
     },
     {
       "id": "accuracy-definitions",
@@ -1688,7 +1700,11 @@
       "status": "adopted before the runs",
       "affects": [
         "evaluate"
-      ]
+      ],
+      "contact_ids": [
+        "author-protocol-questions-1"
+      ],
+      "author_answer": "LSTM: per-video accuracy on the 760 held-out test videos; validation figures come from the separate validation set. The CNN accuracy is not addressed."
     },
     {
       "id": "dataset-counts",
@@ -1704,7 +1720,11 @@
       ],
       "dataset_ids": [
         "isl-jntuh-2022"
-      ]
+      ],
+      "contact_ids": [
+        "author-protocol-questions-1"
+      ],
+      "author_answer": "Exactly 3,800 videos, 50 per sign; the shipped copy's 3,801 videos and byte-identical files come from an upload error. The clean set was not provided."
     },
     {
       "id": "frame-order",
@@ -1767,14 +1787,34 @@
         "frame-order"
       ],
       "results_disclosed": false,
+      "response": "Split: 3,800 videos, 760 test (10 per sign), the remaining 3,040 split into 2,736 train and 304 validation. Input: the palm detector located the hand region and the network received 'hand extracted images', colour, 299x299. Accuracy: the BiLSTM accuracy is per video on the 760 test videos (a thesis reports 94.21 % test and 99.67 % validation). Implementation: the procedure of Masood et al. 2018 (FICTA), retrain-style CNN training, features from the final pooling layer (2,048) and also class probabilities, 201 frames per video. Dataset: exactly 3,800 videos, 50 per sign; the shipped copy's 3,801 videos and byte-identical files come from an upload error. Parts are phrased as inference ('which implies', 'That fits a retrain-style workflow'). The CNN accuracy and frame order are not addressed.",
+      "response_at": "2026-12-16",
+      "no_reply_as_of": null,
+      "changed": "No new attempt. Confirms the test-set size, the per-video LSTM accuracy, the template basis and 201 frames; contradicts mediapipe-output (hand-region crops in colour, not masked grayscale full frames); adds a 304-video validation set; leaves open which features fed the LSTM, the CNN accuracy definition, the hand-crop construction and the exact 3,800 files. A study team member decided against a new attempt until follow-up author-protocol-questions-2 is answered."
+    },
+    {
+      "id": "author-protocol-questions-2",
+      "kind": "post_attempt_author_clarification",
+      "party": "The paper's authors, by email",
+      "sent_at": "2026-12-21",
+      "sent_by_role": "study team member",
+      "purpose": "Follow-up to the reply to author-protocol-questions-1, on what that reply left open: which features fed the LSTM for Table IV (pooled features, class probabilities or both), how the CNN accuracy is computed, how hand images were built, what the validation set was used for, and whether the thesis or the clean 3,800-video set can be shared. Clear answers on features and CNN accuracy could make an author-assisted attempt worthwhile.",
+      "related_ids": [
+        "implementation-basis",
+        "accuracy-definitions",
+        "mediapipe-output",
+        "video-split",
+        "dataset-counts"
+      ],
+      "results_disclosed": false,
       "response": null,
       "response_at": null,
-      "no_reply_as_of": "2026-12-14",
+      "no_reply_as_of": "2026-12-21",
       "changed": null
     }
   ],
   "author_contact_decision": {
     "reason_code": "contacted",
-    "detail": "The authors were asked after run full-2 to clarify every guessed protocol detail behind gate islt-protocol and to share the code; no reproduced value was disclosed. Data access came earlier from the dataset owners (data-access-1)."
+    "detail": "The authors were asked after run full-2 to clarify every guessed protocol detail behind gate islt-protocol and to share the code (author-protocol-questions-1); their reply settled some points and left the LSTM input features and the CNN accuracy open, so a follow-up was sent (author-protocol-questions-2). No reproduced value was disclosed. Data access came earlier from the dataset owners (data-access-1)."
   }
 }

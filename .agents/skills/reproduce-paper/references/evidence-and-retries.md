@@ -192,6 +192,16 @@ After a reply, fill `response`, `response_at` and `changed`. If it replaces a gu
 ]
 ```
 
+### Using an author's answer
+
+The independent attempt and the attempt that uses the authors' answers are recorded side by side, never one over the other (#151):
+
+- **Runs.** A run whose protocol depends on an answer lists those contacts in `runs[].contact_ids`. Each must be an author contact (not `data_access`) with a `response`, and the run starts on or after its `response_at`. It starts a new attempt group: it is not a retry. If a listed contact disclosed results, a `noncompliance` entry must name the run in `run_ids`.
+- **Targets.** `result` stays the independent result and never cites a run with `contact_ids`. The value from the answer-informed run goes in `assisted_result`, with the same shape and rules as `result`, citing only runs with `contact_ids`. Once any run has `contact_ids`, every in-scope target needs an `assisted_result`, `produced` or `not_produced`.
+- **Status.** `status.assisted` has the same five fields as `status` (`pipeline`, `numerical_agreement`, `numerical_agreement_basis`, `preference_level`, `blocker`), derived by the same rules over `assisted_result`. It exists exactly when some run has `contact_ids`, so an assisted attempt that produced nothing still records its blocker. `status` keeps describing the independent attempt.
+- **Guesses.** An entry the answer settles keeps `used` and `basis` as first recorded and adds `contact_ids` and `author_answer` (what the authors said). Following an answer that contradicts the paper is a `paper_deviation`; no new kind.
+- **README.** Add `**Assisted pipeline status:**`, `**Assisted numerical agreement:**` and `**Assisted preference level:**` lines under the existing ones, an assisted column in the results table, and name each run that used an answer in the "Author and team contact" section.
+
 ## Final consistency checks
 
 Before handoff:

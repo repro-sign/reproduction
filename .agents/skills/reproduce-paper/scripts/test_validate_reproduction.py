@@ -802,6 +802,138 @@ class ValidatorTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Author and team contact", result.stderr)
 
+    def assisted_document(self) -> tuple[dict, str]:
+        """An answered contact, a run that uses it, and its assisted result."""
+        document = self.contact_document(
+            response="Split supplied.",
+            response_at="2026-12-10",
+            no_reply_as_of=None,
+            changed="Run run-2 used the authors' split.",
+        )
+        run = copy.deepcopy(document["runs"][0])
+        run.update(
+            run_id="run-2",
+            contact_ids=["author-questions-1"],
+            started_at_utc="2026-12-11T10:00:00Z",
+            finished_at_utc="2026-12-11T10:01:00Z",
+            attempt={"group_id": "assisted", "number": 1, "max_attempts": 1},
+        )
+        run["stop_policy"] = {
+            "declared_at_utc": "2026-12-11T09:55:00Z",
+            "max_wall_time_seconds": 60,
+            "max_gpu_hours": None,
+            "max_cost_usd": None,
+        }
+        document["runs"].append(run)
+        target = document["targets"][0]
+        target["assisted_result"] = target["result"] | {
+            "reproduced_value": 0.5,
+            "difference": 0.0,
+            "run_ids": ["run-2"],
+        }
+        document["status"]["assisted"] = document["status"] | {
+            "numerical_agreement": "agrees",
+            "numerical_agreement_basis": "Equal to the paper.",
+        }
+        document["guesses_and_deviations"][0] |= {
+            "contact_ids": ["author-questions-1"],
+            "author_answer": "The authors sent their split.",
+        }
+        readme = (
+            "**Assisted pipeline status:** `complete`\n\n"
+            "**Assisted numerical agreement:** `agrees`\n\n"
+            "**Assisted preference level:** 1\n\n"
+            + readme_text(document).replace(
+                "## Author and team contact\n\n",
+                "## Author and team contact\n\n| `run-2` |\n",
+            )
+        )
+        return document, readme
+
+    def test_assisted_runs_results_and_status(self) -> None:
+        document, readme = self.assisted_document()
+        result = self.validate(document, readme)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        def broken(change) -> tuple[dict, str]:
+            document, readme = self.assisted_document()
+            change(document)
+            return document, readme
+
+        def cite_assisted_run(d: dict) -> None:
+            d["targets"][0]["result"]["run_ids"] = ["run-2"]
+
+        def early_run(d: dict) -> None:
+            d["runs"][1]["started_at_utc"] = "2026-12-09T10:00:00Z"
+            d["runs"][1]["stop_policy"]["declared_at_utc"] = "2026-12-09T09:00:00Z"
+
+        def unanswered(d: dict) -> None:
+            d["contacts"][0] |= {
+                "response": None,
+                "response_at": None,
+                "changed": None,
+                "no_reply_as_of": "2026-12-20",
+            }
+
+        def data_contact(d: dict) -> None:
+            d["contacts"][0]["kind"] = "data_access"
+
+        def independent_run(d: dict) -> None:
+            d["targets"][0]["assisted_result"]["run_ids"] = ["run-1"]
+
+        def no_assisted_status(d: dict) -> None:
+            del d["status"]["assisted"]
+
+        def no_assisted_result(d: dict) -> None:
+            del d["targets"][0]["assisted_result"]
+
+        def wrong_assisted_pipeline(d: dict) -> None:
+            d["status"]["assisted"]["pipeline"] = "partial"
+
+        def disclosed(d: dict) -> None:
+            d["contacts"][0]["results_disclosed"] = True
+            d["noncompliance"] = [
+                {
+                    "id": "disclosed",
+                    "description": "Values were disclosed.",
+                    "requirement": "AGENTS.md, Reporting integrity.",
+                    "contact_ids": ["author-questions-1"],
+                }
+            ]
+
+        def answer_without_contact(d: dict) -> None:
+            del d["guesses_and_deviations"][0]["contact_ids"]
+
+        for change, message in (
+            (cite_assisted_run, "result cites assisted run 'run-2'"),
+            (early_run, "must start on or after response_at"),
+            (unanswered, "has no response to use"),
+            (data_contact, "is not an author contact"),
+            (independent_run, "which lists no contact_ids"),
+            (no_assisted_status, "need a status.assisted object"),
+            (no_assisted_result, "needs an assisted_result"),
+            (wrong_assisted_pipeline, "status.assisted: all in-scope targets"),
+            (disclosed, "noncompliance entry whose run_ids include this run"),
+            (answer_without_contact, "author_answer and contact_ids together"),
+        ):
+            with self.subTest(change=change.__name__):
+                document, readme = broken(change)
+                result = self.validate(document, readme)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document, readme = self.assisted_document()
+        for old, message in (
+            ("**Assisted numerical agreement:** `agrees`", "assisted numerical"),
+            ("| `run-2` |", "runs that used an answer: run-2"),
+        ):
+            with self.subTest(readme=old):
+                result = self.validate(document, readme.replace(old, "x"))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+        document = valid_document()
+        document["status"]["assisted"] = dict(document["status"])
+        self.assert_invalid(document, "status.assisted needs a run with contact_ids")
+
     def test_legacy_deviation_and_guess_keys_are_rejected(self) -> None:
         document = valid_document()
         document["deviations"] = ["prose"]
