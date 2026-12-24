@@ -1,0 +1,143 @@
+BenSaunders27/ProgressiveTransformersSLP @ ff8b28cb0817d177f63dfa18c7c322806ee5dd96: complete resume state (REPRO-SIGN, chaudhary-2022-signnet-ii)
+
+Why: the same correctness gap as patches/01-slt-resume-state.patch. Modal can preempt a GPU
+container and stops a function at 24 h; upstream PT checkpoints hold model, optimizer,
+scheduler and counters but not the epoch, the position in the shuffled epoch or the RNG
+states, so a restarted container would continue on a different data order. This patch only
+adds state:
+
+- training.latest_ckpt_every (default 0 = upstream behaviour): every N updates, after
+  validation, write <model_dir>/latest.ckpt atomically with model, optimizer, scheduler,
+  step and token counters, best score and step, the stop flag, the epoch, the iterator
+  state and the python, numpy, torch and CUDA RNG states; on start, continue from it.
+- training.stop_after_steps (default 0 = off): exit after N updates (resume test only).
+- training.batch_log_file (default none): append "<step>\t<sorted file names>" per update
+  (resume test only).
+
+None of these changes what is computed in an uninterrupted run: saving reads RNG states
+without drawing from them, and with all three keys absent the code path is upstream's.
+The resume test checks this against unpatched PT. Upstream's _best/_every checkpoint
+logic is unchanged.
+
+diff --git a/training.py b/training.py
+index 42283e4..8d59642 100644
+--- a/training.py
++++ b/training.py
+@@ -3,6 +3,8 @@ import time
+ import shutil
+ import os
+ import queue
++import random
++import sys
+ import numpy as np
+ 
+ import torch
+@@ -42,6 +44,10 @@ class TrainManager:
+         self.model_dir = make_model_dir(train_config["model_dir"],
+                                         overwrite=train_config.get("overwrite", False),
+                                         model_continue=model_continue)
++        # REPRO-SIGN: resume state (latest.ckpt), saved every latest_ckpt_every updates
++        self.latest_ckpt_every = train_config.get("latest_ckpt_every", 0)
++        self.stop_after_steps = train_config.get("stop_after_steps", 0)
++        self.batch_log_file = train_config.get("batch_log_file", None)
+         # Build logger
+         self.logger = make_logger(model_dir=self.model_dir)
+         self.logging_freq = train_config.get("logging_freq", 100)
+@@ -217,6 +223,48 @@ class TrainManager:
+                 torch.save(state, every_path)
+ 
+     # Initialise from a checkpoint
++    def _latest_path(self) -> str:
++        return os.path.join(self.model_dir, "latest.ckpt")
++
++    def _save_latest(self, epoch_no: int, train_iter) -> None:
++        """Save everything needed to continue exactly here (REPRO-SIGN)."""
++        state = {
++            "steps": self.steps,
++            "total_tokens": self.total_tokens,
++            "best_ckpt_score": self.best_ckpt_score,
++            "best_ckpt_iteration": self.best_ckpt_iteration,
++            "stop": self.stop,
++            "epoch_no": epoch_no,
++            "iterator_state": train_iter.state_dict(),
++            "model_state": self.model.state_dict(),
++            "optimizer_state": self.optimizer.state_dict(),
++            "scheduler_state": self.scheduler.state_dict() if self.scheduler is not None else None,
++            "rng_python": random.getstate(),
++            "rng_numpy": np.random.get_state(),
++            "rng_torch": torch.get_rng_state(),
++            "rng_cuda": torch.cuda.get_rng_state_all() if self.use_cuda else None,
++        }
++        torch.save(state, self._latest_path() + ".tmp")
++        os.replace(self._latest_path() + ".tmp", self._latest_path())
++
++    def _load_latest(self, train_iter) -> int:
++        """Restore the state saved by _save_latest; return the epoch to continue."""
++        state = torch.load(self._latest_path(), map_location="cpu")
++        self.model.load_state_dict(state["model_state"])
++        self.optimizer.load_state_dict(state["optimizer_state"])
++        if self.scheduler is not None and state["scheduler_state"] is not None:
++            self.scheduler.load_state_dict(state["scheduler_state"])
++        for key in ("steps", "total_tokens", "best_ckpt_score", "best_ckpt_iteration", "stop"):
++            setattr(self, key, state[key])
++        train_iter.load_state_dict(state["iterator_state"])
++        random.setstate(state["rng_python"])
++        np.random.set_state(state["rng_numpy"])
++        torch.set_rng_state(state["rng_torch"])
++        if self.use_cuda:
++            torch.cuda.set_rng_state_all(state["rng_cuda"])
++        self.logger.info("Resumed from %s at step %d, epoch %d.", self._latest_path(), self.steps, state["epoch_no"] + 1)
++        return state["epoch_no"]
++
+     def init_from_checkpoint(self, path: str) -> None:
+         # Find last checkpoint
+         model_checkpoint = load_checkpoint(path=path, use_cuda=self.use_cuda)
+@@ -250,10 +298,15 @@ class TrainManager:
+                                     train=True, shuffle=self.shuffle)
+ 
+         val_step = 0
++        start_epoch = 0
++        if self.latest_ckpt_every and os.path.isfile(self._latest_path()):
++            start_epoch = self._load_latest(train_iter)
++            if self.stop:
++                return
+         if self.gaussian_noise:
+             all_epoch_noise = []
+         # Loop through epochs
+-        for epoch_no in range(self.epochs):
++        for epoch_no in range(start_epoch, self.epochs):
+             self.logger.info("EPOCH %d", epoch_no + 1)
+ 
+             if self.scheduler is not None and self.scheduler_step_at == "epoch":
+@@ -288,6 +341,9 @@ class TrainManager:
+                 update = count == 0
+                 # Train the model on a batch
+                 batch_loss, noise = self._train_batch(batch, update=update)
++                if self.batch_log_file and update:
++                    with open(self.batch_log_file, "a") as batch_log:
++                        batch_log.write("{}\t{}\n".format(self.steps, " ".join(sorted(batch.file_paths))))
+                 # If Gaussian Noise, collect the noise
+                 if self.gaussian_noise:
+                     # If future Prediction, cut down the noise size to just one frame
+@@ -395,6 +451,12 @@ class TrainManager:
+                             epoch_no+1, self.steps, valid_score,
+                             valid_loss, valid_duration)
+ 
++                if self.latest_ckpt_every and update and self.steps % self.latest_ckpt_every == 0:
++                    self._save_latest(epoch_no, train_iter)
++                if self.stop_after_steps and self.steps >= self.stop_after_steps:
++                    self.logger.info("Stopping after step %d (resume test).", self.steps)
++                    sys.exit(0)
++
+                 if self.stop:
+                     break
+             if self.stop:
+@@ -407,6 +469,8 @@ class TrainManager:
+                              epoch_loss)
+         else:
+             self.logger.info('Training ended after %3d epochs.', epoch_no+1)
++        if self.latest_ckpt_every:
++            self._save_latest(epoch_no, train_iter)
+         self.logger.info('Best validation result at step %8d: %6.2f %s.',
+                          self.best_ckpt_iteration, self.best_ckpt_score,
+                          self.early_stopping_metric)
